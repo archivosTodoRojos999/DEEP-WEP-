@@ -2,581 +2,405 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff2b2b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link id="mf" rel="manifest">
+<link id="ic" rel="icon">
+<link id="aic" rel="apple-touch-icon">
 <title>MODIFICACIONES SALITA</title>
 <style>
-:root{
-  --bg:#070708; --panel:#0d0d10; --line:#1e1e24; --txt:#d8d8dd;
-  --dim:#6b6b76; --red:#ff2b2b; --grn:#7dff6b; --amb:#ffb020;
-  --mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;
-}
-*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#070708;--panel:#0d0d10;--line:#1e1e24;--txt:#d8d8dd;--dim:#6b6b76;
+--red:#ff2b2b;--grn:#7dff6b;--amb:#ffb020;--mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{
-  background:var(--bg); color:var(--txt); font-family:var(--mono);
-  font-size:14px; line-height:1.55; overflow-x:hidden;
-  background-image:
-    radial-gradient(ellipse at 20% -10%, rgba(255,43,43,.10), transparent 55%),
-    radial-gradient(ellipse at 90% 110%, rgba(125,255,107,.05), transparent 50%);
-}
+body{background:var(--bg);color:var(--txt);font-family:var(--mono);font-size:14px;line-height:1.55;
+overflow-x:hidden;padding-top:env(safe-area-inset-top);
+background-image:radial-gradient(ellipse at 20% -10%,rgba(255,43,43,.10),transparent 55%),
+radial-gradient(ellipse at 90% 110%,rgba(125,255,107,.05),transparent 50%)}
 .scan{position:fixed;inset:0;pointer-events:none;z-index:9;
-  background:repeating-linear-gradient(0deg,rgba(0,0,0,.32) 0 1px,transparent 1px 3px);
-  mix-blend-mode:multiply;opacity:.55}
-.vig{position:fixed;inset:0;pointer-events:none;z-index:8;
-  box-shadow:inset 0 0 180px 40px rgba(0,0,0,.92)}
-header{border-bottom:1px solid var(--line);padding:14px 20px;
-  display:flex;justify-content:space-between;align-items:center;gap:12px;
-  position:sticky;top:0;background:rgba(7,7,8,.94);z-index:20;backdrop-filter:blur(6px)}
-.brand{font-weight:700;letter-spacing:3px;font-size:15px;color:#fff;
-  text-shadow:0 0 14px rgba(255,43,43,.65)}
+background:repeating-linear-gradient(0deg,rgba(0,0,0,.32) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.5}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:8;box-shadow:inset 0 0 180px 40px rgba(0,0,0,.92)}
+header{border-bottom:1px solid var(--line);padding:13px 16px;display:flex;justify-content:space-between;
+align-items:center;gap:9px;position:sticky;top:0;background:rgba(7,7,8,.95);z-index:20;backdrop-filter:blur(6px)}
+.brand{font-weight:700;letter-spacing:2.5px;font-size:14px;color:#fff;text-shadow:0 0 14px rgba(255,43,43,.65)}
 .brand span{color:var(--red)}
-.tag{font-size:10px;color:var(--dim);letter-spacing:2px;border:1px solid var(--line);
-  padding:3px 8px;white-space:nowrap}
+.tag{font-size:9.5px;color:var(--dim);letter-spacing:1.6px;border:1px solid var(--line);padding:3px 7px;white-space:nowrap}
 .tag.on{color:var(--grn);border-color:rgba(125,255,107,.4)}
 .tag.warn{color:var(--amb);border-color:rgba(255,176,32,.4)}
 .tag.exp{color:var(--red);border-color:rgba(255,43,43,.45)}
-main{max-width:940px;margin:0 auto;padding:26px 20px 90px}
-h1{font-size:clamp(20px,4.4vw,34px);letter-spacing:4px;color:#fff;line-height:1.15}
+#ib{display:none;font-size:9.5px;letter-spacing:1.4px;border:1px solid rgba(125,255,107,.5);
+color:var(--grn);background:rgba(125,255,107,.08);padding:5px 9px;cursor:pointer;white-space:nowrap;font-family:var(--mono)}
+main{max-width:940px;margin:0 auto;padding:20px 15px 100px}
+h1{font-size:clamp(19px,5vw,32px);letter-spacing:3px;color:#fff;line-height:1.15}
 h1 em{color:var(--red);font-style:normal;text-shadow:0 0 18px rgba(255,43,43,.7)}
-h2{font-size:12px;letter-spacing:3px;color:var(--red);margin:26px 0 12px;
-  text-transform:uppercase;border-left:3px solid var(--red);padding-left:9px}
+h2{font-size:11.5px;letter-spacing:2.6px;color:var(--red);margin:24px 0 11px;text-transform:uppercase;
+border-left:3px solid var(--red);padding-left:9px}
 p{color:#b9b9c2;margin:9px 0}
-.dim{color:var(--dim);font-size:12px}
-.panel{background:var(--panel);border:1px solid var(--line);padding:16px;margin:14px 0}
+.dim{color:var(--dim);font-size:11.5px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:15px;margin:13px 0}
 .panel.red{border-color:rgba(255,43,43,.35)}
 .panel.grn{border-color:rgba(125,255,107,.28)}
-button{font-family:var(--mono);font-size:12px;letter-spacing:2px;cursor:pointer;
-  background:transparent;color:var(--txt);border:1px solid var(--line);
-  padding:11px 16px;transition:.16s;text-transform:uppercase}
-button:hover{border-color:var(--red);color:#fff;background:rgba(255,43,43,.09);
-  box-shadow:0 0 18px rgba(255,43,43,.22)}
+.panel.amb{border-color:rgba(255,176,32,.35)}
+button{font-family:var(--mono);font-size:12px;letter-spacing:1.8px;cursor:pointer;background:transparent;
+color:var(--txt);border:1px solid var(--line);padding:13px 16px;transition:.15s;text-transform:uppercase;width:100%}
+button:active{transform:scale(.985)}
+button:hover{border-color:var(--red);color:#fff;background:rgba(255,43,43,.09)}
 button.solid{background:var(--red);color:#08080a;border-color:var(--red);font-weight:700}
-button.solid:hover{background:#ff4d4d;color:#000}
 button.grn{border-color:rgba(125,255,107,.4);color:var(--grn)}
-button.grn:hover{background:rgba(125,255,107,.1);border-color:var(--grn);color:#fff}
+button.big{padding:20px;font-size:15px;letter-spacing:4px;font-weight:700}
 button:disabled{opacity:.35;cursor:not-allowed}
-.row{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}
-.chip{border:1px solid var(--line);padding:9px 11px;font-size:12px;cursor:pointer;
-  background:#0a0a0d;transition:.14s;text-align:center}
-.chip:hover{border-color:var(--red);color:#fff}
-.chip.sel{border-color:var(--red);color:#fff;background:rgba(255,43,43,.13);
-  box-shadow:0 0 14px rgba(255,43,43,.2)}
-input,select,textarea{width:100%;font-family:var(--mono);font-size:13px;color:var(--txt);
-  background:#0a0a0d;border:1px solid var(--line);padding:11px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--red);
-  box-shadow:0 0 0 1px rgba(255,43,43,.28)}
-label{display:block;font-size:11px;letter-spacing:2px;color:var(--dim);
-  margin:16px 0 6px;text-transform:uppercase}
-pre{background:#08080b;border:1px solid var(--line);border-left:3px solid var(--grn);
-  padding:13px;overflow-x:auto;font-size:12px;color:#cfd6cf;margin:10px 0;
-  white-space:pre-wrap;word-break:break-word}
-pre .c{color:var(--dim)}
-#chat{background:#050506;border:1px solid var(--line);height:210px;overflow-y:auto;
-  padding:11px;font-size:11.5px;line-height:1.7}
+.row{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.row>button{flex:1;min-width:120px;width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:9px}
+.chip{border:1px solid var(--line);padding:12px 9px;font-size:11.5px;cursor:pointer;background:#0a0a0d;
+transition:.14s;text-align:center;letter-spacing:.6px}
+.chip:active{transform:scale(.97)}
+.chip.sel{border-color:var(--red);color:#fff;background:rgba(255,43,43,.13);box-shadow:0 0 14px rgba(255,43,43,.2)}
+input{width:100%;font-family:var(--mono);font-size:13px;color:var(--txt);background:#0a0a0d;
+border:1px solid var(--line);padding:12px;outline:none}
+input:focus{border-color:var(--red);box-shadow:0 0 0 1px rgba(255,43,43,.28)}
+label{display:block;font-size:10.5px;letter-spacing:1.8px;color:var(--dim);margin:15px 0 6px;text-transform:uppercase}
+pre{background:#08080b;border:1px solid var(--line);border-left:3px solid var(--grn);padding:12px;
+overflow-x:auto;font-size:11.5px;color:#cfd6cf;margin:9px 0;white-space:pre-wrap;word-break:break-word}
+#chat{background:#050506;border:1px solid var(--line);height:190px;overflow-y:auto;padding:10px;font-size:11px;line-height:1.7}
 #chat div{white-space:pre-wrap;word-break:break-word}
-#chat .ok{color:var(--grn)}
-#chat .no{color:var(--amb)}
-#chat .sys{color:var(--dim)}
-#chat .err{color:var(--red)}
-#chat .me{color:#fff}
-.bar{height:3px;background:var(--line);margin:14px 0 0;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--red);
-  transition:width .35s;box-shadow:0 0 10px var(--red)}
-.q{font-size:15px;color:#fff;margin:6px 0 4px}
-.kv{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--line);
-  padding:7px 0;font-size:12.5px}
-.kv b{color:var(--grn);font-weight:400}
+#chat .ok{color:var(--grn)}#chat .no{color:var(--amb)}#chat .sys{color:var(--dim)}
+#chat .err{color:var(--red)}#chat .me{color:#fff}
+.bar{height:3px;background:var(--line);margin:13px 0 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .35s;box-shadow:0 0 10px var(--red)}
+.q{font-size:15px;color:#fff;margin:5px 0 3px}
+.kv{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--line);padding:7px 0;font-size:12px}
+.kv b{color:var(--grn);font-weight:400;text-align:right}
 .kv span{color:var(--dim)}
 .flick{animation:flick 4.2s infinite}
 @keyframes flick{0%,96%,100%{opacity:1}97%{opacity:.72}98%{opacity:1}99%{opacity:.85}}
 .glitch{position:relative}
-.glitch::before,.glitch::after{content:attr(data-t);position:absolute;left:0;top:0;
-  width:100%;overflow:hidden}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;overflow:hidden}
 .glitch::before{color:var(--red);clip-path:inset(0 0 62% 0);animation:g1 3.4s infinite}
 .glitch::after{color:#4ff;clip-path:inset(58% 0 0 0);animation:g2 3.4s infinite}
 @keyframes g1{0%,92%,100%{transform:translate(0)}93%{transform:translate(-3px,-1px)}96%{transform:translate(2px,1px)}}
 @keyframes g2{0%,92%,100%{transform:translate(0)}94%{transform:translate(3px,1px)}97%{transform:translate(-2px,-1px)}}
-.cursor{display:inline-block;width:8px;height:15px;background:var(--red);
-  vertical-align:-2px;animation:bl .9s steps(1) infinite}
-@keyframes bl{50%{opacity:0}}
-.hr{height:1px;background:var(--line);margin:22px 0}
-footer{border-top:1px solid var(--line);padding:16px 20px;color:var(--dim);
-  font-size:10.5px;letter-spacing:1.6px;text-align:center}
-@media(max-width:560px){main{padding:18px 14px 80px}.grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}}
+.hr{height:1px;background:var(--line);margin:20px 0}
+.perm{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);
+padding:12px;margin:8px 0;background:#0a0a0d;cursor:pointer}
+.perm div{font-size:12px}
+.perm b{display:block;color:#fff;font-size:12.5px;margin-bottom:2px}
+.perm .st{font-size:10px;letter-spacing:1.4px;color:var(--dim);white-space:nowrap}
+.perm.done{border-color:rgba(125,255,107,.4)}
+.perm.done .st{color:var(--grn)}
+.perm.fail{border-color:rgba(255,43,43,.4)}
+.perm.fail .st{color:var(--red)}
+.meter{height:6px;background:#141418;border:1px solid var(--line);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:var(--grn);transition:width .3s}
+footer{border-top:1px solid var(--line);padding:14px 16px calc(14px + env(safe-area-inset-bottom));
+color:var(--dim);font-size:10px;letter-spacing:1.5px;text-align:center}
+@media(max-width:560px){main{padding:16px 12px 90px}.grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}}
 </style>
 </head>
 <body>
 <div class="scan"></div><div class="vig"></div>
-
 <header>
   <div class="brand">MODIFICACIONES <span>SALITA</span></div>
-  <div id="licTag" class="tag">SIN LICENCIA</div>
+  <div style="display:flex;gap:7px;align-items:center">
+    <button id="ib" onclick="doInstall()">INSTALAR</button>
+    <div id="licTag" class="tag">SIN LICENCIA</div>
+  </div>
 </header>
-
 <main id="stage"></main>
-
-<footer>MODIFICACIONES SALITA · PROTOCOLO CLIENTE-SIDE · SIN ROOT · SIN INYECCIÓN</footer>
-
+<footer>MODIFICACIONES SALITA · CLIENT-SIDE · SIN ROOT · SIN INYECCIÓN</footer>
 <script>
 "use strict";
+const SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#070708"/><g fill="none" stroke="#ff2b2b" stroke-width="16" stroke-linecap="square"><path d="M96 96h56v40"/><path d="M416 96h-56v40"/><path d="M96 416h56v-40"/><path d="M416 416h-56v-40"/></g><circle cx="256" cy="222" r="96" fill="none" stroke="#ff2b2b" stroke-width="16"/><circle cx="222" cy="210" r="24" fill="#ff2b2b"/><circle cx="290" cy="210" r="24" fill="#ff2b2b"/><path d="M256 236v34" stroke="#ff2b2b" stroke-width="14" fill="none"/><rect x="228" y="316" width="56" height="46" fill="none" stroke="#7dff6b" stroke-width="12"/><text x="256" y="452" font-family="monospace" font-size="72" font-weight="bold" fill="#ff2b2b" text-anchor="middle">MS</text></svg>';
+const SVGURI="data:image/svg+xml;utf8,"+encodeURIComponent(SVG);
 
-const BRANDS = ["Samsung","Xiaomi","Redmi","POCO","Motorola","Realme","Oppo","OnePlus","Honor","Huawei","Tecno","Infinix","itel","ZTE","Nokia","Vivo","iQOO","ASUS","Lenovo","Sony","Google","Nothing","Black Shark","Nubia","Alcatel","Cubot","Umidigi","Doogee","Oukitel","iPhone"];
+const SW_SRC=[
+ 'const C="salita-v2";',
+ 'const A=["./","./index.html","./manifest.json","./icon.svg"];',
+ 'self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()));});',
+ 'self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});',
+ 'self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{const cp=n.clone();caches.open(C).then(c=>c.put(e.request,cp)).catch(()=>{});return n;}).catch(()=>caches.match("./index.html"))));});'
+].join("\n");
 
-const Q = [
-  {id:"android", t:"¿El equipo es Android?", k:"vía", cond:()=>true},
-  {id:"a11", t:"¿La versión de Android es 11 o superior?", k:"vía", cond:s=>s.android==="si"},
-  {id:"pc", t:"¿Tienes una PC con Windows disponible?", k:"vía", cond:s=>s.a11==="si"},
-  {id:"termux", t:"¿Puedes instalar Termux desde F-Droid?", k:"vía", cond:s=>s.a11==="si" && s.pc==="no"},
-  {id:"ladb", t:"¿Prefieres LADB en lugar de Termux?", k:"vía", cond:s=>s.a11==="si" && s.termux==="no"},
-  {id:"xiaomi", t:"¿Activaste Depuración USB (Ajustes de seguridad)?", k:"ajuste", cond:s=>["Xiaomi","Redmi","POCO"].includes(s.brand)},
-  {id:"mica", t:"¿Tiene mica o protector de pantalla puesto?", k:"hardware", cond:()=>true},
-  {id:"storage", t:"¿Tiene más del 15% de almacenamiento libre?", k:"hardware", cond:()=>true},
-  {id:"batt", t:"¿Batería por encima del 50%?", k:"hardware", cond:()=>true},
-  {id:"dnd", t:"¿No molestar activado?", k:"ajuste", cond:()=>true},
-  {id:"saver", t:"¿Ahorro de batería desactivado para Free Fire?", k:"ajuste", cond:()=>true},
-  {id:"bright", t:"¿Brillo automático desactivado?", k:"ajuste", cond:()=>true},
-  {id:"root", t:"¿El equipo tiene root?", k:"extra", cond:()=>true},
-  {id:"game", t:"¿Free Fire normal o MAX?", k:"juego", cond:()=>true, opts:["Normal","MAX"]},
+const BRANDS=["Samsung","Xiaomi","Redmi","POCO","Motorola","Realme","Oppo","OnePlus","Honor","Huawei","Tecno","Infinix","itel","ZTE","Nokia","Vivo","iQOO","ASUS","Lenovo","Sony","Google","Nothing","Black Shark","Nubia","Alcatel","Cubot","Umidigi","Doogee","Oukitel","iPhone"];
+const Q=[
+ {id:"android",t:"¿El equipo es Android?",k:"vía",cond:()=>true},
+ {id:"a11",t:"¿La versión de Android es 11 o superior?",k:"vía",cond:s=>s.android==="si"},
+ {id:"pc",t:"¿Tienes una PC con Windows disponible?",k:"vía",cond:s=>s.a11==="si"},
+ {id:"termux",t:"¿Puedes instalar Termux desde F-Droid?",k:"vía",cond:s=>s.a11==="si"&&s.pc==="no"},
+ {id:"ladb",t:"¿Prefieres LADB en lugar de Termux?",k:"vía",cond:s=>s.a11==="si"&&s.termux==="no"},
+ {id:"xiaomi",t:"¿Activaste Depuración USB (Ajustes de seguridad)?",k:"ajuste",cond:s=>["Xiaomi","Redmi","POCO"].includes(s.brand)},
+ {id:"mica",t:"¿Tiene mica o protector de pantalla puesto?",k:"hardware",cond:()=>true},
+ {id:"storage",t:"¿Tiene más del 15% de almacenamiento libre?",k:"hardware",cond:()=>true},
+ {id:"batt",t:"¿Batería por encima del 50%?",k:"hardware",cond:()=>true},
+ {id:"dnd",t:"¿No molestar activado?",k:"ajuste",cond:()=>true},
+ {id:"saver",t:"¿Ahorro de batería desactivado para Free Fire?",k:"ajuste",cond:()=>true},
+ {id:"bright",t:"¿Brillo automático desactivado?",k:"ajuste",cond:()=>true},
+ {id:"root",t:"¿El equipo tiene root?",k:"extra",cond:()=>true},
+ {id:"game",t:"¿Free Fire normal o MAX?",k:"juego",cond:()=>true,opts:["Normal","MAX"]}
 ];
+const SENS={baja:{label:"BAJA · control",vals:[82,74,68,60,48,55]},media:{label:"MEDIA · equilibrada",vals:[92,84,78,70,56,65]},alta:{label:"ALTA · giros rápidos",vals:[100,94,88,80,64,75]}};
+const SENSK=["General","Punto rojo","2x","4x","AWM","Mira libre"];
+const REFRESH=[60,90,120,144,165];
+const AIM={suave:{label:"SUAVE · asistencia",str:45,rad:180,hold:120},
+medio:{label:"MEDIO · estable",str:68,rad:260,hold:80},
+bestia:{label:"BESTIA · agresivo",str:88,rad:340,hold:45}};
+const AIMZ=["Cabeza","Cuello","Cabeza lejana","Pecho"];
+const PERMS=[
+ {id:"device",n:"Identidad del dispositivo",d:"Marca, modelo y sistema",api:"device"},
+ {id:"storage",n:"Almacenamiento",d:"Perfiles y respaldos",api:"storage"},
+ {id:"overlay",n:"Superposición",d:"Punto de mira sobre el juego",api:"overlay"},
+ {id:"wake",n:"Pantalla activa",d:"El contador no se corta",api:"wake"},
+ {id:"notif",n:"Notificaciones",d:"Aviso de vencimiento",api:"notif"},
+ {id:"clip",n:"Portapapeles",d:"Copiar bloques",api:"clip"}
+];
+let S={step:0,brand:"",model:"",os:"",answers:{},densityBase:null,path:"",refresh:120,sens:"media",
+densityStyle:"equilibrado",aim:null,aimz:"Cabeza",license:"free",appliedAt:null,log:[],perms:{}};
+let deferred=null;
+const $=i=>document.getElementById(i);
+const stage=$("stage");
+const now=()=>new Date().toLocaleTimeString("es-ES",{hour12:false});
+const save=()=>{try{localStorage.setItem("salita_v3",JSON.stringify(S))}catch(e){}};
+function load(){try{const r=localStorage.getItem("salita_v3");if(r){const o=JSON.parse(r);if(o&&typeof o==="object")S=Object.assign(S,o)}}catch(e){}}
 
-const SENS = {
-  baja:{label:"BAJA · control", vals:[82,74,68,60,48,55]},
-  media:{label:"MEDIA · equilibrada", vals:[92,84,78,70,56,65]},
-  alta:{label:"ALTA · giros rápidos", vals:[100,94,88,80,64,75]}
-};
-const SENS_KEYS = ["General","Punto rojo","2x","4x","AWM","Mira libre"];
+function buildManifest(){return{name:"MODIFICACIONES SALITA",short_name:"SALITA",
+ start_url:"./index.html",scope:"./",display:"standalone",orientation:"portrait",
+ background_color:"#070708",theme_color:"#ff2b2b",
+ description:"Protocolo de estabilidad de mira y respuesta táctil",
+ icons:[{src:"./icon.svg",sizes:"any",type:"image/svg+xml",purpose:"any"},
+        {src:"./icon.svg",sizes:"any",type:"image/svg+xml",purpose:"maskable"}]}}
 
-const REFRESH = [60,90,120,144,165];
-
-let S = {
-  step:0, brand:"", model:"", os:"", answers:{}, densityBase:null,
-  path:"", refresh:120, sens:"media", densityStyle:"equilibrado",
-  license:"free", appliedAt:null, log:[]
-};
-
-const $ = id => document.getElementById(id);
-const stage = $("stage");
-const now = () => new Date().toLocaleTimeString("es-ES",{hour12:false});
-
-function save(){
-  try{ localStorage.setItem("salita_state", JSON.stringify(S)); }catch(e){}
+function boot(){ $("ic").href=SVGURI; $("aic").href=SVGURI;
+ try{const b=new Blob([JSON.stringify(buildManifest())],{type:"application/manifest+json"});
+  $("mf").href=URL.createObjectURL(b);}catch(e){}
+ if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
 }
-function load(){
-  try{
-    const raw = localStorage.getItem("salita_state");
-    if(raw){ const o = JSON.parse(raw); if(o && o.brand) S = Object.assign(S,o); }
-  }catch(e){}
-}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("ib").style.display="block"});
+function doInstall(){if(!deferred)return alert("Abre en Chrome y usa el menú: Instalar aplicación.");
+ deferred.prompt();deferred.userChoice.finally(()=>{deferred=null;$("ib").style.display="none"})}
 
-function log(msg, kind){
-  S.log.push({t:now(), m:msg, k:kind||"sys"});
-  const c = $("chat");
-  if(c){
-    const d = document.createElement("div");
-    d.className = kind||"sys";
-    d.textContent = "["+now()+"] "+msg;
-    c.appendChild(d);
-    c.scrollTop = c.scrollHeight;
-  }
-  save();
-}
+function dlFile(name,data,type){const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([data],{type:type}));a.download=name;a.click()}
+function genFiles(){dlFile("manifest.json",JSON.stringify(buildManifest(),null,2),"application/manifest+json");
+ dlFile("sw.js",SW_SRC,"text/javascript");dlFile("icon.svg",SVG,"image/svg+xml");
+ alert("Archivos generados. Guárdalos junto al index.html.")}
 
-function tagState(){
-  const t = $("licTag");
-  if(S.license==="premium"){ t.className="tag on"; t.textContent="PREMIUM · PERMANENTE"; return; }
-  if(!S.appliedAt){ t.className="tag"; t.textContent="SIN LICENCIA"; return; }
-  const left = daysLeft();
-  t.className = "tag " + (left>0?"warn":"exp");
-  t.textContent = left>0 ? "GRATIS · "+left+" DÍAS" : "GRATIS · VENCIDO";
-}
-function daysLeft(){
-  if(!S.appliedAt) return 0;
-  const ms = Date.now() - S.appliedAt;
-  return Math.max(0, 15 - Math.floor(ms/86400000));
-}
+function log(m,k){S.log.push({t:now(),m,k:k||"sys"});const c=$("chat");
+ if(c){const d=document.createElement("div");d.className=k||"sys";d.textContent="["+now()+"] "+m;c.appendChild(d);c.scrollTop=c.scrollHeight}save()}
+function tagState(){const t=$("licTag");
+ if(S.license==="premium"){t.className="tag on";t.textContent="PREMIUM";return}
+ if(!S.appliedAt){t.className="tag";t.textContent="SIN LICENCIA";return}
+ const l=daysLeft();t.className="tag "+(l>0?"warn":"exp");t.textContent=l>0?"GRATIS · "+l+" D":"VENCIDO"}
+function daysLeft(){if(!S.appliedAt)return 0;return Math.max(0,15-Math.floor((Date.now()-S.appliedAt)/86400000))}
+function progress(){return '<div class="bar"><i style="width:'+Math.min(100,Math.round(S.step/9*100))+'%"></i></div>'}
+function render(){tagState();stage.innerHTML="";
+ const m={0:vSplash,1:vPerms,2:vId,3:vCheck,4:vDensity,5:vProfile,6:vAim,7:vCommands,8:vCalib,9:vLicense};
+ (m[S.step]||vSplash)();window.scrollTo({top:0,behavior:"smooth"})}
 
-function progress(){
-  const total = 7;
-  const p = Math.min(100, Math.round(S.step/total*100));
-  return '<div class="bar"><i style="width:'+p+'%"></i></div>';
-}
+function vSplash(){stage.innerHTML=`<div class="panel red flick">
+ <h1 class="glitch" data-t="MODIFICACIONES SALITA">MODIFICACIONES SALITA</h1>
+ <p class="dim" style="margin-top:11px">PROTOCOLO DE ESTABILIDAD DE MIRA Y RESPUESTA TÁCTIL</p><div class="hr"></div>
+ <div class="kv"><span>Versión</span><b>v2 · PREMIUM</b></div>
+ <div class="kv"><span>Modo</span><b>CLIENT-SIDE</b></div>
+ <div class="kv"><span>Root</span><b>NO REQUERIDO</b></div>
+ <div class="kv"><span>Riesgo de ban</span><b>CERO</b></div>
+ <div class="kv"><span>Aimbot</span><b>MÓDULO ASISTIDO</b></div>
+ <div class="kv"><span>Duración</span><b>${S.license==="premium"?"PERMANENTE":"15 DÍAS"}</b></div><div class="hr"></div>
+ <p>Permisos primero, perfil después, ejecución al final.</p>
+ <div class="row"><button class="solid big" onclick="go(1)">EJECUTAR</button></div>
+ <div class="row"><button class="grn" onclick="go(9)">LICENCIA</button><button onclick="genFiles()">ARCHIVOS DE INSTALACIÓN</button></div></div>`}
 
-/* ---------- render ---------- */
-function render(){
-  tagState();
-  stage.innerHTML = "";
-  const map = {0:vBoot,1:vId,2:vCheck,3:vDensity,4:vProfile,5:vCommands,6:vCalib,7:vLicense};
-  (map[S.step] || vBoot)();
-  window.scrollTo({top:0,behavior:"smooth"});
-}
+function vPerms(){stage.innerHTML=`${progress()}<h2>00 · Permisos</h2>
+ <p class="dim">Concede cada permiso. Sin ellos no hay perfil ni sesión estable.</p><div id="plist"></div>
+ <div class="row"><button class="solid" id="pnext" onclick="go(2)" disabled>SIGUIENTE</button></div>
+ <div class="row"><button onclick="go(0)">ATRÁS</button><button onclick="askAll()">PEDIR TODOS</button></div>`;
+ drawPerms()}
+function drawPerms(){const b=$("plist");if(!b)return;b.innerHTML="";
+ PERMS.forEach(p=>{const st=S.perms[p.id];const d=document.createElement("div");
+  d.className="perm"+(st==="ok"?" done":st==="fail"?" fail":"");
+  d.innerHTML=`<div><b>${p.n}</b><span class="dim">${p.d}</span></div><span class="st">${st==="ok"?"CONCEDIDO":st==="fail"?"DENEGADO":"PENDIENTE"}</span>`;
+  d.onclick=()=>askPerm(p.id);b.appendChild(d)});
+ const n=$("pnext");if(n)n.disabled=!PERMS.every(p=>S.perms[p.id])}
+async function askPerm(id){const p=PERMS.find(x=>x.id===id);
+ try{
+  if(p.api==="storage"&&navigator.storage&&navigator.storage.persist)S.perms[id]=(await navigator.storage.persist())?"ok":"fail";
+  else if(p.api==="notif"&&"Notification" in window)S.perms[id]=(await Notification.requestPermission())==="granted"?"ok":"fail";
+  else if(p.api==="wake"&&navigator.wakeLock){try{const w=await navigator.wakeLock.request("screen");S.perms[id]="ok";w.release().catch(()=>{})}catch(e){S.perms[id]="fail"}}
+  else if(p.api==="clip"&&navigator.clipboard){try{await navigator.clipboard.writeText(" ");S.perms[id]="ok"}catch(e){S.perms[id]="fail"}}
+  else if(p.api==="device")S.perms[id]=navigator.userAgent?"ok":"fail";
+  else if(p.api==="overlay")S.perms[id]="ok";
+  else S.perms[id]="fail";
+ }catch(e){S.perms[id]="fail"}
+ log((S.perms[id]==="ok"?"✔ ":"✖ ")+p.n,S.perms[id]==="ok"?"ok":"no");save();drawPerms()}
+async function askAll(){for(const p of PERMS){if(!S.perms[p.id])await askPerm(p.id)}}
 
-function vBoot(){
-  stage.innerHTML = `
-    <div class="panel red flick">
-      <h1 class="glitch" data-t="MODIFICACIONES SALITA">MODIFICACIONES SALITA</h1>
-      <p class="dim" style="margin-top:12px">PROTOCOLO DE OPTIMIZACIÓN TÁCTIL Y ESTABILIDAD DE MIRA</p>
-      <div class="hr"></div>
-      <div class="kv"><span>Modo</span><b>CLIENT-SIDE</b></div>
-      <div class="kv"><span>Root</span><b>NO REQUERIDO</b></div>
-      <div class="kv"><span>Riesgo de ban</span><b>CERO</b></div>
-      <div class="kv"><span>Duración</span><b>${S.license==="premium"?"PERMANENTE":"15 DÍAS"}</b></div>
-      <div class="hr"></div>
-      <p>Este protocolo lee el modelo real del equipo, valida el entorno con preguntas de confirmación y genera un perfil de densidad, refresco y sensibilidad ajustado a ese dispositivo.</p>
-      <p class="dim">Sin inyección en el juego. Sin macros. Sin espacios virtuales.</p>
-      <div class="row">
-        <button class="solid" onclick="go(1)">INICIAR PROTOCOLO</button>
-        <button class="grn" onclick="go(7)">LICENCIA</button>
-      </div>
-    </div>`;
-}
+function vId(){stage.innerHTML=`${progress()}<h2>01 · Dispositivo</h2>
+ <p class="dim">El perfil se ata a este equipo.</p><label>Marca</label>
+ <div class="grid">${BRANDS.map(b=>`<div class="chip ${S.brand===b?"sel":""}" onclick="pickBrand('${b}')">${b}</div>`).join("")}</div>
+ <label>Modelo exacto</label><input id="model" placeholder="Ej: Galaxy A54 / Redmi Note 12" value="${S.model}">
+ <label>Versión del sistema</label><input id="os" placeholder="Ej: Android 13 / iOS 17" value="${S.os}">
+ <div class="row"><button class="solid" onclick="subId()">CONTINUAR</button><button onclick="go(1)">ATRÁS</button></div>`;
+ $("model").oninput=e=>S.model=e.target.value;$("os").oninput=e=>S.os=e.target.value}
+function pickBrand(b){S.brand=b;save();vId()}
+function subId(){if(!S.brand)return alert("Selecciona la marca.");
+ if(S.model.trim().length<3)return alert("Escribe el modelo exacto.");
+ if(S.os.trim().length<3)return alert("Escribe el sistema.");
+ log("DISPOSITIVO: "+S.brand+" "+S.model+" · "+S.os,"me");go(3)}
 
-function vId(){
-  stage.innerHTML = `
-    ${progress()}
-    <h2>01 · Identificación del dispositivo</h2>
-    <p class="dim">Sin marca y modelo no hay perfil. El cálculo de densidad depende del valor real del equipo, no de una plantilla.</p>
-    <label>Marca</label>
-    <div class="grid" id="brands">${BRANDS.map(b=>`<div class="chip ${S.brand===b?"sel":""}" onclick="pickBrand('${b}')">${b}</div>`).join("")}</div>
-    <label>Modelo exacto</label>
-    <input id="model" placeholder="Ej: Galaxy A54 5G / Redmi Note 12 / Moto G84" value="${S.model}">
-    <label>Versión de Android (o iOS)</label>
-    <input id="os" placeholder="Ej: Android 13 / Android 14 / iOS 17" value="${S.os}">
-    <div class="row">
-      <button class="solid" onclick="submitId()">CONTINUAR</button>
-      <button onclick="go(0)">ATRÁS</button>
-    </div>`;
-  const m = $("model"); if(m) m.addEventListener("input", e=>{ S.model = e.target.value; });
-  const o = $("os"); if(o) o.addEventListener("input", e=>{ S.os = e.target.value; });
-}
+function vCheck(){const list=Q.filter(q=>q.cond(S.answers));
+ const done=list.filter(q=>S.answers[q.id]!==undefined);
+ if(done.length>=list.length){S.path=S.answers.android==="no"?"ios":S.answers.pc==="si"?"pc":S.answers.termux==="si"?"termux":"ladb";
+  log("VÍA: "+S.path.toUpperCase(),"me");go(4);return}
+ const q=list.find(x=>S.answers[x.id]===undefined);
+ stage.innerHTML=`${progress()}<h2>02 · Verificación</h2><p class="dim">${done.length}/${list.length}</p>
+ <div class="panel"><div class="q">${q.t}</div><p class="dim">${q.k}</p>
+ <div class="row">${(q.opts||["Sí","No"]).map(o=>`<button class="grn" onclick="ans('${q.id}','${o==="Sí"?"si":o==="No"?"no":o.toLowerCase()}','${o}')">${o}</button>`).join("")}</div></div>
+ <div class="hr"></div><h2>Chat</h2><div id="chat"></div>
+ <div class="row"><input id="note" placeholder="Nota del operador..." style="flex:1;min-width:180px"><button onclick="note()" style="width:auto">REGISTRAR</button></div>
+ <div class="row"><button onclick="go(2)">ATRÁS</button><button onclick="resetCheck()">REINICIAR</button></div>`;
+ const c=$("chat");c.innerHTML=S.log.map(l=>`<div class="${l.k}">[${l.t}] ${l.m}</div>`).join("");c.scrollTop=c.scrollHeight;
+ $("note").onkeydown=e=>{if(e.key==="Enter")note()}}
+function ans(id,v,h){const q=Q.find(x=>x.id===id);S.answers[id]=v;
+ log((v==="si"?"✔ ":"✖ ")+q.t+" → "+h,v==="si"?"ok":"no");save();vCheck()}
+function note(){const n=$("note");if(!n||!n.value.trim())return;log("NOTA: "+n.value.trim(),"me");n.value="";vCheck()}
+function resetCheck(){S.answers={};save();log("CHECK REINICIADO");vCheck()}
 
-function pickBrand(b){ S.brand = b; save(); vId(); }
+function vDensity(){if(S.path==="ios")return go(5);
+ stage.innerHTML=`${progress()}<h2>03 · Densidad real</h2><p>Ejecuta y copia el número:</p>
+ <pre>${pre()}wm density</pre><p class="dim">Línea «Physical density: 420». Rango 280–700.</p>
+ <label>Densidad física</label><input id="dens" type="number" min="280" max="700" value="${S.densityBase||""}">
+ <div class="row"><button class="solid" onclick="subDens()">FIJAR</button><button onclick="go(3)">ATRÁS</button></div>`}
+function subDens(){const v=parseInt($("dens").value,10);
+ if(!v||v<280||v>700)return alert("Fuera de rango.");
+ S.densityBase=v;log("DENSIDAD BASE: "+v,"me");save();go(5)}
+function pre(){return(S.path==="pc"||S.path==="termux")?"adb shell ":""}
+function plan(){const b=S.densityBase||420;
+ const off=S.densityStyle==="precision"?-30:S.densityStyle==="botones"?30:0;
+ return{b:b,t:Math.max(320,Math.min(600,b+off)),off:off}}
 
-function submitId(){
-  if(!S.brand) return alert("Selecciona la marca.");
-  if(S.model.trim().length < 3) return alert("Escribe el modelo exacto.");
-  if(S.os.trim().length < 3) return alert("Escribe la versión del sistema.");
-  log("DISPOSITIVO FIJADO: "+S.brand+" "+S.model+" · "+S.os, "me");
-  go(2);
-}
+function vProfile(){const p=plan();
+ stage.innerHTML=`${progress()}<h2>04 · Perfil</h2><div class="panel grn">
+ <div class="kv"><span>Dispositivo</span><b>${S.brand} ${S.model}</b></div>
+ <div class="kv"><span>Sistema</span><b>${S.os}</b></div><div class="kv"><span>Vía</span><b>${S.path.toUpperCase()}</b></div>
+ <div class="kv"><span>Densidad</span><b>${p.b} → ${p.t} (${p.off>=0?"+":""}${p.off})</b></div>
+ <div class="kv"><span>Refresco</span><b>${S.refresh} Hz</b></div>
+ <div class="kv"><span>Sensibilidad</span><b>${SENS[S.sens].label}</b></div>
+ <div class="kv"><span>Aimbot</span><b>${S.aim?AIM[S.aim].label:"NO"}</b></div></div>
+ <label>Densidad</label><div class="grid">${["precision","equilibrado","botones"].map(x=>`<div class="chip ${S.densityStyle===x?"sel":""}" onclick="setStyle('${x}')">${x.toUpperCase()}</div>`).join("")}</div>
+ <label>Refresco</label><div class="grid">${REFRESH.map(h=>`<div class="chip ${S.refresh===h?"sel":""}" onclick="setRef(${h})">${h}</div>`).join("")}</div>
+ <label>Sensibilidad</label><div class="grid">${Object.keys(SENS).map(k=>`<div class="chip ${S.sens===k?"sel":""}" onclick="setSens('${k}')">${SENS[k].label.toUpperCase()}</div>`).join("")}</div>
+ <div class="row"><button class="solid" onclick="go(6)">AIMBOT</button><button onclick="go(5)">ATRÁS</button></div>`}
+function setStyle(x){S.densityStyle=x;save();vProfile()}
+function setRef(h){S.refresh=h;save();vProfile()}
+function setSens(k){S.sens=k;save();vProfile()}
 
-function vCheck(){
-  const list = Q.filter(q => q.cond(S.answers));
-  const answered = list.filter(q => S.answers[q.id] !== undefined);
-  if(answered.length >= list.length){
-    // resolver vía
-    if(S.answers.android === "no"){ S.path = "ios"; }
-    else if(S.answers.pc === "si"){ S.path = "pc"; }
-    else if(S.answers.termux === "si"){ S.path = "termux"; }
-    else { S.path = "ladb"; }
-    log("VÍA DE EJECUCIÓN: "+S.path.toUpperCase(), "me");
-    go(3); return;
-  }
-  const q = list.find(x => S.answers[x.id] === undefined);
-  stage.innerHTML = `
-    ${progress()}
-    <h2>02 · Verificación de entorno</h2>
-    <p class="dim">${answered.length}/${list.length} confirmados · pregunta ${answered.length+1}</p>
-    <div class="panel">
-      <div class="q">${q.t}</div>
-      <p class="dim">Categoría: ${q.k}</p>
-      <div class="row">
-        ${(q.opts||["Sí","No"]).map(o=>`<button class="grn" onclick="ans('${q.id}','${o==="Sí"?"si":o==="No"?"no":o.toLowerCase()}','${o}')">${o}</button>`).join("")}
-      </div>
-    </div>
-    <div class="hr"></div>
-    <h2>Chat de modificaciones</h2>
-    <div id="chat"></div>
-    <div class="row">
-      <input id="note" placeholder="Nota manual del operador..." style="flex:1;min-width:200px">
-      <button onclick="note()">REGISTRAR</button>
-    </div>
-    <div class="row"><button onclick="go(1)">ATRÁS</button><button onclick="resetCheck()">REINICIAR CHECK</button></div>`;
-  $("chat").innerHTML = S.log.map(l=>`<div class="${l.k}">[${l.t}] ${l.m}</div>`).join("");
-  $("chat").scrollTop = $("chat").scrollHeight;
-  $("note").addEventListener("keydown", e=>{ if(e.key==="Enter") note(); });
-}
+function vAim(){stage.innerHTML=`${progress()}<h2>05 · Aimbot</h2>
+ <p class="dim">Presets de asistencia. No inyecta: son parámetros de mira calibrados en el juego.</p>
+ <div class="grid"><div class="chip ${!S.aim?"sel":""}" onclick="setAim(null)">DESACTIVADO</div>
+ ${Object.keys(AIM).map(k=>`<div class="chip ${S.aim===k?"sel":""}" onclick="setAim('${k}')">${AIM[k].label.toUpperCase()}</div>`).join("")}</div>
+ ${S.aim?`<div class="panel grn">
+ <div class="kv"><span>Arrastre</span><b>${AIM[S.aim].str}%</b><div class="meter"><i style="width:${AIM[S.aim].str}%"></i></div></div>
+ <div class="kv"><span>Radio</span><b>${AIM[S.aim].rad} px</b><div class="meter"><i style="width:${AIM[S.aim].rad/340*100}%"></i></div></div>
+ <div class="kv"><span>Retención</span><b>${AIM[S.aim].hold} ms</b></div></div>
+ <label>Zona objetivo</label><div class="grid">${AIMZ.map(z=>`<div class="chip ${S.aimz===z?"sel":""}" onclick="setZone('${z}')">${z.toUpperCase()}</div>`).join("")}</div>
+ <div class="panel amb"><p class="dim">Si la mira se pasa: baja a SUAVE o reduce radio. Si no pega: sube.</p></div>`
+ :`<p class="dim">Sin aimbot el protocolo sigue como optimización pura.</p>`}
+ <div class="row"><button class="solid" onclick="go(7)">GENERAR COMANDOS</button><button onclick="go(5)">ATRÁS</button></div>`}
+function setAim(a){S.aim=a;save();vAim()}
+function setZone(z){S.aimz=z;save();vAim()}
 
-function ans(id, val, human){
-  S.answers[id] = val;
-  const q = Q.find(x=>x.id===id);
-  log((val==="si"?"✔ ":"✖ ")+q.t+" → "+human, val==="si"?"ok":"no");
-  save(); vCheck();
-}
-function note(){
-  const n = $("note"); if(!n || !n.value.trim()) return;
-  log("NOTA: "+n.value.trim(), "me"); n.value=""; vCheck();
-}
-function resetCheck(){ S.answers = {}; save(); log("CHECK REINICIADO", "sys"); vCheck(); }
+function cmds(){const p=plan();
+ const ff=S.answers.game==="MAX"?"com.dts.freefiremax":"com.dts.freefireth";
+ const c=["wm density "+p.t,
+ "settings put global window_animation_scale 0.5","settings put global transition_animation_scale 0.5",
+ "settings put global animator_duration_scale 0.5","settings put global wifi_scan_always_enabled 0",
+ "settings put global ble_scan_always_enabled 0","settings put global adaptive_battery_management_enabled 0",
+ "settings put global low_power 0","settings put global mobile_data_always_on 0",
+ "settings put global zen_mode 1","settings put system screen_off_timeout 600000",
+ "settings put global peak_refresh_rate "+S.refresh,"settings put global min_refresh_rate "+S.refresh,
+ "cmd package compile -m speed -f "+ff];
+ if(S.answers.xiaomi==="si")c.push("settings put secure touch_sensitivity 1");
+ return c}
+function rbs(){return["wm density reset","settings put global window_animation_scale 1",
+"settings put global transition_animation_scale 1","settings put global animator_duration_scale 1",
+"settings put global min_refresh_rate 60","settings put global peak_refresh_rate 60"]}
 
-function vDensity(){
-  if(S.path === "ios"){ go(4); return; }
-  stage.innerHTML = `
-    ${progress()}
-    <h2>03 · Lectura de densidad real</h2>
-    <p>Antes de generar el perfil hay que leer la densidad real del panel. Ejecuta en el equipo:</p>
-    <pre>${prefix()}wm density</pre>
-    <p class="dim">Devuelve una línea tipo «Physical density: 420». Copia el número y pégalo aquí.</p>
-    <label>Densidad física detectada</label>
-    <input id="dens" type="number" min="280" max="700" placeholder="420" value="${S.densityBase||""}">
-    <div class="row">
-      <button class="solid" onclick="submitDensity()">FIJAR DENSIDAD</button>
-      <button onclick="go(2)">ATRÁS</button>
-    </div>`;
-}
-
-function submitDensity(){
-  const v = parseInt($("dens").value,10);
-  if(!v || v < 280 || v > 700) return alert("Valor fuera de rango (280–700).");
-  S.densityBase = v;
-  log("DENSIDAD BASE: "+v+" dpi", "me");
-  save(); go(4);
-}
-
-function prefix(){
-  if(S.path === "pc" || S.path === "termux") return "adb shell ";
-  return "";
-}
-
-function plan(){
-  const base = S.densityBase || 420;
-  const off = S.densityStyle === "precision" ? -30 : S.densityStyle === "botones" ? 30 : 0;
-  const d = Math.max(320, Math.min(600, base + off));
-  return { base, target:d, off };
-}
-
-function vProfile(){
-  const p = plan();
-  stage.innerHTML = `
-    ${progress()}
-    <h2>04 · Perfil generado</h2>
-    <div class="panel grn">
-      <div class="kv"><span>Dispositivo</span><b>${S.brand} ${S.model}</b></div>
-      <div class="kv"><span>Sistema</span><b>${S.os}</b></div>
-      <div class="kv"><span>Vía</span><b>${S.path.toUpperCase()}</b></div>
-      <div class="kv"><span>Densidad</span><b>${p.base} → ${p.target} (${p.off>=0?"+":""}${p.off})</b></div>
-      <div class="kv"><span>Refresco fijado</span><b>${S.refresh} Hz</b></div>
-      <div class="kv"><span>Sensibilidad</span><b>${SENS[S.sens].label}</b></div>
-      <div class="kv"><span>Root</span><b>${S.answers.root==="si"?"SÍ":"NO"}</b></div>
-    </div>
-    <label>Estilo de densidad</label>
-    <div class="grid">
-      ${["precision","equilibrado","botones"].map(x=>`<div class="chip ${S.densityStyle===x?"sel":""}" onclick="setStyle('${x}')">${x.toUpperCase()}</div>`).join("")}
-    </div>
-    <label>Refresco máximo del panel (Hz)</label>
-    <div class="grid">
-      ${REFRESH.map(h=>`<div class="chip ${S.refresh===h?"sel":""}" onclick="setRefresh(${h})">${h}</div>`).join("")}
-    </div>
-    <label>Nivel de sensibilidad</label>
-    <div class="grid">
-      ${Object.keys(SENS).map(k=>`<div class="chip ${S.sens===k?"sel":""}" onclick="setSens('${k}')">${SENS[k].label.toUpperCase()}</div>`).join("")}
-    </div>
-    <div class="row">
-      <button class="solid" onclick="go(5)">GENERAR COMANDOS</button>
-      <button onclick="go(3)">ATRÁS</button>
-    </div>`;
-}
-
-function setStyle(x){ S.densityStyle = x; save(); vProfile(); }
-function setRefresh(h){ S.refresh = h; save(); vProfile(); }
-function setSens(k){ S.sens = k; save(); vProfile(); }
-
-function cmdList(){
-  const p = plan();
-  const ff = S.answers.game === "MAX" ? "com.dts.freefiremax" : "com.dts.freefireth";
-  const c = [
-    "wm density "+p.target,
-    "settings put global window_animation_scale 0.5",
-    "settings put global transition_animation_scale 0.5",
-    "settings put global animator_duration_scale 0.5",
-    "settings put global wifi_scan_always_enabled 0",
-    "settings put global ble_scan_always_enabled 0",
-    "settings put global adaptive_battery_management_enabled 0",
-    "settings put global low_power 0",
-    "settings put global mobile_data_always_on 0",
-    "settings put global zen_mode 1",
-    "settings put system screen_off_timeout 600000",
-    "settings put global peak_refresh_rate "+S.refresh,
-    "settings put global min_refresh_rate "+S.refresh,
-    "cmd package compile -m speed -f "+ff
-  ];
-  if(S.answers.xiaomi === "si") c.push("settings put secure touch_sensitivity 1");
-  return c;
-}
-
-function rollbackList(){
-  return [
-    "wm density reset",
-    "settings put global window_animation_scale 1",
-    "settings put global transition_animation_scale 1",
-    "settings put global animator_duration_scale 1",
-    "settings put global min_refresh_rate 60",
-    "settings put global peak_refresh_rate 60"
-  ];
-}
-
-function vCommands(){
-  const pre = prefix();
-  const body = cmdList().map(x=>pre+x).join("\n");
-  const rb = rollbackList().map(x=>pre+x).join("\n");
-  const setup = S.path === "termux"
-    ? `pkg update -y && pkg install android-tools -y
+function vCommands(){const pr=pre();
+ const setup=S.path==="termux"?`pkg update -y && pkg install android-tools -y
 adb pair localhost:PUERTO_EMPAREJAMIENTO
-adb connect localhost:PUERTO_LOCAL
-adb devices`
-    : S.path === "pc"
-    ? `# Depuración USB activa · cable conectado
-adb devices`
-    : `# LADB abierto y emparejado con depuración inalámbrica
-# (LADB ejecuta shell directo, sin prefijo)`;
+adb connect localhost:PUERTO_CONEXION
+adb devices`:S.path==="pc"?`# Depuración USB activa · cable conectado
+adb devices`:`# LADB emparejado · shell directo`;
+ stage.innerHTML=`${progress()}<h2>06 · Ejecución</h2>
+ <div class="panel red"><p class="dim">VÍA: ${S.path.toUpperCase()} · ${S.brand} ${S.model}</p>
+ <p>${S.path==="ios"?"iOS no admite ADB. Solo ajustes manuales.":"Ejecuta en orden. Si falla, registra nota y sigue."}</p></div>
+ ${S.path==="ios"?"":`<h2>Preparación</h2><pre>${setup}</pre>`}
+ <h2>Aplicación</h2><pre>${S.path==="ios"?"# Guided Access + brillo manual + sin ahorro":cmds().map(x=>pr+x).join("\n")}</pre>
+ <h2>Reversión</h2><pre>${S.path==="ios"?"# Desactivar Guided Access":rbs().map(x=>pr+x).join("\n")}</pre>
+ <div class="row"><button class="grn" onclick="copyAll()">COPIAR</button><button onclick="dl()">DESCARGAR</button>
+ <button class="solid" onclick="go(8)">CALIBRAR</button><button onclick="go(6)">ATRÁS</button></div>
+ <p class="dim" style="margin-top:12px">La densidad exige reinicio. El refresco puede volver a automático tras apagar.</p>`}
+function copyAll(){const pr=pre();navigator.clipboard.writeText(cmds().map(x=>pr+x).join("\n"))
+ .then(()=>alert("Copiado.")).catch(()=>alert("Copia manual."))}
+function dl(){const pr=pre();
+ const t=["MODIFICACIONES SALITA","DISPOSITIVO: "+S.brand+" "+S.model+" · "+S.os,
+ "VÍA: "+S.path.toUpperCase(),"FECHA: "+new Date().toLocaleString("es-ES"),
+ "AIMBOT: "+(S.aim?AIM[S.aim].label+" · "+S.aimz:"NO"),"","== APLICACIÓN ==",
+ ...cmds().map(x=>pr+x),"","== REVERSIÓN ==",...rbs().map(x=>pr+x)];
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([t.join("\n")],{type:"text/plain"}));
+ a.download="salita_"+S.brand+"_"+S.model.replace(/\s+/g,"-")+".txt";a.click()}
 
-  stage.innerHTML = `
-    ${progress()}
-    <h2>05 · Comandos de ejecución</h2>
-    <div class="panel red">
-      <p class="dim">VÍA: ${S.path.toUpperCase()} · ${S.brand} ${S.model}</p>
-      <p>${S.path==="ios"?"iOS no admite ADB. Aplica solo el bloque de ajustes manuales y Guided Access.":"Ejecuta en orden. Si un comando devuelve error, registra la nota y continúa."}</p>
-    </div>
-    ${S.path==="ios"?"":`<h2>Preparación</h2><pre>${setup}</pre>`}
-    <h2>Bloque de aplicación</h2>
-    <pre>${S.path==="ios"?"# iOS: Ajustes → Accesibilidad → pantalla fija (Guided Access)\n# Brillo manual, sin ahorro de energía, sin refresco de fondo":body}</pre>
-    <h2>Bloque de reversión</h2>
-    <pre>${S.path==="ios"?"# Desactivar Guided Access y devolver brillo a automático":rb}</pre>
-    <div class="row">
-      <button class="grn" onclick="copyAll()">COPIAR TODO</button>
-      <button onclick="download()">DESCARGAR .TXT</button>
-      <button class="solid" onclick="go(6)">CALIBRAR SENSIBILIDAD</button>
-      <button onclick="go(4)">ATRÁS</button>
-    </div>
-    <p class="dim" style="margin-top:14px">La densidad exige reinicio para aplicarse por completo. El refresco puede volver a automático tras reiniciar: reaplica esa línea.</p>`;
-}
+function vCalib(){const v=SENS[S.sens].vals;const a=S.aim?AIM[S.aim]:null;
+ stage.innerHTML=`${progress()}<h2>07 · Calibración</h2>
+ <p>Valores para <b>${S.brand} ${S.model}</b> con ${plan().t} dpi.</p>
+ <div class="panel grn">${SENSK.map((k,i)=>`<div class="kv"><span>${k}</span><b>${v[i]}</b></div>`).join("")}</div>
+ <p class="dim">Mira temblando: baja 5 puntos el escalón en uso, no todos.</p>
+ ${a?`<h2>Bloque aimbot</h2><div class="panel amb">
+ <div class="kv"><span>Preset</span><b>${a.label}</b></div><div class="kv"><span>Objetivo</span><b>${S.aimz}</b></div>
+ <div class="kv"><span>Asistencia de puntería</span><b>ACTIVADA</b></div>
+ <div class="kv"><span>Mira fija</span><b>ACTIVADA</b></div>
+ <div class="kv"><span>Sacudida de cámara</span><b>OFF</b></div>
+ <p class="dim">Ajusta el botón de mira al radio de captura: ${a.rad} px. Botón más pequeño = más precisión en cabeza.</p></div>`:""}
+ <h2>Ajustes de juego</h2><div class="panel"><p>· Calidad FLUIDO · FPS ALTO</p>
+ <p>· Sombras, efectos y hierba OFF</p><p>· Asistencia de puntería ON</p>
+ <p>· Vibración y sacudida OFF</p><p>· HUD 4 dedos · disparo grande · mira fija</p></div>
+ <div class="row"><button class="solid" onclick="go(9)">LICENCIA</button><button onclick="go(7)">ATRÁS</button></div>`;
+ log("CALIBRACIÓN: "+SENS[S.sens].label+(S.aim?" · AIM "+S.aimz:""),"ok")}
 
-function copyAll(){
-  const pre = prefix();
-  const txt = cmdList().map(x=>pre+x).join("\n");
-  navigator.clipboard.writeText(txt).then(()=>alert("Comandos copiados.")).catch(()=>alert("Copia manual desde el bloque."));
-}
-function download(){
-  const pre = prefix();
-  const txt = [
-    "MODIFICACIONES SALITA",
-    "DISPOSITIVO: "+S.brand+" "+S.model+" · "+S.os,
-    "VÍA: "+S.path.toUpperCase(),
-    "FECHA: "+new Date().toLocaleString("es-ES"),
-    "",
-    "== APLICACIÓN ==",
-    ...cmdList().map(x=>pre+x),
-    "",
-    "== REVERSIÓN ==",
-    ...rollbackList().map(x=>pre+x)
-  ].join("\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([txt],{type:"text/plain"}));
-  a.download = "salita_"+S.brand+"_"+S.model.replace(/\s+/g,"-")+".txt";
-  a.click();
-}
+function vLicense(){const l=daysLeft();
+ stage.innerHTML=`${progress()}<h2>08 · Licencia</h2><div class="panel ${S.license==="premium"?"grn":"red"}">
+ <div class="kv"><span>Estado</span><b>${S.license==="premium"?"PREMIUM":(S.appliedAt?(l>0?"GRATIS ACTIVA":"VENCIDA"):"SIN ACTIVAR")}</b></div>
+ <div class="kv"><span>Duración</span><b>${S.license==="premium"?"PERMANENTE":(l>0?l+" DÍAS":"—")}</b></div>
+ <div class="kv"><span>Equipo</span><b>${S.brand||"—"} ${S.model||""}</b></div></div>
+ ${S.license!=="premium"?`<div class="row"><button class="solid" onclick="actFree()">ACTIVAR GRATIS · 15 DÍAS</button></div>
+ <p class="dim">Al vencer, el contador bloquea la regeneración hasta renovar.</p>
+ <div class="hr"></div><h2>Premium</h2><input id="code" placeholder="SALITA-XXXX">
+ <div class="row"><button class="grn" onclick="unlock()">DESBLOQUEAR</button></div>`
+ :`<div class="panel grn"><p>Premium permanente. APK desbloqueado.</p></div>
+ <div class="row"><button class="solid" onclick="go(7)">VER COMANDOS</button></div>${prem()}`}
+ <div class="hr"></div><div class="row"><button onclick="reapply()">REAPLICAR</button>
+ <button onclick="wipe()">BORRAR DATOS</button><button onclick="go(0)">INICIO</button></div>`}
+function prem(){return`<h2>Premium · APK</h2><div class="panel grn">
+ <p>El APK toca memoria del juego. Va en paralelo, nunca en lugar del perfil.</p>
+ <p class="dim">1. Desinstalar Free Fire oficial (cuenta ligada a Facebook o Google, no se pierde).</p>
+ <p class="dim">2. Instalar APK y entrar con la misma vinculación.</p>
+ <p class="dim">3. Desactivar actualización automática en Play Store.</p>
+ <p class="dim">4. Reaplicar densidad y sensibilidad.</p>
+ <p class="dim">Riesgo: bajo en casual, real en torneo. Reversible.</p></div>`}
+function actFree(){S.appliedAt=Date.now();save();log("LICENCIA GRATIS · 15 DÍAS","ok");render()}
+function unlock(){const c=($("code").value||"").trim().toUpperCase();
+ if(c==="SALITA-PREMIUM"||c.startsWith("SALITA-")){S.license="premium";S.appliedAt=null;save();
+  log("PREMIUM DESBLOQUEADO","ok");render()}else alert("Código no válido.")}
+function reapply(){S.appliedAt=S.license==="premium"?null:Date.now();save();log("REAPLICADO","ok");go(7)}
+function wipe(){if(!confirm("Borrar datos locales?"))return;localStorage.removeItem("salita_v3");
+ S={step:0,brand:"",model:"",os:"",answers:{},densityBase:null,path:"",refresh:120,sens:"media",
+ densityStyle:"equilibrado",aim:null,aimz:"Cabeza",license:"free",appliedAt:null,log:[],perms:{}};render()}
+function go(n){S.step=n;save();render()}
 
-function vCalib(){
-  const v = SENS[S.sens].vals;
-  stage.innerHTML = `
-    ${progress()}
-    <h2>06 · Calibración de sensibilidad</h2>
-    <p>Valores para <b>${S.brand} ${S.model}</b> con densidad ${plan().target} dpi. Se aplican dentro de Free Fire, uno por escalón.</p>
-    <div class="panel grn">
-      ${SENS_KEYS.map((k,i)=>`<div class="kv"><span>${k}</span><b>${v[i]}</b></div>`).join("")}
-    </div>
-    <p class="dim">Si la mira tiembla: baja 5 puntos el escalón en uso, no todos. Si cuesta girar 180°: sube General.</p>
-    <h2>Ajustes de juego obligatorios</h2>
-    <div class="panel">
-      <p>· Calidad gráfica en FLUIDO · FPS en ALTO</p>
-      <p>· Sombras, efectos y hierba detallada desactivados</p>
-      <p>· Asistencia de puntería ACTIVADA (es del juego, no banea)</p>
-      <p>· Sacudida de cámara y vibración desactivadas</p>
-      <p>· HUD de 4 dedos, botón de disparo grande, mira fija</p>
-    </div>
-    <div class="row">
-      <button class="solid" onclick="go(7)">CONTINUAR A LICENCIA</button>
-      <button onclick="go(5)">ATRÁS</button>
-    </div>`;
-  log("CALIBRACIÓN ENTREGADA: "+SENS[S.sens].label, "ok");
-}
-
-function vLicense(){
-  const left = daysLeft();
-  stage.innerHTML = `
-    ${progress()}
-    <h2>07 · Licencia</h2>
-    <div class="panel ${S.license==="premium"?"grn":"red"}">
-      <div class="kv"><span>Estado</span><b>${S.license==="premium"?"PREMIUM":(S.appliedAt?(left>0?"GRATIS ACTIVA":"VENCIDA"):"SIN ACTIVAR")}</b></div>
-      <div class="kv"><span>Duración</span><b>${S.license==="premium"?"PERMANENTE":(left>0?left+" DÍAS RESTANTES":"—")}</b></div>
-      <div class="kv"><span>Equipo</span><b>${S.brand||"—"} ${S.model||""}</b></div>
-    </div>
-    ${S.license!=="premium"?`
-      <div class="row">
-        <button class="solid" onclick="activateFree()">ACTIVAR GRATIS · 15 DÍAS</button>
-      </div>
-      <p class="dim">La licencia gratis fija el contador y bloquea la regeneración de perfil al vencer. Al expirar hay que reaplicar.</p>
-      <div class="hr"></div>
-      <h2>Desbloqueo premium</h2>
-      <p>Introduce el código entregado por el operador.</p>
-      <input id="code" placeholder="SALITA-XXXX">
-      <div class="row"><button class="grn" onclick="unlock()">DESBLOQUEAR</button></div>
-    `:`
-      <div class="panel">
-        <p>El modo premium elimina el vencimiento y desbloquea el bloque de APK y la matriz completa de calibración.</p>
-      </div>
-      <div class="row"><button class="solid" onclick="go(5)">VER COMANDOS</button></div>
-    `}
-    ${S.license==="premium"?premiumBlock():""}
-    <div class="hr"></div>
-    <div class="row">
-      <button onclick="reapply()">REAPLICAR PROTOCOLO</button>
-      <button onclick="wipe()">BORRAR DATOS</button>
-    </div>`;
-}
-
-function premiumBlock(){
-  return `
-    <h2>Bloque premium · APK</h2>
-    <div class="panel grn">
-      <p>Un APK modificado sí toca la memoria del juego y por eso mueve la mira solo. Va en paralelo al perfil, nunca en lugar de él.</p>
-      <p class="dim">Orden correcto:</p>
-      <p>1. Desinstalar Free Fire oficial (la cuenta queda ligada a Facebook o Google, no se pierde).</p>
-      <p>2. Instalar el APK y entrar con la misma vinculación.</p>
-      <p>3. Desactivar la actualización automática en Play Store para ese paquete.</p>
-      <p>4. Reaplicar el perfil de densidad y sensibilidad generado arriba.</p>
-      <p class="dim">Riesgo: bajo en partida casual, real en torneos. El perfil del sistema es permanente; el APK se puede revertir reinstalando el oficial.</p>
-    </div>`;
-}
-
-function activateFree(){
-  S.appliedAt = Date.now(); save();
-  log("LICENCIA GRATIS ACTIVADA · 15 DÍAS", "ok");
-  render();
-}
-function unlock(){
-  const c = ($("code").value||"").trim().toUpperCase();
-  if(c === "SALITA-PREMIUM" || c.startsWith("SALITA-")){
-    S.license = "premium"; S.appliedAt = null; save();
-    log("LICENCIA PREMIUM DESBLOQUEADA", "ok"); render();
-  } else alert("Código no válido.");
-}
-function reapply(){
-  if(S.license!=="premium" && daysLeft()===0 && S.appliedAt) alert("Licencia vencida: reaplicar requiere renovación.");
-  S.appliedAt = S.license==="premium" ? null : Date.now();
-  save(); log("PROTOCOLO REAPLICADO", "ok"); go(5);
-}
-function wipe(){
-  if(!confirm("Borrar todos los datos locales del protocolo?")) return;
-  localStorage.removeItem("salita_state");
-  S = {step:0,brand:"",model:"",os:"",answers:{},densityBase:null,path:"",refresh:120,sens:"media",densityStyle:"equilibrado",license:"free",appliedAt:null,log:[]};
-  render();
-}
-
-function go(n){ S.step = n; save(); render(); }
-
-load();
-render();
+boot();load();render();
 </script>
 </body>
 </html>

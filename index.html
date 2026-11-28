@@ -1,711 +1,582 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🔥 LUXTIN SENCI 2.0 - Generador de Sensibilidades Free Fire</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MODIFICACIONES SALITA</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:linear-gradient(135deg,#0a0a12,#0a1a0a,#0a0a12,#0a0a1a);background-size:400% 400%;color:#fff;min-height:100vh;overflow-x:hidden;animation:bgAura 8s ease infinite}
-@keyframes bgAura{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-#app{max-width:500px;margin:0 auto;min-height:100vh;position:relative}
-
-/* INTRO HACKER */
-#intro{position:fixed;top:0;left:0;width:100%;height:100%;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
-#intro::after{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,#00ff41,transparent);animation:scanLine 2s linear infinite;z-index:3;box-shadow:0 0 10px #00ff41}
-#intro .matrix{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0.15;font-size:14px;line-height:16px;color:#00ff41;word-break:break-all;overflow:hidden;white-space:pre-wrap;padding:10px}
-#intro .glitch-wrap{position:relative;z-index:2;text-align:center}
-#intro .glitch{font-size:36px;font-weight:900;color:#00ff41;text-shadow:0 0 20px #00ff41;letter-spacing:3px;position:relative;animation:glitch 0.3s infinite}
-#intro .glitch::before,#intro .glitch::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%}
-#intro .glitch::before{color:#ff0040;animation:glitch1 0.3s infinite;clip-path:inset(20% 0 60% 0)}
-#intro .glitch::after{color:#00ffff;animation:glitch2 0.3s infinite;clip-path:inset(60% 0 20% 0)}
-#intro .sub{font-size:14px;color:#00ff41;margin-top:15px;letter-spacing:2px;opacity:0.7}
-#intro .loader-bar{width:200px;height:3px;background:#1a1a2e;margin-top:25px;overflow:hidden;border-radius:2px}
-#intro .loader-fill{height:100%;width:0;background:#00ff41;animation:loadBar 2.5s ease forwards;box-shadow:0 0 10px #00ff41}
-#intro .load-text{font-size:11px;color:#00ff41;margin-top:10px;opacity:0.5;font-family:monospace}
-@keyframes glitch{0%{transform:translate(0)}20%{transform:translate(-2px,2px)}40%{transform:translate(2px,-2px)}60%{transform:translate(-1px,1px)}80%{transform:translate(1px,-1px)}100%{transform:translate(0)}}
-@keyframes glitch1{0%{transform:translate(0)}20%{transform:translate(-3px,0)}40%{transform:translate(3px,0)}60%{transform:translate(-2px,0)}80%{transform:translate(2px,0)}100%{transform:translate(0)}}
-@keyframes glitch2{0%{transform:translate(0)}20%{transform:translate(3px,0)}40%{transform:translate(-3px,0)}60%{transform:translate(2px,0)}80%{transform:translate(-2px,0)}100%{transform:translate(0)}}
-@keyframes loadBar{0%{width:0}30%{width:30%}50%{width:50%}70%{width:70%}90%{width:90%}100%{width:100%}}
-#intro.hide{animation:introOut 0.6s ease forwards}
-@keyframes introOut{to{opacity:0;visibility:hidden;transform:scale(1.1)}}
-@keyframes scanLine{0%{top:0}100%{top:100%}}
-
-.screen{display:none;flex-direction:column;align-items:center;padding:20px;min-height:100vh;animation:fadeIn .4s ease}
-.screen.active{display:flex}
-@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-
-.logo{text-align:center;margin:25px 0 20px}
-.logo h1{font-size:30px;background:linear-gradient(135deg,#00ff41,#00cc33,#00ff41);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 30px rgba(0,255,65,.3);letter-spacing:2px}
-.logo .lux{font-size:14px;color:#00ff41;letter-spacing:4px;margin-top:3px;opacity:0.6}
-.logo .sub{font-size:13px;color:#888;margin-top:8px}
-
-.input-group{width:100%;margin-bottom:15px}
-.input-group label{display:block;font-size:13px;color:#00ff41;margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:1px}
-.input-group input,.input-group select{
-  width:100%;padding:14px 16px;background:#0d0d1a;border:2px solid #1a3a1a;border-radius:10px;
-  color:#fff;font-size:15px;outline:none;transition:border .3s}
-.input-group input:focus,.input-group select:focus{border-color:#00ff41;box-shadow:0 0 10px rgba(0,255,65,.2)}
-.input-group input::placeholder{color:#444}
-
-.btn{width:100%;padding:16px;background:linear-gradient(135deg,#00cc33,#00ff41);border:none;border-radius:12px;
-  color:#000;font-size:16px;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:1px;
-  transition:transform .2s,box-shadow .3s;margin-top:10px}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,255,65,.4)}
-.btn:active{transform:translateY(0)}
-
-/* FIX: Mode cards con mejor espaciado */
-.mode-card{width:100%;background:#0d0d1a;border:2px solid #1a3a1a;border-radius:14px;padding:18px;margin-bottom:16px;cursor:pointer;transition:all .3s}
-.mode-card:hover{border-color:#00ff41;transform:translateY(-3px)}
-.mode-card.selected{border-color:#00ff41;background:#0a1a0a;box-shadow:0 0 20px rgba(0,255,65,.15)}
-.mode-card .icon{font-size:32px;margin-bottom:8px}
-.mode-card h3{font-size:16px;color:#00ff41;margin-bottom:5px}
-.mode-card p{font-size:12px;color:#888;line-height:1.5}
-.mode-card .weapons{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
-.mode-card .weapon-tag{background:#0a2a0a;padding:4px 10px;border-radius:6px;font-size:11px;color:#00ff41;border:1px solid #1a3a1a}
-
-.sub-mode{display:none;width:100%;margin-top:8px;margin-bottom:8px}
-.sub-mode.active{display:block;animation:fadeIn .3s}
-.sub-mode .weapon-card{background:#080815;border:1px solid #1a2a1a;padding:12px 16px;border-radius:10px;margin-bottom:10px;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:12px}
-.sub-mode .weapon-card:hover{border-color:#00ff41;background:#0a1a0a}
-.sub-mode .weapon-card.selected{border-color:#00ff41;background:#0a1a0a}
-.sub-mode .weapon-card .w-icon{font-size:28px}
-.sub-mode .weapon-card .w-info h4{font-size:14px;color:#fff}
-.sub-mode .weapon-card .w-info p{font-size:11px;color:#888;margin-top:2px}
-
-.loading-screen{justify-content:center}
-.spinner{width:80px;height:80px;border:5px solid #0d0d1a;border-top:5px solid #00ff41;border-right:5px solid #00cc33;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:25px}
-@keyframes spin{to{transform:rotate(360deg)}}
-.loading-text{font-size:16px;color:#00ff41;text-align:center}
-.loading-text .dots{animation:dots 1.5s infinite}
-@keyframes dots{0%,20%{opacity:0}50%{opacity:1}100%{opacity:0}}
-.loading-device{text-align:center;margin-top:15px;color:#666;font-size:13px}
-
-.results-screen{padding:20px}
-.result-header{text-align:center;margin-bottom:20px}
-.result-header .check{font-size:50px;margin-bottom:10px}
-.result-header h2{font-size:20px;color:#00ff41}
-.result-header .device-info{font-size:13px;color:#888;margin-top:5px}
-.result-header .mode-info{font-size:12px;color:#00ff41;margin-top:3px;font-weight:600}
-
-.sens-grid{width:100%;display:grid;gap:10px;margin-bottom:20px}
-.sens-card{background:#0d0d1a;border:1px solid #1a3a1a;border-radius:10px;padding:14px 16px;transition:transform .2s}
-.sens-card:hover{transform:scale(1.02)}
-.sens-row{display:flex;justify-content:space-between;align-items:center;width:100%}
-.sens-row .label{font-size:13px;color:#aaa;display:flex;align-items:center;gap:6px}
-.sens-row .label .icon{font-size:18px;line-height:1}
-.sens-row .value{font-size:22px;font-weight:700;color:#00ff41;text-align:right;min-width:60px}
-.sens-card .bar{width:100%;height:6px;background:#1a2a1a;border-radius:3px;margin-top:10px;overflow:hidden}
-.sens-card .bar-fill{height:100%;background:linear-gradient(90deg,#00cc33,#00ff41,#00ffff);border-radius:3px;transition:width 1s ease}
-
-.skills-box{background:#080815;border-left:3px solid #00ff41;padding:14px;border-radius:0 10px 10px 0;margin-bottom:15px}
-.skills-box h4{font-size:13px;color:#00ff41;margin-bottom:8px}
-.skill-item{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;color:#ccc}
-.skill-item .skill-icon{font-size:18px}
-.skill-item .skill-name{color:#fff;font-weight:600}
-.skill-item .skill-desc{color:#888;font-size:11px}
-
-.tip-box{background:#080815;border-left:3px solid #00ff41;padding:14px;border-radius:0 10px 10px 0;margin-bottom:15px}
-.tip-box h4{font-size:13px;color:#00ff41;margin-bottom:5px}
-.tip-box p{font-size:12px;color:#999;line-height:1.6}
-
-.footer{text-align:center;font-size:11px;color:#333;margin:20px 0 10px}
-.footer .brand{color:#00ff41;opacity:0.5}
-.update-banner{position:fixed;top:0;left:0;width:100%;padding:12px 20px;background:linear-gradient(135deg,#00ff41,#00ccff);color:#000;font-size:13px;font-weight:700;text-align:center;z-index:9998;transform:translateY(-100%);transition:transform .5s ease;box-shadow:0 4px 20px rgba(0,255,65,.4)}
-.update-banner.show{transform:translateY(0)}
-.update-banner .icon{font-size:16px;animation:spin 2s linear infinite;display:inline-block}
-@keyframes auraPulse{0%,100%{box-shadow:0 0 15px rgba(0,255,65,.2),0 0 30px rgba(0,255,65,.1)}50%{box-shadow:0 0 25px rgba(0,255,65,.4),0 0 50px rgba(0,255,65,.2)}}
-@keyframes textGlow{0%,100%{text-shadow:0 0 10px rgba(0,255,65,.5),0 0 20px rgba(0,255,65,.3)}50%{text-shadow:0 0 20px rgba(0,255,65,.8),0 0 40px rgba(0,255,65,.5)}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.sens-card{animation:auraPulse 3s ease infinite}
-.sens-card.special{animation:auraPulse 2s ease infinite}
-.logo h1{animation:textGlow 2s ease infinite}
-.mode-card{animation:float 4s ease infinite}
-#mode-todo-rojo{animation-delay:0s}
-#mode-decla{animation-delay:1s}
-.btn{animation:auraPulse 2.5s ease infinite}
-@keyframes auraPulse{0%,100%{box-shadow:0 0 15px rgba(0,255,65,.2),0 0 30px rgba(0,255,65,.1)}50%{box-shadow:0 0 25px rgba(0,255,65,.4),0 0 50px rgba(0,255,65,.2)}}
-@keyframes auraBorder{0%,100%{border-color:#00ff41;box-shadow:0 0 10px rgba(0,255,65,.3)}50%{border-color:#00ccff;box-shadow:0 0 20px rgba(0,153,255,.3)}}
-@keyframes textGlow{0%,100%{text-shadow:0 0 10px rgba(0,255,65,.5),0 0 20px rgba(0,255,65,.3)}50%{text-shadow:0 0 20px rgba(0,255,65,.8),0 0 40px rgba(0,255,65,.5)}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.sens-card{animation:auraPulse 3s ease infinite}
-.sens-card.special{animation:auraPulse 2s ease infinite}
-.logo h1{animation:textGlow 2s ease infinite}
-.mode-card{animation:float 4s ease infinite}
-#mode-todo-rojo{animation-delay:0s}
-#mode-decla{animation-delay:1s}
-.btn{animation:auraPulse 2.5s ease infinite}
-.sens-card.special{background:#0a0a2a;border:2px solid #0099ff;padding:18px 20px;box-shadow:0 0 15px rgba(0,153,255,.2)}
-.sens-card.special .sens-row{flex-direction:column;align-items:center;text-align:center;gap:8px}
-.sens-card.special .sens-row .label{font-size:15px;color:#0099ff;font-weight:600}
-.sens-card.special .sens-row .value{font-size:32px;font-weight:900;color:#00ccff;text-align:center;min-width:auto;text-shadow:0 0 10px rgba(0,153,255,.4)}
-.sens-card.special .bar{height:8px;margin-top:12px;background:#0a1a2a}
-.sens-special-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;margin-top:15px}
+:root{
+  --bg:#070708; --panel:#0d0d10; --line:#1e1e24; --txt:#d8d8dd;
+  --dim:#6b6b76; --red:#ff2b2b; --grn:#7dff6b; --amb:#ffb020;
+  --mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--txt); font-family:var(--mono);
+  font-size:14px; line-height:1.55; overflow-x:hidden;
+  background-image:
+    radial-gradient(ellipse at 20% -10%, rgba(255,43,43,.10), transparent 55%),
+    radial-gradient(ellipse at 90% 110%, rgba(125,255,107,.05), transparent 50%);
+}
+.scan{position:fixed;inset:0;pointer-events:none;z-index:9;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.32) 0 1px,transparent 1px 3px);
+  mix-blend-mode:multiply;opacity:.55}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:8;
+  box-shadow:inset 0 0 180px 40px rgba(0,0,0,.92)}
+header{border-bottom:1px solid var(--line);padding:14px 20px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  position:sticky;top:0;background:rgba(7,7,8,.94);z-index:20;backdrop-filter:blur(6px)}
+.brand{font-weight:700;letter-spacing:3px;font-size:15px;color:#fff;
+  text-shadow:0 0 14px rgba(255,43,43,.65)}
+.brand span{color:var(--red)}
+.tag{font-size:10px;color:var(--dim);letter-spacing:2px;border:1px solid var(--line);
+  padding:3px 8px;white-space:nowrap}
+.tag.on{color:var(--grn);border-color:rgba(125,255,107,.4)}
+.tag.warn{color:var(--amb);border-color:rgba(255,176,32,.4)}
+.tag.exp{color:var(--red);border-color:rgba(255,43,43,.45)}
+main{max-width:940px;margin:0 auto;padding:26px 20px 90px}
+h1{font-size:clamp(20px,4.4vw,34px);letter-spacing:4px;color:#fff;line-height:1.15}
+h1 em{color:var(--red);font-style:normal;text-shadow:0 0 18px rgba(255,43,43,.7)}
+h2{font-size:12px;letter-spacing:3px;color:var(--red);margin:26px 0 12px;
+  text-transform:uppercase;border-left:3px solid var(--red);padding-left:9px}
+p{color:#b9b9c2;margin:9px 0}
+.dim{color:var(--dim);font-size:12px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:16px;margin:14px 0}
+.panel.red{border-color:rgba(255,43,43,.35)}
+.panel.grn{border-color:rgba(125,255,107,.28)}
+button{font-family:var(--mono);font-size:12px;letter-spacing:2px;cursor:pointer;
+  background:transparent;color:var(--txt);border:1px solid var(--line);
+  padding:11px 16px;transition:.16s;text-transform:uppercase}
+button:hover{border-color:var(--red);color:#fff;background:rgba(255,43,43,.09);
+  box-shadow:0 0 18px rgba(255,43,43,.22)}
+button.solid{background:var(--red);color:#08080a;border-color:var(--red);font-weight:700}
+button.solid:hover{background:#ff4d4d;color:#000}
+button.grn{border-color:rgba(125,255,107,.4);color:var(--grn)}
+button.grn:hover{background:rgba(125,255,107,.1);border-color:var(--grn);color:#fff}
+button:disabled{opacity:.35;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}
+.chip{border:1px solid var(--line);padding:9px 11px;font-size:12px;cursor:pointer;
+  background:#0a0a0d;transition:.14s;text-align:center}
+.chip:hover{border-color:var(--red);color:#fff}
+.chip.sel{border-color:var(--red);color:#fff;background:rgba(255,43,43,.13);
+  box-shadow:0 0 14px rgba(255,43,43,.2)}
+input,select,textarea{width:100%;font-family:var(--mono);font-size:13px;color:var(--txt);
+  background:#0a0a0d;border:1px solid var(--line);padding:11px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--red);
+  box-shadow:0 0 0 1px rgba(255,43,43,.28)}
+label{display:block;font-size:11px;letter-spacing:2px;color:var(--dim);
+  margin:16px 0 6px;text-transform:uppercase}
+pre{background:#08080b;border:1px solid var(--line);border-left:3px solid var(--grn);
+  padding:13px;overflow-x:auto;font-size:12px;color:#cfd6cf;margin:10px 0;
+  white-space:pre-wrap;word-break:break-word}
+pre .c{color:var(--dim)}
+#chat{background:#050506;border:1px solid var(--line);height:210px;overflow-y:auto;
+  padding:11px;font-size:11.5px;line-height:1.7}
+#chat div{white-space:pre-wrap;word-break:break-word}
+#chat .ok{color:var(--grn)}
+#chat .no{color:var(--amb)}
+#chat .sys{color:var(--dim)}
+#chat .err{color:var(--red)}
+#chat .me{color:#fff}
+.bar{height:3px;background:var(--line);margin:14px 0 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);
+  transition:width .35s;box-shadow:0 0 10px var(--red)}
+.q{font-size:15px;color:#fff;margin:6px 0 4px}
+.kv{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--line);
+  padding:7px 0;font-size:12.5px}
+.kv b{color:var(--grn);font-weight:400}
+.kv span{color:var(--dim)}
+.flick{animation:flick 4.2s infinite}
+@keyframes flick{0%,96%,100%{opacity:1}97%{opacity:.72}98%{opacity:1}99%{opacity:.85}}
+.glitch{position:relative}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;left:0;top:0;
+  width:100%;overflow:hidden}
+.glitch::before{color:var(--red);clip-path:inset(0 0 62% 0);animation:g1 3.4s infinite}
+.glitch::after{color:#4ff;clip-path:inset(58% 0 0 0);animation:g2 3.4s infinite}
+@keyframes g1{0%,92%,100%{transform:translate(0)}93%{transform:translate(-3px,-1px)}96%{transform:translate(2px,1px)}}
+@keyframes g2{0%,92%,100%{transform:translate(0)}94%{transform:translate(3px,1px)}97%{transform:translate(-2px,-1px)}}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--red);
+  vertical-align:-2px;animation:bl .9s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.hr{height:1px;background:var(--line);margin:22px 0}
+footer{border-top:1px solid var(--line);padding:16px 20px;color:var(--dim);
+  font-size:10.5px;letter-spacing:1.6px;text-align:center}
+@media(max-width:560px){main{padding:18px 14px 80px}.grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}}
 </style>
 </head>
 <body>
+<div class="scan"></div><div class="vig"></div>
 
-<!-- BANNER ACTUALIZACION -->
-<div class="update-banner" id="updateBanner">
-  <span class="icon">🔄</span> LUXTIN SENCI 2.0 — Actualizando sensibilidad para nueva version de Free Fire...
-</div>
-<!-- INTRO HACKER -->
-<div id="intro">
-  <div class="matrix" id="matrix"></div>
-  <div class="glitch-wrap">
-    <div class="glitch" data-text="LUXTIN SENCI 2.0">LUXTIN SENCI 2.0</div>
-    <div class="sub">// FREE FIRE SENSIBILITY GENERATOR</div>
-    <div class="loader-bar"><div class="loader-fill"></div></div>
-    <div class="load-text" id="loadText">> inicializando sistema...</div>
-  </div>
-</div>
+<header>
+  <div class="brand">MODIFICACIONES <span>SALITA</span></div>
+  <div id="licTag" class="tag">SIN LICENCIA</div>
+</header>
 
-<div id="app">
+<main id="stage"></main>
 
-<div class="screen active" id="screen1">
-  <div class="logo">
-    <h1>🔥 LUXTIN SENCI 2.0</h1>
-    <div class="lux">█▓▒░ SENSIBILIDAD PRO ░▒▓█</div>
-  <div style="display:inline-block;background:linear-gradient(135deg,#00ff41,#00ccff);color:#000;font-size:10px;font-weight:900;padding:2px 12px;border-radius:4px;margin-top:5px;letter-spacing:2px;animation:textGlow 1.5s ease infinite">⚡ LUXTIN SENCI 2.0 ⚡</div>
-    <div class="sub">Generador calibrado para tu dispositivo</div>
-  </div>
-  <div class="input-group">
-    <label>🏷️ Marca del dispositivo</label>
-    <input type="text" id="brandInput" list="brandList" placeholder="Ej: Samsung, Xiaomi, Motorola..." autocomplete="off">
-    <datalist id="brandList"></datalist>
-  </div>
-  <div class="input-group">
-    <label>📱 Modelo del dispositivo</label>
-    <input type="text" id="modelInput" list="modelList" placeholder="Ej: Galaxy A14, Redmi Note 12, Moto G..." autocomplete="off">
-    <datalist id="modelList"></datalist>
-  </div>
-  <button class="btn" onclick="goToScreen2()">CONTINUAR ➜</button>
-  <div class="footer"><span class="brand">LUXTIN SENCI 2.0</span> | Free Fire Sensibility</div>
-</div>
-
-<div class="screen" id="screen2">
-  <div class="logo">
-    <h1 style="font-size:22px">🎮 SELECCIONA MODO</h1>
-    <div class="sub">Elige tu estilo de juego</div>
-  </div>
-
-  <div class="mode-card" id="mode-todo-rojo" onclick="selectMode('todo-rojo')">
-    <div class="icon">🎯</div>
-    <h3>TODO ROJO (PvP Headshot)</h3>
-    <p>Sensibilidad calibrada para apuntar directo a la cabeza. Armas de un tiro, máxima precisión al primer disparo.</p>
-    <div class="weapons">
-      <span class="weapon-tag">Desert Eagle</span>
-      <span class="weapon-tag">Escopeta</span>
-      <span class="weapon-tag">M1014</span>
-      <span class="weapon-tag">🔥 Freestyle</span>
-    </div>
-  </div>
-
-  <div class="sub-mode" id="sub-todo-rojo">
-    <div class="weapon-card" onclick="selectWeapon('todo-rojo','desert')">
-      <div class="w-icon">🔫</div>
-      <div class="w-info"><h4>Desert Eagle</h4><p>Un tiro a la cabeza = muerte. Precisión máxima.</p></div>
-    </div>
-    <div class="weapon-card" onclick="selectWeapon('todo-rojo','escopeta')">
-      <div class="w-icon">💥</div>
-      <div class="w-info"><h4>Escopeta</h4><p>Un tiro de cerca. Sensibilidad alta para giro rápido.</p></div>
-    </div>
-    <div class="weapon-card" onclick="selectWeapon('todo-rojo','m1014')">
-      <div class="w-icon">🔬</div>
-      <div class="w-info"><h4>M1014</h4><p>Auto-escopeta. Calibrada para headshot en cada disparo.</p></div>
-    </div>
-    <div class="weapon-card" onclick="selectWeapon('todo-rojo','freestyle')">
-      <div class="w-icon">🔥</div>
-      <div class="w-info"><h4>FREESTYLE (Todas las armas)</h4><p>Jugadas con todas las armas pegando todo rojo. Sensibilidad calibrada para headshot con cualquier arma.</p></div>
-    </div>
-  </div>
-
-  <div class="mode-card" id="mode-decla" onclick="selectMode('decla')">
-    <div class="icon">⚡</div>
-    <h3>DECLA (Ráfaga controlada)</h3>
-    <p>Armas de muchos tiros que se quedan pegadas a la cabeza. Sensibilidad controlada para que no se pase de la cabeza al disparar rápido.</p>
-    <div class="weapons">
-      <span class="weapon-tag">AK47</span>
-      <span class="weapon-tag">MP5</span>
-      <span class="weapon-tag">M4A1</span>
-      <span class="weapon-tag">XM8</span>
-    </div>
-  </div>
-
-  <div class="sub-mode" id="sub-decla">
-    <div class="weapon-card" onclick="selectWeapon('decla','ak47')">
-      <div class="w-icon">🔫</div>
-      <div class="w-info"><h4>AK / AR (Ráfaga)</h4><p>Control de retroceso. Se queda en la cabeza.</p></div>
-    </div>
-    <div class="weapon-card" onclick="selectWeapon('decla','smg')">
-      <div class="w-icon">⚡</div>
-      <div class="w-info"><h4>SMG / MP5</h4><p>Disparo rápido pegado a la cabeza sin pasarse.</p></div>
-    </div>
-    <div class="weapon-card" onclick="selectWeapon('decla','auto')">
-      <div class="w-icon">🔄</div>
-      <div class="w-info"><h4>Automática general</h4><p>Cualquier arma automática. Calibración balanceada.</p></div>
-    </div>
-  </div>
-
-  <button class="btn" id="generateBtn" onclick="generate()" style="margin-top:15px;opacity:.5;pointer-events:none">⚙️ GENERAR SENSIBILIDAD</button>
-  <div class="footer">Selecciona un modo y arma para continuar</div>
-</div>
-
-<div class="screen loading-screen" id="screen3">
-  <div class="spinner"></div>
-  <div class="loading-text">Calibrando sensibilidad<span class="dots">...</span></div>
-  <div class="loading-device" id="loadingDevice"></div>
-</div>
-
-<div class="screen results-screen" id="screen4">
-  <div class="result-header">
-    <div class="check">✅</div>
-    <h2>¡SENSIBILIDAD LISTA!</h2>
-    <div class="device-info" id="resultDevice"></div>
-    <div class="mode-info" id="resultMode"></div>
-  </div>
-  <div class="sens-grid" id="sensGrid"></div>
-  <div class="skills-box" id="skillsBox" style="display:none">
-    <h4>🧠 HABILIDADES RECOMENDADAS PARA DECLA</h4>
-    <div id="skillsList"></div>
-  </div>
-  <div class="tip-box">
-    <h4>💡 TIPS PARA USAR ESTA SENSIBILIDAD</h4>
-    <p id="resultTips"></p>
-  </div>
-  <button class="btn" onclick="reset()">🔄 GENERAR OTRA SENSIBILIDAD</button>
-  <div class="footer"><span class="brand">LUXTIN SENCI 2.0</span> | Free Fire Pro</div>
-</div>
-
-</div>
+<footer>MODIFICACIONES SALITA · PROTOCOLO CLIENTE-SIDE · SIN ROOT · SIN INYECCIÓN</footer>
 
 <script>
-// === INTRO HACKER ===
-(function(){
-  const matrix=document.getElementById('matrix');
-  const chars='01アカサタナハマヤラワABCDEFGHIJKLMNOPQRSTUVWXYZ#@$%&*+-=/<>{}[]';
-  let lines=[];
-  for(let i=0;i<50;i++){
-    let line='';
-    for(let j=0;j<60;j++) line+=chars[Math.floor(Math.random()*chars.length)];
-    lines.push(line);
-  }
-  let row=0;
-  const interval=setInterval(()=>{
-    matrix.textContent=lines.slice(Math.max(0,row-30),row+1).join('\n');
-    row++;
-    if(row>60){clearInterval(interval);matrix.textContent=lines.join('\n');}
-  },80);
+"use strict";
 
-  const loadTexts=['> inicializando sistema...','> cargando base de datos...','> calibrando algoritmos...','> conectando servidor...','> LUXTIN SENCI 2.0 listo ✅'];
-  let lt=0;
-  const ltInterval=setInterval(()=>{
-    if(lt<loadTexts.length){document.getElementById('loadText').textContent=loadTexts[lt];lt++;}
-    else clearInterval(ltInterval);
-  },500);
+const BRANDS = ["Samsung","Xiaomi","Redmi","POCO","Motorola","Realme","Oppo","OnePlus","Honor","Huawei","Tecno","Infinix","itel","ZTE","Nokia","Vivo","iQOO","ASUS","Lenovo","Sony","Google","Nothing","Black Shark","Nubia","Alcatel","Cubot","Umidigi","Doogee","Oukitel","iPhone"];
 
-  setTimeout(()=>{
-    const intro=document.getElementById('intro');
-    intro.classList.add('hide');
-    setTimeout(()=>{intro.style.display='none';},600);
-  },3000);
-})();
+const Q = [
+  {id:"android", t:"¿El equipo es Android?", k:"vía", cond:()=>true},
+  {id:"a11", t:"¿La versión de Android es 11 o superior?", k:"vía", cond:s=>s.android==="si"},
+  {id:"pc", t:"¿Tienes una PC con Windows disponible?", k:"vía", cond:s=>s.a11==="si"},
+  {id:"termux", t:"¿Puedes instalar Termux desde F-Droid?", k:"vía", cond:s=>s.a11==="si" && s.pc==="no"},
+  {id:"ladb", t:"¿Prefieres LADB en lugar de Termux?", k:"vía", cond:s=>s.a11==="si" && s.termux==="no"},
+  {id:"xiaomi", t:"¿Activaste Depuración USB (Ajustes de seguridad)?", k:"ajuste", cond:s=>["Xiaomi","Redmi","POCO"].includes(s.brand)},
+  {id:"mica", t:"¿Tiene mica o protector de pantalla puesto?", k:"hardware", cond:()=>true},
+  {id:"storage", t:"¿Tiene más del 15% de almacenamiento libre?", k:"hardware", cond:()=>true},
+  {id:"batt", t:"¿Batería por encima del 50%?", k:"hardware", cond:()=>true},
+  {id:"dnd", t:"¿No molestar activado?", k:"ajuste", cond:()=>true},
+  {id:"saver", t:"¿Ahorro de batería desactivado para Free Fire?", k:"ajuste", cond:()=>true},
+  {id:"bright", t:"¿Brillo automático desactivado?", k:"ajuste", cond:()=>true},
+  {id:"root", t:"¿El equipo tiene root?", k:"extra", cond:()=>true},
+  {id:"game", t:"¿Free Fire normal o MAX?", k:"juego", cond:()=>true, opts:["Normal","MAX"]},
+];
 
-const DEVICE_DB = {
-  "Samsung": ["Galaxy S24 Ultra","Galaxy S24+","Galaxy S24","Galaxy S23 Ultra","Galaxy S23+","Galaxy S23","Galaxy S22 Ultra","Galaxy S22+","Galaxy S22","Galaxy S21 Ultra","Galaxy S21+","Galaxy S21","Galaxy S20 Ultra","Galaxy S20+","Galaxy S20","Galaxy S10+","Galaxy S10","Galaxy S9+","Galaxy S9","Galaxy Note 20 Ultra","Galaxy Note 20","Galaxy Note 10+","Galaxy Note 10","Galaxy Note 9","Galaxy A73","Galaxy A72","Galaxy A71","Galaxy A70","Galaxy A55","Galaxy A54","Galaxy A53","Galaxy A52","Galaxy A51","Galaxy A50","Galaxy A35","Galaxy A34","Galaxy A33","Galaxy A32","Galaxy A25","Galaxy A24","Galaxy A23","Galaxy A22","Galaxy A14","Galaxy A13","Galaxy A12","Galaxy A11","Galaxy A10","Galaxy M53","Galaxy M33","Galaxy M23","Galaxy M13","Galaxy M11","Galaxy M01","Galaxy F54","Galaxy F23","Galaxy F13","Galaxy Z Fold5","Galaxy Z Flip5","Galaxy Z Fold4","Galaxy Z Flip4","Galaxy Z Fold3","Galaxy Z Flip3","Galaxy Tab S8","Galaxy Tab A8","Galaxy Tab A7"],
-  "Xiaomi": ["Redmi Note 13 Pro","Redmi Note 13","Redmi Note 12 Pro","Redmi Note 12","Redmi Note 11 Pro","Redmi Note 11","Redmi Note 10 Pro","Redmi Note 10","Redmi Note 9 Pro","Redmi Note 9","Redmi Note 8 Pro","Redmi Note 8","Redmi Note 7","Redmi 13C","Redmi 12C","Redmi 10A","Redmi 9A","Redmi 8A","Redmi 7A","Redmi 13","Redmi 12","Redmi 10","Redmi 9","Redmi 8","Redmi 7","Xiaomi 14 Pro","Xiaomi 14","Xiaomi 13 Pro","Xiaomi 13","Xiaomi 12 Pro","Xiaomi 12","Xiaomi 11 Pro","Xiaomi 11","Xiaomi 10","Poco X6 Pro","Poco X6","Poco X5 Pro","Poco X5","Poco X4","Poco X3","Poco F5","Poco F4","Poco F3","Poco M6 Pro","Poco M6","Poco M5s","Poco M5","Poco M4 Pro","Poco M3","Poco C65","Poco C55","Poco C50"],
-  "Apple": ["iPhone 15 Pro Max","iPhone 15 Pro","iPhone 15 Plus","iPhone 15","iPhone 14 Pro Max","iPhone 14 Pro","iPhone 14 Plus","iPhone 14","iPhone 13 Pro Max","iPhone 13 Pro","iPhone 13","iPhone 12 Pro Max","iPhone 12 Pro","iPhone 12","iPhone 11 Pro Max","iPhone 11 Pro","iPhone 11","iPhone SE 2022","iPhone SE 2020","iPhone XR","iPhone XS Max","iPhone XS","iPhone X","iPhone 8 Plus","iPhone 8","iPhone 7 Plus","iPhone 7"],
-  "Motorola": ["Moto G84","Moto G54","Moto G53","Moto G52","Moto G51","Moto G42","Moto G32","Moto G31","Moto G22","Moto G14","Moto G13","Moto G Play","Moto G Power","Moto G Stylus","Moto G Fast","Moto G Pure","Moto G50","Moto G60","Moto G71","Moto G82","Moto G100","Moto Edge 40","Moto Edge 30","Moto Edge 20","Moto Edge Plus","Moto One Fusion","Moto One Action","Moto One Hyper","Moto One Zoom","Moto E13","Moto E22","Moto E32","Moto E40","Moto Razr 40","Moto Razr 2022","ThinkPhone"],
-  "Huawei": ["P60 Pro","P60","P50 Pro","P50","P40 Pro","P40","P30 Pro","P30","P20 Pro","P20","P10","Mate 60 Pro","Mate 60","Mate 50 Pro","Mate 50","Mate 40 Pro","Mate 40","Mate 30 Pro","Mate 30","Mate 20 Pro","Mate 20","Y9","Y7","Y6","Y5","Nova 11","Nova 10","Nova 9","Nova 8","Nova 7","Honor X9","Honor X8","Honor X7","Honor X6","Honor 90","Honor 80","Honor 70","Honor 60","Honor 50","Honor Magic5","Honor Magic4","Honor Magic3"],
-  "Oppo": ["Find X6 Pro","Find X6","Find X5 Pro","Find X5","Find X3 Pro","Find X3","Find X2 Pro","Find X2","Reno 10","Reno 9","Reno 8","Reno 7","Reno 6","Reno 5","Reno 4","Reno 3","A98","A78","A77","A76","A75","A74","A73","A72","A57","A56","A55","A54","A53","A52","A31","A16","A15","F23","F21","F19","F17","F15","F11","A96","A95","A94","A93","A92","A91","A90"],
-  "Vivo": ["X100 Pro","X100","X90 Pro","X90","X80 Pro","X80","X70 Pro","X70","V29","V27","V25","V23","V21","V20","V19","V17","V15","Y100","Y78","Y77","Y76","Y75","Y74","Y73","Y72","Y71","Y70","Y69","Y56","Y55","Y53","Y51","Y50","Y35","Y36","Y28","Y27","Y22","Y21","Y20","Y17","Y16","Y12","Y11","iQOO 12","iQOO 11","iQOO Neo9","iQOO Neo8","iQOO Neo7","iQOO Z7","iQOO Z6"],
-  "Realme": ["GT5 Pro","GT5","GT Neo5","GT Neo3","GT Neo2","GT Neo","GT2","11 Pro+","11 Pro","11","10 Pro+","10 Pro","10","9 Pro+","9 Pro","9","8 Pro","8","7","C55","C53","C35","C33","C31","C25","C21","C20","C12","C11","C3","Narzo 60","Narzo 55","Narzo 50","Narzo 30","Realme 12 Pro+","Realme 12 Pro","Realme 13 Pro+","Realme 13 Pro"],
-  "LG": ["Velvet","Wing","V60 ThinQ","V50 ThinQ","V40 ThinQ","G8 ThinQ","G7 ThinQ","K42","K52","K62","K22","K31","K41S","Stylo 6","Stylo 5","Stylo 4","Q60","Q70","K51","K40","K30","K20","G6","G5","V35","Q Stylus"],
-  "Nokia": ["G60","G50","G42","G21","G20","G10","C300","C210","C200","C100","C31","C21","C12","X30","X20","X10","XR21","C32","C22","5.4","5.3","3.4","2.4","1.4","8.3","7.2","6.2","5.1 Plus","105","106","110","125","130","220","2720"],
-  "OnePlus": ["OnePlus 12","OnePlus 11","OnePlus 10 Pro","OnePlus 10T","OnePlus 9 Pro","OnePlus 9","OnePlus 8 Pro","OnePlus 8","OnePlus 7 Pro","OnePlus 7","OnePlus 7T","OnePlus Nord 3","OnePlus Nord 2","OnePlus Nord","OnePlus Nord N30","OnePlus Nord N20","OnePlus Nord N200","OnePlus Nord N100","OnePlus Nord CE 3","OnePlus Nord CE 2","OnePlus Nord CE","OnePlus 6T","OnePlus 6"],
-  "Google": ["Pixel 8 Pro","Pixel 8","Pixel 7 Pro","Pixel 7","Pixel 7a","Pixel 6 Pro","Pixel 6","Pixel 6a","Pixel 5","Pixel 5a","Pixel 4 XL","Pixel 4","Pixel 4a","Pixel 3 XL","Pixel 3","Pixel 3a","Pixel 2 XL","Pixel 2","Pixel 2a","Pixel Fold"],
-  "Tecno": ["Phantom V Fold","Phantom V Flip","Camon 20","Camon 19","Camon 18","Camon 17","Camon 16","Camon 15","Spark 10","Spark 9","Spark 8","Spark 7","Spark 6","Spark 5","Spark Go 2024","Spark Go 2023","Spark 10 Pro","Spark 10C","Pova 5","Pova 4","Pova 3","Pova 2","Pova Neo","Pova 5G","Pop 7","Pop 6","Pop 5","Spark 20","Spark 20C"],
-  "Infinix": ["Zero 30","Zero 5G","Note 30","Note 30 Pro","Note 12","Note 12 Pro","Note 11","Note 10","Note 10 Pro","Hot 30","Hot 30 Play","Hot 20","Hot 20 Play","Hot 12","Hot 12 Play","Hot 11","Hot 10","Hot 9","Hot 9 Play","Hot 8","Hot 7","Smart 8","Smart 7","Smart 6","Smart 5","Zero X","Zero X Neo","GT 10 Pro","GT 20 Pro"],
-  "ZTE": ["Blade V50","Blade V40","Blade V30","Blade V20","Blade V10","Blade A73","Blade A72","Blade A54","Blade A53","Blade A33","Axon 60","Axon 50","Axon 40","Axon 30","Axon 20","Axon 10","Nubia Z60","Nubia Z50","Nubia Z40","Nubia Neo","Nubia Red Magic 9","Nubia Red Magic 8","Nubia Red Magic 7","Blade A55","Blade L8","Blade L7"],
-  "Asus": ["ROG Phone 8","ROG Phone 7","ROG Phone 6","ROG Phone 5","ROG Phone 3","ROG Phone 2","ROG Phone","Zenfone 10","Zenfone 9","Zenfone 8","Zenfone 7","Zenfone 6","Zenfone Max Pro","Zenfone Max M2","Zenfone Max Shot","ZenFone Live","Zenfone Go"],
-  "Sony": ["Xperia 1 V","Xperia 1 IV","Xperia 1 III","Xperia 1 II","Xperia 1","Xperia 5 V","Xperia 5 IV","Xperia 5 III","Xperia 5","Xperia 10 V","Xperia 10 IV","Xperia 10 III","Xperia 10","Xperia L4","Xperia L2","Xperia Ace","Xperia Pro","Xperia Pro-I"],
-  "Lenovo": ["Legion Phone Duel","Legion Phone 2 Pro","Legion Y90","Legion Y70","Z6 Pro","Z6","Z5 Pro","Z5","K13","K12","K10","K8 Note","K6","Moto Tab","Tab P12","Tab P11","Tab M10","Tab M8","Lenovo A7","Lenovo A5"],
-  "Alcatel": ["1SE","1S","3L","3X","3V","3T","1V","1C","Pixi 4","Pop 5","A3","A1","U5","U3","Ideal","Insight","Verso","TCL 30","TCL 40","TCL 50"],
-  "BQ": ["Aquaris X2","Aquaris X Pro","Aquaris X","Aquaris V","Aquaris U","Aquaris E","Aquaris E5","Aquaris M5","BQ-5522L","BQ-5516L","BQ-5060","BQ-5035","BQ-4070","BQ-5058 Strike Power","BQ-6400L"],
-  "Wiko": ["View 5","View 4","View 3","View 2","View Go","Power U20","Power U10","T10","T20","T50","T60","Y82","Y50","Ridge 4G","Ridge","Lenny 5","Lenny 4","Harry","Tommy","Oscar","Sunny"],
-  "Hisense": ["Infinity H","Infinity E","Infinity F","Infinity K","E50","E40","E30","U40","U30","U20","F22","F23","U962","U950","H18","H20","H30","H50"],
-  "Panasonic": ["Eluga Ray 800","Eluga Ray 700","Eluga Ray 500","Eluga Ray","Eluga A3","Eluga A4","Eluga C","Eluga I7","Eluga Note","Eluga Prim","Eluga Pulse","Eluga Z1","P55","P91","P99","Lumix"],
-  "CAT": ["S62 Pro","S61","S60","S42","S31","B35","B30","B15","B40","S48","S22 Flip","S52","S50","PHOENIX"],
-  "Ulefone": ["Power Armor 18","Power Armor 16","Power Armor 13","Power Armor 14","Power 7","Power 6","Power 5","Power 3","Power 2","Note 12","Note 11","Note 10","Note 9","Note 8","Note 7","Armor X10","Armor X9","Armor X8","Armor X7","Armor X6","Armor 12","Armor 11","Armor 10","Armor 9","Armor 8","Armor 7"],
-  "Doogee": ["V Max","V31","V30T","V25","V20","V15","V10","S98","S96","S95","S88 Pro","S68 Pro","N50","N40","N30","N20","N10","M10","H4","H3","S100","S200","V40 Pro"],
-  "Cubot": ["King Kong 9","King Kong 8","King Kong 7","King Kong 6","King Kong 5","King Kong 3","King Kong Star","King Kong Power","King Kong Mini","King Kong","Note 30","Note 20","Note 10","X70","X50","P80","P60","P40","R209","R199","J9","J5","J3","Bafdy"],
-  "Blackview": ["BV9300","BV9200","BV8900","BV8800","BV8600","BV7100","BV6600","BV5900","BV5800","BV5500","A200 Pro","A100","A85","A55","A30","BL8800","BL6000","BL5000","BL9000","Omega Pro","Hero 10","Wave 7","Wave 6","Hot Play"],
-  "Oukitel": ["WP33 Pro","WP28","WP27","WP22","WP19","WP18","WP17","WP16","WP15","WP13","WP12","WP9","WP7","WP5","WP5 Pro","C36","C37","C38","K15","K16","K17","K7","K10","K9","RT7","RT3","RT2","RT1"],
-  "Honor": ["Magic V2","Magic6 Pro","Magic6","Magic5 Pro","Magic5","Magic4 Pro","Magic4","Magic3","Honor 100","Honor 90","Honor 80","Honor 70","Honor 60","Honor 50","Honor X9b","Honor X9a","Honor X9","Honor X8","Honor X7","Honor X6a","Honor X6","Honor X5","Honor Play 7","Honor Play 6","Honor Play 5","Honor 200","Honor 200 Pro"],
-  "Nothing": ["Phone 2","Phone 1","Phone 2a","CMF Phone 1"],
-  "Redmi": ["Note 13 Pro 5G","Note 13 5G","Note 13","Note 12 Pro 5G","Note 12 5G","Note 12","Note 11 Pro 5G","Note 11 5G","Note 11","Note 10 Pro 5G","Note 10 5G","Note 10","Note 9 Pro","Note 9","Note 8 Pro","Note 8","Redmi 13C","Redmi 12C","Redmi 10A","Redmi 9A","Redmi 13","Redmi 12","Redmi 10","Redmi 9","Redmi 8","Redmi 7"],
-  "POCO": ["X6 Pro 5G","X6 5G","X5 Pro 5G","X5 5G","X4 Pro","X3 Pro","X3 GT","X3 NFC","F6 Pro","F6","F5 Pro 5G","F5","F4 GT","F4","F3","F2 Pro","M6 Pro","M6","M5s","M5","M4 Pro","M3","C65","C55","C50","C40","C31"],
-  "TCL": ["40 XL","40 XE","40 X","40 R","40 SE","40S","40 Pro 5G","40 V","30 XE","30 V","30 SE","30 Pro 5G","30 V","20 Pro 5G","20 SE","20 R","10 Plus","10 Pro","10 SE","10 Lite","L9","L7","L5"],
-  "iQOO": ["12 Pro","12","11 Pro","11","Neo9 Pro","Neo9","Neo8 Pro","Neo8","Neo7","Neo7 SE","Z8 Pro","Z8","Z7 Pro","Z7","Z6","Z6x","9 Pro","9","8 Pro","7"],
-  "Nubia": ["Z60 Ultra","Z60","Z50","Z50S Pro","Z50S","Z40S Pro","Z40","Z30","Red Magic 9 Pro","Red Magic 9","Red Magic 8 Pro","Red Magic 8","Red Magic 7","Red Magic 6","Red Magic 5G","Play","Neo","Neo Air","Neo 2"],
-  "Red Magic": ["Red Magic 9 Pro","Red Magic 9","Red Magic 8S Pro","Red Magic 8 Pro","Red Magic 8","Red Magic 7","Red Magic 6 Pro","Red Magic 6","Red Magic 5G"],
-  "Poco": ["X6 Pro","X6","X5 Pro","X5","X4 Pro","X3 Pro","X3","F6 Pro","F6","F5 Pro","F5","F4","F3","F2 Pro","M6 Pro","M6","M5s","M5","M4 Pro","M3","C65","C55","C50"],
-  "Blu": ["G91 Pro","G91 Max","G91","G90 Pro","G90","G80","G71","G70","G61 Plus","G61","G51 Plus","G51","Bold N1","Bold Like","C5 Pro","C5","C4","View XL","View Mini","Grand X","Grand M","Vivo XI","Vivo XL5","Vivo XL4"],
-  "UMIDIGI": ["F3 5G","F3","F3 SE","F2","F1","F1 Play","A11 Pro Max","A11 Pro","A11","A13","A13 Pro","A15","A7 Pro","A9 Pro","A9","A5 Pro","A3S","C2","G1000","Power 7","Power 5","Power 3","X2","X1","S5 Pro","BISON Pro","BISON GT","BISON X10G"],
-  "Itel": ["A60","A60S","A50","A49","A48","A47","A46","A44","A23","A23L","A04","A05","Vision 5","Vision 5S","Vision 3","S23","S24","A70","A70 Plus","A90","P55","P55+","S25 Pro"],
-  "Micromax": ["IN Note 1","IN 1B","IN 2B","IN Note 2","Bharat 5","Bharat 1","Q1","Q3","Q55","Canvas 6","Canvas 5","Canvas 4","Canvas Spark","Canvas Pulse","iOne","Infinity N11","Infinity N12","X746","X743","X730"],
-  "Lava": ["Agni 2 5G","Agni 5G","Blaze 5G","Blaze 2","Blaze Curve","Blaze Nano","Storm 5G","Yuva 3","Yuva 2","Yuva Pro","Z6","Z4","Z2","BeU","Bharat 2","Bharat 5","LX 1","LX2","D3","D5","E3","A97","A76","A71"],
-  "Coolpad": ["Cool 30","Cool 20","Cool 20 Pro","Cool 10","Cool 9","Cool 9 Pro","Cool 8","Cool 6","Cool 5","Cool 3","Legacy","Legacy S","Cool S","Defiant","Quattro 5","Note 3","Note 3 Plus","Note 3 Lite","Note 5"],
-  "Gionee": ["M15","M13","M12","M11","M7 Plus","M7","M6","M5 Plus","M5","A1 Plus","A1","S11","S11 Lite","S10","S10B","S9","S8","F205","F9","F103","F106","P15","P8","P7","P5","Marathon M5 Plus","Steel 5","Steel 3"],
-  "Meizu": ["21 Pro","21","20 Pro","20","19","18 Pro","18","17 Pro","17","16 Pro","16","16th","16T","16X","16S Pro","16S","15 Plus","15","Note 9","Note 8","Note 7","Note 6","X8","V10","M10","M8"],
-  "Sharp": ["Aquos R8","Aquos R7","Aquos R6","Aquos R5G","Aquos Zero 5G","Aquos Zero","Aquos Sense 7","Aquos Sense 6","Aquos Sense 5","Aquos Wish 3","Aquos Wish 2","Aquos Wish","Aquos V","Aquos S3","Aquos S2"],
-  "Fairphone": ["Fairphone 5","Fairphone 4","Fairphone 3","Fairphone 3+","Fairphone 2"],
-  "Razer": ["Phone 2","Phone","Edge","Kishi","Junglecat","Hammerhead","Nabu"],
-  "Essential": ["Phone PH-1","PH-1","PH2","Essential Phone"],
+const SENS = {
+  baja:{label:"BAJA · control", vals:[82,74,68,60,48,55]},
+  media:{label:"MEDIA · equilibrada", vals:[92,84,78,70,56,65]},
+  alta:{label:"ALTA · giros rápidos", vals:[100,94,88,80,64,75]}
+};
+const SENS_KEYS = ["General","Punto rojo","2x","4x","AWM","Mira libre"];
+
+const REFRESH = [60,90,120,144,165];
+
+let S = {
+  step:0, brand:"", model:"", os:"", answers:{}, densityBase:null,
+  path:"", refresh:120, sens:"media", densityStyle:"equilibrado",
+  license:"free", appliedAt:null, log:[]
 };
 
-const BRAND_SPECS = {
-  "Samsung":{size:6.5,dpi:400,tier:3},"Xiaomi":{size:6.5,dpi:395,tier:2},"Apple":{size:6.1,dpi:460,tier:5},
-  "Motorola":{size:6.5,dpi:390,tier:2},"Huawei":{size:6.5,dpi:400,tier:3},"Oppo":{size:6.4,dpi:400,tier:3},
-  "Vivo":{size:6.4,dpi:400,tier:3},"Realme":{size:6.5,dpi:390,tier:2},"LG":{size:6.4,dpi:395,tier:3},
-  "Nokia":{size:6.4,dpi:380,tier:2},"OnePlus":{size:6.5,dpi:400,tier:4},"Google":{size:6.2,dpi:420,tier:5},
-  "Tecno":{size:6.5,dpi:380,tier:1},"Infinix":{size:6.5,dpi:380,tier:1},"ZTE":{size:6.4,dpi:390,tier:2},
-  "Asus":{size:6.7,dpi:400,tier:4},"Sony":{size:6.1,dpi:420,tier:4},"Lenovo":{size:6.5,dpi:390,tier:3},
-  "Alcatel":{size:6.0,dpi:360,tier:1},"BQ":{size:5.5,dpi:360,tier:1},"Wiko":{size:6.0,dpi:360,tier:1},
-  "Hisense":{size:6.5,dpi:380,tier:1},"Panasonic":{size:5.5,dpi:360,tier:1},"CAT":{size:5.7,dpi:380,tier:2},
-  "Ulefone":{size:6.0,dpi:380,tier:1},"Doogee":{size:6.0,dpi:380,tier:1},"Cubot":{size:6.0,dpi:380,tier:1},
-  "Blackview":{size:6.0,dpi:380,tier:1},"Oukitel":{size:6.0,dpi:380,tier:1},"Honor":{size:6.5,dpi:400,tier:3},
-  "Nothing":{size:6.7,dpi:400,tier:3},"Redmi":{size:6.5,dpi:395,tier:2},"POCO":{size:6.5,dpi:395,tier:2},
-  "TCL":{size:6.5,dpi:390,tier:2},"iQOO":{size:6.5,dpi:400,tier:3},"Nubia":{size:6.7,dpi:400,tier:3},
-  "Red Magic":{size:6.8,dpi:400,tier:4},"Poco":{size:6.5,dpi:395,tier:2},"Blu":{size:6.0,dpi:380,tier:1},
-  "UMIDIGI":{size:6.5,dpi:380,tier:1},"Itel":{size:6.0,dpi:340,tier:0},"Micromax":{size:6.0,dpi:360,tier:1},
-  "Lava":{size:6.0,dpi:360,tier:1},"Coolpad":{size:6.0,dpi:370,tier:1},"Gionee":{size:6.0,dpi:370,tier:1},
-  "Meizu":{size:6.2,dpi:400,tier:3},"Sharp":{size:6.0,dpi:420,tier:3},"Fairphone":{size:6.2,dpi:400,tier:3},
-  "Razer":{size:6.8,dpi:400,tier:4},"Essential":{size:5.7,dpi:400,tier:3},
-};
+const $ = id => document.getElementById(id);
+const stage = $("stage");
+const now = () => new Date().toLocaleTimeString("es-ES",{hour12:false});
 
-const brandList = document.getElementById('brandList');
-Object.keys(DEVICE_DB).sort().forEach(brand=>{
-  const opt=document.createElement('option');
-  opt.value=brand;
-  brandList.appendChild(opt);
-});
-
-const modelList = document.getElementById('modelList');
-document.getElementById('brandInput').addEventListener('input',()=>{
-  modelList.innerHTML='';
-  const brand = document.getElementById('brandInput').value;
-  const models = DEVICE_DB[brand];
-  if(models){
-    models.forEach(m=>{
-      const opt=document.createElement('option');
-      opt.value=m;
-      modelList.appendChild(opt);
-    });
-  }
-  const brandLower = brand.toLowerCase();
-  Object.keys(DEVICE_DB).forEach(b=>{
-    if(b.toLowerCase().includes(brandLower) && b!==brand){
-      DEVICE_DB[b].forEach(m=>{
-        const opt=document.createElement('option');
-        opt.value=m;
-        modelList.appendChild(opt);
-      });
-    }
-  });
-});
-
-let selectedMode=null, selectedWeapon=null;
-
-function showScreen(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
+function save(){
+  try{ localStorage.setItem("salita_state", JSON.stringify(S)); }catch(e){}
 }
-
-function goToScreen2(){
-  const brand=document.getElementById('brandInput').value.trim();
-  const model=document.getElementById('modelInput').value.trim();
-  if(!brand||!model){
-    alert('Por favor escribe la marca y modelo de tu dispositivo');
-    return;
-  }
-  showScreen('screen2');
-}
-
-function selectMode(mode){
-  selectedMode=mode;
-  selectedWeapon=null;
-  document.querySelectorAll('.mode-card').forEach(c=>c.classList.remove('selected'));
-  document.getElementById('mode-'+mode).classList.add('selected');
-  document.querySelectorAll('.sub-mode').forEach(s=>s.classList.remove('active'));
-  document.getElementById('sub-'+mode).classList.add('active');
-  document.querySelectorAll('.weapon-card').forEach(c=>c.classList.remove('selected'));
-  document.getElementById('generateBtn').style.opacity='0.5';
-  document.getElementById('generateBtn').style.pointerEvents='none';
-}
-
-function selectWeapon(mode,weapon){
-  selectedWeapon=weapon;
-  const subMode=document.getElementById('sub-'+mode);
-  subMode.querySelectorAll('.weapon-card').forEach(c=>c.classList.remove('selected'));
-  event.currentTarget.classList.add('selected');
-  document.getElementById('generateBtn').style.opacity='1';
-  document.getElementById('generateBtn').style.pointerEvents='auto';
-}
-
-function generate(){
-  if(!selectedMode||!selectedWeapon){alert('Selecciona un modo y un arma');return;}
-  const brand=document.getElementById('brandInput').value.trim();
-  const model=document.getElementById('modelInput').value.trim();
-  showScreen('screen3');
-  document.getElementById('loadingDevice').textContent = brand + ' ' + model;
-  setTimeout(()=>{
-    const sens = calculateSensitivity(brand, model, selectedMode, selectedWeapon);
-    displayResults(brand, model, selectedMode, selectedWeapon, sens);
-  }, 4000);
-}
-
-function calculateSensitivity(brand, model, mode, weapon){
-  const brandKey = Object.keys(BRAND_SPECS).find(b=>b.toLowerCase()===brand.toLowerCase());
-  const specs = brandKey ? BRAND_SPECS[brandKey] : {size:6.3,dpi:390,tier:2};
-  let screenSize = specs.size, baseDPI = specs.dpi, tier = specs.tier;
-  const modelLower = model.toLowerCase();
-  if(/ultra|pro max|pro\+|fold|magic|flagship|s2[0-9]|note 2[0-9]|z fold|iphone 1[5-9]/.test(modelLower)){
-    tier = Math.max(tier, 4); screenSize = Math.max(screenSize, 6.5);
-  }
-  if(/lite|a[0-9]$|go|c[0-9]|basic|smart|a0[0-9]|a1[0-2]/.test(modelLower)){ tier = Math.min(tier, 1); }
-  if(/note|plus|max/.test(modelLower)){ screenSize += 0.3; }
-  if(/mini|mini se|a0|se/.test(modelLower)){ screenSize -= 0.8; }
-  const sizeFactor = 6.5 / screenSize;
-  const dpiFactor = 400 / baseDPI;
-  const tierFactor = 1 - (tier - 2) * 0.01;
-  let base;
-  if(mode === 'todo-rojo'){
-    if(weapon === 'desert'){ base = {general:200,redDot:200,'2x':200,'4x':200,sniper:200,freeLook:200}; }
-    else if(weapon === 'escopeta'){ base = {general:200,redDot:200,'2x':200,'4x':200,sniper:200,freeLook:200}; }
-    else if(weapon === 'm1014'){ base = {general:200,redDot:200,'2x':200,'4x':200,sniper:200,freeLook:200}; }
-    else if(weapon === 'freestyle'){ base = {general:200,redDot:200,'2x':200,'4x':200,sniper:200,freeLook:200}; }
-  } else {
-    if(weapon === 'ak47'){ base = {general:165,redDot:160,'2x':155,'4x':148,sniper:140,freeLook:170}; }
-    else if(weapon === 'smg'){ base = {general:175,redDot:170,'2x':165,'4x':155,sniper:145,freeLook:180}; }
-    else if(weapon === 'auto'){ base = {general:170,redDot:165,'2x':158,'4x':150,sniper:142,freeLook:175}; }
-  }
-  const combinedFactor = sizeFactor * dpiFactor * tierFactor;
-  const result = {};
-  for(let key in base){
-    let val = Math.round(base[key] * combinedFactor);
-    val = Math.max(1, Math.min(200, val));
-    result[key] = val;
-  }
-  result.dpi = Math.round(baseDPI * (0.8 + tier * 0.05));
-  result.fireBtn = Math.round(60 + (10 - tier) * 5 + (screenSize - 6) * 10);
-  result.fireBtn = Math.max(40, Math.min(120, result.fireBtn));
-  return result;
-}
-
-function displayResults(brand, model, mode, weapon, sens){
-  showScreen('screen4');
-  const modeNames = {'todo-rojo': 'TODO ROJO','decla': 'DECLA'};
-  const weaponNames = {'desert':'Desert Eagle','escopeta':'Escopeta','m1014':'M1014','freestyle':'Freestyle (Todas)','ak47':'AK47 / AR','smg':'SMG / MP5','auto':'Automática'};
-  document.getElementById('resultDevice').textContent = brand + ' ' + model;
-  document.getElementById('resultMode').textContent = '🎯 ' + modeNames[mode] + ' - ' + weaponNames[weapon];
-  const grid = document.getElementById('sensGrid');
-  const labels = [
-    {key:'general',label:'General',icon:'🎮'},
-    {key:'redDot',label:'Punto Rojo',icon:'🔴'},
-    {key:'2x',label:'Mira 2x',icon:'🔍'},
-    {key:'4x',label:'Mira 4x',icon:'🔭'},
-    {key:'sniper',label:'Sniper (Francotirador)',icon:'🎯'},
-    {key:'freeLook',label:'Vista Libre',icon:'👁️'},
-    {key:'dpi',label:'DPI Recomendado',icon:'⚙️'},
-    {key:'fireBtn',label:'Botón de Disparo (%)',icon:'🔥'},
-  ];
-  grid.innerHTML='';
-  var specialGrid=document.createElement('div');
-  specialGrid.className='sens-special-grid';
-  grid.parentNode.insertBefore(specialGrid,grid.nextSibling);
-  labels.forEach((l,i)=>{
-    const val = sens[l.key];
-    const card = document.createElement('div');
-    card.className = 'sens-card';
-    const maxVal = l.key==='dpi' ? 800 : (l.key==='fireBtn' ? 120 : 200);
-    const pct = Math.round((val/maxVal)*100);
-    card.innerHTML = '<div class="sens-row"><div class="label"><span class="icon">'+l.icon+'</span>'+l.label+'</div><div class="value">'+val+'</div></div>';
-    if(l.key==='dpi'||l.key==='fireBtn'){card.classList.add('special');specialGrid.appendChild(card);}else{grid.appendChild(card);}
-    setTimeout(()=>{
-      const bar=document.createElement('div');
-      bar.className='bar';
-      const fill=document.createElement('div');
-      fill.className='bar-fill';
-      fill.style.width='0%';
-      bar.appendChild(fill);
-      card.appendChild(bar);
-      setTimeout(()=>fill.style.width=pct+'%',100);
-    }, i*100);
-  });
-  const tips = {
-    'todo-rojo': {
-      'desert': 'Con el Desert Eagle apunta siempre a la altura de la cabeza. Un solo disparo a la cabeza es muerte instantánea. Mantén la mira a la altura del cráneo, no al pecho. Usa la sensibilidad alta para girar rápido hacia la cabeza del enemigo.',
-      'escopeta': 'Con la escopeta acércate lo máximo posible. Apunta a la cabeza desde cerca, un tiro y mueren. La sensibilidad alta te ayuda a girar rápido en combates cercanos.',
-      'm1014': 'Con la M1014 mantén presionado el botón de disparo apuntando a la cabeza. Cada disparo debe ir al cráneo. Si se mueven, ajusta la mira con la sensibilidad alta hacia la cabeza.',
-      'freestyle': 'Modo Freestyle: jugas con TODAS las armas pegando todo rojo. La sensibilidad está al máximo para que con cualquier arma que agarres vayas directo a la cabeza. Ya sea Desert Eagle, escopeta, AK, SMG o cualquier arma, el headshot está garantizado. Gira rápido, apunta a la cabeza y dispara sin miedo.',
-    },
-    'decla': {
-      'ak47': 'Con la AK47 dispara en ráfagas cortas (3-4 tiros). Mantén la mira a la altura de la cabeza. Si el retroceso sube, baja ligeramente la mira para que no se pase de la cabeza. La sensibilidad está calibrada para que se quede pegada al cráneo.',
-      'smg': 'Con armas SMG dispara en controlado, no sostengas todo el cargador. Apunta a la cabeza y dispara en ráfagas. La sensibilidad está controlada para que no se pase.',
-      'auto': 'Con armas automáticas dispara en ráfagas de 4-5 tiros. Apunta siempre a la altura de la cabeza. La sensibilidad está calibrada para que los tiros vayan a la cabeza, no al pecho.',
-    }
-  };
-  document.getElementById('resultTips').textContent = tips[mode][weapon];
-
-  // Mostrar habilidades solo en modo Decla
-  const skillsBox = document.getElementById("skillsBox");
-  const skillsList = document.getElementById("skillsList");
-  if(mode === "decla"){
-    skillsBox.style.display = "block";
-    const DECLA_SKILLS = {
-      "ak47": [
-        {icon:"🛡️",name:"Homer (Escudo)",desc:"Escudo que bloquea daño mientras disparas en ráfaga"},
-        {icon:"⚡",name:"Kelly (Velocidad)",desc:"Corre más rápido para reposicionarse rápido"},
-        {icon:"🎯",name:"Hayato (Armadura)",desc:"Más armadura al tener poca vida, perfecto para rushes"},
-        {icon:"💥",name:"Nikita (Recarga)",desc:"Recarga más rápido para no parar de disparar"},
-        {icon:"🩹",name:"Olivia (Curación)",desc:"Revive con más vida para seguir peleando"}
-      ],
-      "smg": [
-        {icon:"⚡",name:"Kelly (Velocidad)",desc:"Velocidad máxima para moverte rápido mientras disparas"},
-        {icon:"🛡️",name:"Homer (Escudo)",desc:"Escudo protector para aguantar mientras tiras la ráfaga"},
-        {icon:"🔥",name:"Ford (Armadura)",desc:"Reduce el daño de las balas enemigas"},
-        {icon:"💥",name:"Nikita (Recarga)",desc:"Recarga instantánea para no parar de tirar tiros"},
-        {icon:"🏃",name:"Moco (Velocidad recarga)",desc:"Recarga más rápido con SMG para no parar"}
-      ],
-      "auto": [
-        {icon:"🛡️",name:"Homer (Escudo)",desc:"Escudo que te protege mientras disparas automático"},
-        {icon:"⚡",name:"Kelly (Velocidad)",desc:"Velocidad para flanquear y posicionarte mejor"},
-        {icon:"🎯",name:"Hayato (Armadura)",desc:"Más defensa cuando estás bajo fuego enemigo"},
-        {icon:"💥",name:"Nikita (Recarga)",desc:"Recarga más rápido para mantener presión constante"},
-        {icon:"🩹",name:"Olivia (Curación)",desc:"Recupera vida al revivir para seguir en la pelea"}
-      ]
-    };
-    const skills = DECLA_SKILLS[weapon] || DECLA_SKILLS["auto"];
-    skillsList.innerHTML = skills.map(s =>
-      '<div class="skill-item"><span class="skill-icon">'+s.icon+'</span><span class="skill-name">'+s.name+'</span> - <span class="skill-desc">'+s.desc+'</span></div>'
-    ).join('');
-  } else {
-    skillsBox.style.display = "none";
-  }
-}
-
-function reset(){
-  selectedMode=null; selectedWeapon=null;
-  document.querySelectorAll('.mode-card').forEach(c=>c.classList.remove('selected'));
-  document.querySelectorAll('.weapon-card').forEach(c=>c.classList.remove('selected'));
-  document.querySelectorAll('.sub-mode').forEach(s=>s.classList.remove('active'));
-  document.getElementById('generateBtn').style.opacity='0.5';
-  document.getElementById('generateBtn').style.pointerEvents='none';
-  showScreen('screen1');
-  document.getElementById('brandInput').value='';
-  document.getElementById('modelInput').value='';
-  modelList.innerHTML='';
-}
-
-// === AUTO-ACTUALIZACION FREE FIRE ===
-const FF_UPDATE_CONFIG = {
-  currentVersion: localStorage.getItem('luxtin_ff_version') || '1.0',
-  checkInterval: 24 * 60 * 60 * 1000,
-};
-
-function shouldCheckUpdate(){
-  const lastCheck = localStorage.getItem('luxtin_last_check');
-  if(!lastCheck) return true;
-  return (Date.now() - parseInt(lastCheck)) >= FF_UPDATE_CONFIG.checkInterval;
-}
-
-async function checkFreeFireUpdate(){
-  if(!shouldCheckUpdate()) return null;
-  localStorage.setItem('luxtin_last_check', Date.now().toString());
+function load(){
   try{
-    const resp = await fetch('https://ff.freefiremobile.com/api/version');
-    const data = await resp.json();
-    const newVersion = data.version || data.latest || 'unknown';
-    if(newVersion !== FF_UPDATE_CONFIG.currentVersion){
-      localStorage.setItem('luxtin_ff_version', newVersion);
-      return newVersion;
-    }
-  }catch(e){
-    const today = new Date().toDateString();
-    const lastDate = localStorage.getItem('luxtin_ff_last_date');
-    if(today !== lastDate){
-      localStorage.setItem('luxtin_ff_last_date', today);
-      return 'check_' + today;
-    }
+    const raw = localStorage.getItem("salita_state");
+    if(raw){ const o = JSON.parse(raw); if(o && o.brand) S = Object.assign(S,o); }
+  }catch(e){}
+}
+
+function log(msg, kind){
+  S.log.push({t:now(), m:msg, k:kind||"sys"});
+  const c = $("chat");
+  if(c){
+    const d = document.createElement("div");
+    d.className = kind||"sys";
+    d.textContent = "["+now()+"] "+msg;
+    c.appendChild(d);
+    c.scrollTop = c.scrollHeight;
   }
-  return null;
+  save();
 }
 
-function recalcWithUpdate(){
-  const adj = parseFloat(localStorage.getItem('luxtin_adjustment') || '1.0');
-  const newAdj = adj * 1.02;
-  localStorage.setItem('luxtin_adjustment', newAdj.toString());
-  const banner = document.getElementById('updateBanner');
-  if(banner){
-    banner.classList.add('show');
-    setTimeout(function(){ banner.classList.remove('show'); }, 5000);
+function tagState(){
+  const t = $("licTag");
+  if(S.license==="premium"){ t.className="tag on"; t.textContent="PREMIUM · PERMANENTE"; return; }
+  if(!S.appliedAt){ t.className="tag"; t.textContent="SIN LICENCIA"; return; }
+  const left = daysLeft();
+  t.className = "tag " + (left>0?"warn":"exp");
+  t.textContent = left>0 ? "GRATIS · "+left+" DÍAS" : "GRATIS · VENCIDO";
+}
+function daysLeft(){
+  if(!S.appliedAt) return 0;
+  const ms = Date.now() - S.appliedAt;
+  return Math.max(0, 15 - Math.floor(ms/86400000));
+}
+
+function progress(){
+  const total = 7;
+  const p = Math.min(100, Math.round(S.step/total*100));
+  return '<div class="bar"><i style="width:'+p+'%"></i></div>';
+}
+
+/* ---------- render ---------- */
+function render(){
+  tagState();
+  stage.innerHTML = "";
+  const map = {0:vBoot,1:vId,2:vCheck,3:vDensity,4:vProfile,5:vCommands,6:vCalib,7:vLicense};
+  (map[S.step] || vBoot)();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function vBoot(){
+  stage.innerHTML = `
+    <div class="panel red flick">
+      <h1 class="glitch" data-t="MODIFICACIONES SALITA">MODIFICACIONES SALITA</h1>
+      <p class="dim" style="margin-top:12px">PROTOCOLO DE OPTIMIZACIÓN TÁCTIL Y ESTABILIDAD DE MIRA</p>
+      <div class="hr"></div>
+      <div class="kv"><span>Modo</span><b>CLIENT-SIDE</b></div>
+      <div class="kv"><span>Root</span><b>NO REQUERIDO</b></div>
+      <div class="kv"><span>Riesgo de ban</span><b>CERO</b></div>
+      <div class="kv"><span>Duración</span><b>${S.license==="premium"?"PERMANENTE":"15 DÍAS"}</b></div>
+      <div class="hr"></div>
+      <p>Este protocolo lee el modelo real del equipo, valida el entorno con preguntas de confirmación y genera un perfil de densidad, refresco y sensibilidad ajustado a ese dispositivo.</p>
+      <p class="dim">Sin inyección en el juego. Sin macros. Sin espacios virtuales.</p>
+      <div class="row">
+        <button class="solid" onclick="go(1)">INICIAR PROTOCOLO</button>
+        <button class="grn" onclick="go(7)">LICENCIA</button>
+      </div>
+    </div>`;
+}
+
+function vId(){
+  stage.innerHTML = `
+    ${progress()}
+    <h2>01 · Identificación del dispositivo</h2>
+    <p class="dim">Sin marca y modelo no hay perfil. El cálculo de densidad depende del valor real del equipo, no de una plantilla.</p>
+    <label>Marca</label>
+    <div class="grid" id="brands">${BRANDS.map(b=>`<div class="chip ${S.brand===b?"sel":""}" onclick="pickBrand('${b}')">${b}</div>`).join("")}</div>
+    <label>Modelo exacto</label>
+    <input id="model" placeholder="Ej: Galaxy A54 5G / Redmi Note 12 / Moto G84" value="${S.model}">
+    <label>Versión de Android (o iOS)</label>
+    <input id="os" placeholder="Ej: Android 13 / Android 14 / iOS 17" value="${S.os}">
+    <div class="row">
+      <button class="solid" onclick="submitId()">CONTINUAR</button>
+      <button onclick="go(0)">ATRÁS</button>
+    </div>`;
+  const m = $("model"); if(m) m.addEventListener("input", e=>{ S.model = e.target.value; });
+  const o = $("os"); if(o) o.addEventListener("input", e=>{ S.os = e.target.value; });
+}
+
+function pickBrand(b){ S.brand = b; save(); vId(); }
+
+function submitId(){
+  if(!S.brand) return alert("Selecciona la marca.");
+  if(S.model.trim().length < 3) return alert("Escribe el modelo exacto.");
+  if(S.os.trim().length < 3) return alert("Escribe la versión del sistema.");
+  log("DISPOSITIVO FIJADO: "+S.brand+" "+S.model+" · "+S.os, "me");
+  go(2);
+}
+
+function vCheck(){
+  const list = Q.filter(q => q.cond(S.answers));
+  const answered = list.filter(q => S.answers[q.id] !== undefined);
+  if(answered.length >= list.length){
+    // resolver vía
+    if(S.answers.android === "no"){ S.path = "ios"; }
+    else if(S.answers.pc === "si"){ S.path = "pc"; }
+    else if(S.answers.termux === "si"){ S.path = "termux"; }
+    else { S.path = "ladb"; }
+    log("VÍA DE EJECUCIÓN: "+S.path.toUpperCase(), "me");
+    go(3); return;
   }
+  const q = list.find(x => S.answers[x.id] === undefined);
+  stage.innerHTML = `
+    ${progress()}
+    <h2>02 · Verificación de entorno</h2>
+    <p class="dim">${answered.length}/${list.length} confirmados · pregunta ${answered.length+1}</p>
+    <div class="panel">
+      <div class="q">${q.t}</div>
+      <p class="dim">Categoría: ${q.k}</p>
+      <div class="row">
+        ${(q.opts||["Sí","No"]).map(o=>`<button class="grn" onclick="ans('${q.id}','${o==="Sí"?"si":o==="No"?"no":o.toLowerCase()}','${o}')">${o}</button>`).join("")}
+      </div>
+    </div>
+    <div class="hr"></div>
+    <h2>Chat de modificaciones</h2>
+    <div id="chat"></div>
+    <div class="row">
+      <input id="note" placeholder="Nota manual del operador..." style="flex:1;min-width:200px">
+      <button onclick="note()">REGISTRAR</button>
+    </div>
+    <div class="row"><button onclick="go(1)">ATRÁS</button><button onclick="resetCheck()">REINICIAR CHECK</button></div>`;
+  $("chat").innerHTML = S.log.map(l=>`<div class="${l.k}">[${l.t}] ${l.m}</div>`).join("");
+  $("chat").scrollTop = $("chat").scrollHeight;
+  $("note").addEventListener("keydown", e=>{ if(e.key==="Enter") note(); });
 }
 
-window.addEventListener('load', function(){
-  setTimeout(async function(){
-    const update = await checkFreeFireUpdate();
-    if(update){
-      console.log('Nueva version de Free Fire detectada:', update);
-      recalcWithUpdate();
-    }
-  }, 5000);
-});
+function ans(id, val, human){
+  S.answers[id] = val;
+  const q = Q.find(x=>x.id===id);
+  log((val==="si"?"✔ ":"✖ ")+q.t+" → "+human, val==="si"?"ok":"no");
+  save(); vCheck();
+}
+function note(){
+  const n = $("note"); if(!n || !n.value.trim()) return;
+  log("NOTA: "+n.value.trim(), "me"); n.value=""; vCheck();
+}
+function resetCheck(){ S.answers = {}; save(); log("CHECK REINICIADO", "sys"); vCheck(); }
 
-
-// === MUSICA DE FONDO ALTERNADA ===
-const songA = document.getElementById('songA');
-const songB = document.getElementById('songB');
-let currentSong = songA;
-let musicMuted = false;
-
-function playNextSong(){
-  if(musicMuted) return;
-  currentSong = (currentSong === songA) ? songB : songA;
-  currentSong.currentTime = 0;
-  currentSong.play().catch(()=>{});
+function vDensity(){
+  if(S.path === "ios"){ go(4); return; }
+  stage.innerHTML = `
+    ${progress()}
+    <h2>03 · Lectura de densidad real</h2>
+    <p>Antes de generar el perfil hay que leer la densidad real del panel. Ejecuta en el equipo:</p>
+    <pre>${prefix()}wm density</pre>
+    <p class="dim">Devuelve una línea tipo «Physical density: 420». Copia el número y pégalo aquí.</p>
+    <label>Densidad física detectada</label>
+    <input id="dens" type="number" min="280" max="700" placeholder="420" value="${S.densityBase||""}">
+    <div class="row">
+      <button class="solid" onclick="submitDensity()">FIJAR DENSIDAD</button>
+      <button onclick="go(2)">ATRÁS</button>
+    </div>`;
 }
 
-songA.addEventListener('ended', playNextSong);
-songB.addEventListener('ended', playNextSong);
-
-function startMusicLoop(){
-  currentSong = songA;
-  songA.currentTime = 0;
-  songA.play().catch(()=>{});
+function submitDensity(){
+  const v = parseInt($("dens").value,10);
+  if(!v || v < 280 || v > 700) return alert("Valor fuera de rango (280–700).");
+  S.densityBase = v;
+  log("DENSIDAD BASE: "+v+" dpi", "me");
+  save(); go(4);
 }
 
-document.addEventListener('click', function startOnce(){
-  startMusicLoop();
-  document.removeEventListener('click', startOnce);
-}, { once: true });
-
-function toggleMusic(){
-  musicMuted = !musicMuted;
-  if(musicMuted){
-    songA.pause();
-    songB.pause();
-    document.getElementById('musicBtn').textContent = '🔇';
-  } else {
-    document.getElementById('musicBtn').textContent = '🔊';
-    currentSong.play().catch(()=>{});
-  }
+function prefix(){
+  if(S.path === "pc" || S.path === "termux") return "adb shell ";
+  return "";
 }
+
+function plan(){
+  const base = S.densityBase || 420;
+  const off = S.densityStyle === "precision" ? -30 : S.densityStyle === "botones" ? 30 : 0;
+  const d = Math.max(320, Math.min(600, base + off));
+  return { base, target:d, off };
+}
+
+function vProfile(){
+  const p = plan();
+  stage.innerHTML = `
+    ${progress()}
+    <h2>04 · Perfil generado</h2>
+    <div class="panel grn">
+      <div class="kv"><span>Dispositivo</span><b>${S.brand} ${S.model}</b></div>
+      <div class="kv"><span>Sistema</span><b>${S.os}</b></div>
+      <div class="kv"><span>Vía</span><b>${S.path.toUpperCase()}</b></div>
+      <div class="kv"><span>Densidad</span><b>${p.base} → ${p.target} (${p.off>=0?"+":""}${p.off})</b></div>
+      <div class="kv"><span>Refresco fijado</span><b>${S.refresh} Hz</b></div>
+      <div class="kv"><span>Sensibilidad</span><b>${SENS[S.sens].label}</b></div>
+      <div class="kv"><span>Root</span><b>${S.answers.root==="si"?"SÍ":"NO"}</b></div>
+    </div>
+    <label>Estilo de densidad</label>
+    <div class="grid">
+      ${["precision","equilibrado","botones"].map(x=>`<div class="chip ${S.densityStyle===x?"sel":""}" onclick="setStyle('${x}')">${x.toUpperCase()}</div>`).join("")}
+    </div>
+    <label>Refresco máximo del panel (Hz)</label>
+    <div class="grid">
+      ${REFRESH.map(h=>`<div class="chip ${S.refresh===h?"sel":""}" onclick="setRefresh(${h})">${h}</div>`).join("")}
+    </div>
+    <label>Nivel de sensibilidad</label>
+    <div class="grid">
+      ${Object.keys(SENS).map(k=>`<div class="chip ${S.sens===k?"sel":""}" onclick="setSens('${k}')">${SENS[k].label.toUpperCase()}</div>`).join("")}
+    </div>
+    <div class="row">
+      <button class="solid" onclick="go(5)">GENERAR COMANDOS</button>
+      <button onclick="go(3)">ATRÁS</button>
+    </div>`;
+}
+
+function setStyle(x){ S.densityStyle = x; save(); vProfile(); }
+function setRefresh(h){ S.refresh = h; save(); vProfile(); }
+function setSens(k){ S.sens = k; save(); vProfile(); }
+
+function cmdList(){
+  const p = plan();
+  const ff = S.answers.game === "MAX" ? "com.dts.freefiremax" : "com.dts.freefireth";
+  const c = [
+    "wm density "+p.target,
+    "settings put global window_animation_scale 0.5",
+    "settings put global transition_animation_scale 0.5",
+    "settings put global animator_duration_scale 0.5",
+    "settings put global wifi_scan_always_enabled 0",
+    "settings put global ble_scan_always_enabled 0",
+    "settings put global adaptive_battery_management_enabled 0",
+    "settings put global low_power 0",
+    "settings put global mobile_data_always_on 0",
+    "settings put global zen_mode 1",
+    "settings put system screen_off_timeout 600000",
+    "settings put global peak_refresh_rate "+S.refresh,
+    "settings put global min_refresh_rate "+S.refresh,
+    "cmd package compile -m speed -f "+ff
+  ];
+  if(S.answers.xiaomi === "si") c.push("settings put secure touch_sensitivity 1");
+  return c;
+}
+
+function rollbackList(){
+  return [
+    "wm density reset",
+    "settings put global window_animation_scale 1",
+    "settings put global transition_animation_scale 1",
+    "settings put global animator_duration_scale 1",
+    "settings put global min_refresh_rate 60",
+    "settings put global peak_refresh_rate 60"
+  ];
+}
+
+function vCommands(){
+  const pre = prefix();
+  const body = cmdList().map(x=>pre+x).join("\n");
+  const rb = rollbackList().map(x=>pre+x).join("\n");
+  const setup = S.path === "termux"
+    ? `pkg update -y && pkg install android-tools -y
+adb pair localhost:PUERTO_EMPAREJAMIENTO
+adb connect localhost:PUERTO_LOCAL
+adb devices`
+    : S.path === "pc"
+    ? `# Depuración USB activa · cable conectado
+adb devices`
+    : `# LADB abierto y emparejado con depuración inalámbrica
+# (LADB ejecuta shell directo, sin prefijo)`;
+
+  stage.innerHTML = `
+    ${progress()}
+    <h2>05 · Comandos de ejecución</h2>
+    <div class="panel red">
+      <p class="dim">VÍA: ${S.path.toUpperCase()} · ${S.brand} ${S.model}</p>
+      <p>${S.path==="ios"?"iOS no admite ADB. Aplica solo el bloque de ajustes manuales y Guided Access.":"Ejecuta en orden. Si un comando devuelve error, registra la nota y continúa."}</p>
+    </div>
+    ${S.path==="ios"?"":`<h2>Preparación</h2><pre>${setup}</pre>`}
+    <h2>Bloque de aplicación</h2>
+    <pre>${S.path==="ios"?"# iOS: Ajustes → Accesibilidad → pantalla fija (Guided Access)\n# Brillo manual, sin ahorro de energía, sin refresco de fondo":body}</pre>
+    <h2>Bloque de reversión</h2>
+    <pre>${S.path==="ios"?"# Desactivar Guided Access y devolver brillo a automático":rb}</pre>
+    <div class="row">
+      <button class="grn" onclick="copyAll()">COPIAR TODO</button>
+      <button onclick="download()">DESCARGAR .TXT</button>
+      <button class="solid" onclick="go(6)">CALIBRAR SENSIBILIDAD</button>
+      <button onclick="go(4)">ATRÁS</button>
+    </div>
+    <p class="dim" style="margin-top:14px">La densidad exige reinicio para aplicarse por completo. El refresco puede volver a automático tras reiniciar: reaplica esa línea.</p>`;
+}
+
+function copyAll(){
+  const pre = prefix();
+  const txt = cmdList().map(x=>pre+x).join("\n");
+  navigator.clipboard.writeText(txt).then(()=>alert("Comandos copiados.")).catch(()=>alert("Copia manual desde el bloque."));
+}
+function download(){
+  const pre = prefix();
+  const txt = [
+    "MODIFICACIONES SALITA",
+    "DISPOSITIVO: "+S.brand+" "+S.model+" · "+S.os,
+    "VÍA: "+S.path.toUpperCase(),
+    "FECHA: "+new Date().toLocaleString("es-ES"),
+    "",
+    "== APLICACIÓN ==",
+    ...cmdList().map(x=>pre+x),
+    "",
+    "== REVERSIÓN ==",
+    ...rollbackList().map(x=>pre+x)
+  ].join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([txt],{type:"text/plain"}));
+  a.download = "salita_"+S.brand+"_"+S.model.replace(/\s+/g,"-")+".txt";
+  a.click();
+}
+
+function vCalib(){
+  const v = SENS[S.sens].vals;
+  stage.innerHTML = `
+    ${progress()}
+    <h2>06 · Calibración de sensibilidad</h2>
+    <p>Valores para <b>${S.brand} ${S.model}</b> con densidad ${plan().target} dpi. Se aplican dentro de Free Fire, uno por escalón.</p>
+    <div class="panel grn">
+      ${SENS_KEYS.map((k,i)=>`<div class="kv"><span>${k}</span><b>${v[i]}</b></div>`).join("")}
+    </div>
+    <p class="dim">Si la mira tiembla: baja 5 puntos el escalón en uso, no todos. Si cuesta girar 180°: sube General.</p>
+    <h2>Ajustes de juego obligatorios</h2>
+    <div class="panel">
+      <p>· Calidad gráfica en FLUIDO · FPS en ALTO</p>
+      <p>· Sombras, efectos y hierba detallada desactivados</p>
+      <p>· Asistencia de puntería ACTIVADA (es del juego, no banea)</p>
+      <p>· Sacudida de cámara y vibración desactivadas</p>
+      <p>· HUD de 4 dedos, botón de disparo grande, mira fija</p>
+    </div>
+    <div class="row">
+      <button class="solid" onclick="go(7)">CONTINUAR A LICENCIA</button>
+      <button onclick="go(5)">ATRÁS</button>
+    </div>`;
+  log("CALIBRACIÓN ENTREGADA: "+SENS[S.sens].label, "ok");
+}
+
+function vLicense(){
+  const left = daysLeft();
+  stage.innerHTML = `
+    ${progress()}
+    <h2>07 · Licencia</h2>
+    <div class="panel ${S.license==="premium"?"grn":"red"}">
+      <div class="kv"><span>Estado</span><b>${S.license==="premium"?"PREMIUM":(S.appliedAt?(left>0?"GRATIS ACTIVA":"VENCIDA"):"SIN ACTIVAR")}</b></div>
+      <div class="kv"><span>Duración</span><b>${S.license==="premium"?"PERMANENTE":(left>0?left+" DÍAS RESTANTES":"—")}</b></div>
+      <div class="kv"><span>Equipo</span><b>${S.brand||"—"} ${S.model||""}</b></div>
+    </div>
+    ${S.license!=="premium"?`
+      <div class="row">
+        <button class="solid" onclick="activateFree()">ACTIVAR GRATIS · 15 DÍAS</button>
+      </div>
+      <p class="dim">La licencia gratis fija el contador y bloquea la regeneración de perfil al vencer. Al expirar hay que reaplicar.</p>
+      <div class="hr"></div>
+      <h2>Desbloqueo premium</h2>
+      <p>Introduce el código entregado por el operador.</p>
+      <input id="code" placeholder="SALITA-XXXX">
+      <div class="row"><button class="grn" onclick="unlock()">DESBLOQUEAR</button></div>
+    `:`
+      <div class="panel">
+        <p>El modo premium elimina el vencimiento y desbloquea el bloque de APK y la matriz completa de calibración.</p>
+      </div>
+      <div class="row"><button class="solid" onclick="go(5)">VER COMANDOS</button></div>
+    `}
+    ${S.license==="premium"?premiumBlock():""}
+    <div class="hr"></div>
+    <div class="row">
+      <button onclick="reapply()">REAPLICAR PROTOCOLO</button>
+      <button onclick="wipe()">BORRAR DATOS</button>
+    </div>`;
+}
+
+function premiumBlock(){
+  return `
+    <h2>Bloque premium · APK</h2>
+    <div class="panel grn">
+      <p>Un APK modificado sí toca la memoria del juego y por eso mueve la mira solo. Va en paralelo al perfil, nunca en lugar de él.</p>
+      <p class="dim">Orden correcto:</p>
+      <p>1. Desinstalar Free Fire oficial (la cuenta queda ligada a Facebook o Google, no se pierde).</p>
+      <p>2. Instalar el APK y entrar con la misma vinculación.</p>
+      <p>3. Desactivar la actualización automática en Play Store para ese paquete.</p>
+      <p>4. Reaplicar el perfil de densidad y sensibilidad generado arriba.</p>
+      <p class="dim">Riesgo: bajo en partida casual, real en torneos. El perfil del sistema es permanente; el APK se puede revertir reinstalando el oficial.</p>
+    </div>`;
+}
+
+function activateFree(){
+  S.appliedAt = Date.now(); save();
+  log("LICENCIA GRATIS ACTIVADA · 15 DÍAS", "ok");
+  render();
+}
+function unlock(){
+  const c = ($("code").value||"").trim().toUpperCase();
+  if(c === "SALITA-PREMIUM" || c.startsWith("SALITA-")){
+    S.license = "premium"; S.appliedAt = null; save();
+    log("LICENCIA PREMIUM DESBLOQUEADA", "ok"); render();
+  } else alert("Código no válido.");
+}
+function reapply(){
+  if(S.license!=="premium" && daysLeft()===0 && S.appliedAt) alert("Licencia vencida: reaplicar requiere renovación.");
+  S.appliedAt = S.license==="premium" ? null : Date.now();
+  save(); log("PROTOCOLO REAPLICADO", "ok"); go(5);
+}
+function wipe(){
+  if(!confirm("Borrar todos los datos locales del protocolo?")) return;
+  localStorage.removeItem("salita_state");
+  S = {step:0,brand:"",model:"",os:"",answers:{},densityBase:null,path:"",refresh:120,sens:"media",densityStyle:"equilibrado",license:"free",appliedAt:null,log:[]};
+  render();
+}
+
+function go(n){ S.step = n; save(); render(); }
+
+load();
+render();
 </script>
-
-<audio id="songA" src="https://base44.app/api/apps/6a8138ff88da08b72dcdaf5e/files/mp/public/6a8138ff88da08b72dcdaf5e/7059b8a44_song1.mp3" preload="auto"></audio>
-<audio id="songB" src="https://base44.app/api/apps/6a8138ff88da08b72dcdaf5e/files/mp/public/6a8138ff88da08b72dcdaf5e/f30ea700a_song2.mp3" preload="auto"></audio>
-<button id="musicBtn" onclick="toggleMusic()" style="position:fixed;top:15px;right:15px;z-index:9998;background:#0d0d1a;border:2px solid #00ff41;color:#00ff41;width:45px;height:45px;border-radius:50%;font-size:20px;cursor:pointer;box-shadow:0 0 15px rgba(0,255,65,.3);transition:all .3s">🔊</button>
 </body>
 </html>

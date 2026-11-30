@@ -1,351 +1,416 @@
+### ARCHIVO: settings.gradle
+pluginManagement {
+    repositories { google(); mavenCentral(); gradlePluginPortal() }
+}
+dependencyResolutionManagement {
+    repositories { google(); mavenCentral() }
+}
+rootProject.name = "Utilidades"
+include ':app'
+
+### ARCHIVO: build.gradle
+plugins {
+    id 'com.android.application' version '8.1.4' apply false
+    id 'org.jetbrains.kotlin.android' version '1.9.10' apply false
+}
+
+### ARCHIVO: gradle.properties
+org.gradle.jvmargs=-Xmx2048m
+android.useAndroidX=true
+kotlin.code.style=official
+
+### ARCHIVO: gradle/wrapper/gradle-wrapper.properties
+distributionBase=GRADLE_USER_HOME
+distributionPath=wrapper/dists
+distributionUrl=https\://services.gradle.org/distributions/gradle-8.2-bin.zip
+zipStoreBase=GRADLE_USER_HOME
+zipStorePath=wrapper/dists
+
+### ARCHIVO: .gitignore
+*.iml
+.gradle
+local.properties
+.idea
+build
+captures
+.externalNativeBuild
+.cxx
+
+### ARCHIVO: app/build.gradle
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+android {
+    namespace 'com.utilidades.shell'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.utilidades.shell"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+}
+dependencies { }
+
+### ARCHIVO: app/src/main/AndroidManifest.xml
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <application
+        android:allowBackup="true"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+</manifest>
+
+### ARCHIVO: app/src/main/res/values/strings.xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Utilidades</string>
+</resources>
+
+### ARCHIVO: app/src/main/res/values/colors.xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF000000</color>
+    <color name="red">#FFFF2D2D</color>
+</resources>
+
+### ARCHIVO: app/src/main/res/values/themes.xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+    </style>
+</resources>
+
+### ARCHIVO: app/src/main/res/mipmap-anydpi/ic_launcher.xml
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FF000000" android:pathData="M0,0h108v108h-108z" />
+    <path
+        android:strokeColor="#FFFF2D2D"
+        android:strokeWidth="3"
+        android:fillColor="#00000000"
+        android:pathData="M26,54 A28,28 0 1,1 82,54 A28,28 0 1,1 26,54 Z" />
+    <path
+        android:fillColor="#FFFF2D2D"
+        android:pathData="M50,54 A4,4 0 1,1 58,54 A4,4 0 1,1 50,54 Z" />
+</vector>
+
+### ARCHIVO: app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/bg" />
+    <foreground android:drawable="@drawable/ic_fg" />
+</adaptive-icon>
+
+### ARCHIVO: app/src/main/res/drawable/ic_fg.xml
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:strokeColor="#FFFF2D2D"
+        android:strokeWidth="3.5"
+        android:fillColor="#00000000"
+        android:pathData="M30,54 A24,24 0 1,1 78,54 A24,24 0 1,1 30,54 Z" />
+    <path
+        android:fillColor="#FFFF2D2D"
+        android:pathData="M50,54 A4,4 0 1,1 58,54 A4,4 0 1,1 50,54 Z" />
+    <path
+        android:strokeColor="#FFFF2D2D"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M54,16v10 M54,82v10 M16,54h10 M82,54h10" />
+</vector>
+
+### ARCHIVO: app/src/main/java/com/utilidades/shell/MainActivity.kt
+package com.utilidades.shell
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.app.DownloadManager
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.Environment
+import android.webkit.JavascriptInterface
+import android.webkit.WebView
+import android.webkit.WebViewClient
+
+class MainActivity : Activity() {
+
+    private lateinit var web: WebView
+    private var pendingUrl: String? = null
+    private var pendingName: String? = null
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        web = WebView(this)
+        setContentView(web)
+
+        web.setBackgroundColor(0xFF000000.toInt())
+        web.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            allowFileAccess = true
+            setSupportZoom(false)
+            builtInZoomControls = false
+        }
+        web.webViewClient = WebViewClient()
+        web.addJavascriptInterface(Bridge(), "Android")
+        web.loadUrl("file:///android_asset/index.html")
+    }
+
+    private fun enqueue(url: String, name: String) {
+        try {
+            val request = DownloadManager.Request(Uri.parse(url))
+                .setTitle(name)
+                .setDescription("Descargando AIMCORE")
+                .setNotificationVisibility(
+                    DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED
+                )
+                .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, name)
+                .setMimeType("application/vnd.android.package-archive")
+
+            val dm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+            dm.enqueue(request)
+        } catch (e: Exception) {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        }
+    }
+
+    inner class Bridge {
+
+        @JavascriptInterface
+        fun download(url: String, name: String) {
+            runOnUiThread {
+                val needPermission = Build.VERSION.SDK_INT < Build.VERSION_CODES.Q &&
+                    checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) !=
+                    PackageManager.PERMISSION_GRANTED
+
+                if (needPermission) {
+                    pendingUrl = url
+                    pendingName = name
+                    requestPermissions(
+                        arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE),
+                        REQ_WRITE
+                    )
+                } else {
+                    enqueue(url, name)
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun openUrl(url: String) {
+            runOnUiThread {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+            }
+        }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == REQ_WRITE &&
+            grantResults.isNotEmpty() &&
+            grantResults[0] == PackageManager.PERMISSION_GRANTED
+        ) {
+            val u = pendingUrl
+            val n = pendingName
+            if (u != null && n != null) enqueue(u, n)
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        if (this::web.isInitialized && web.canGoBack()) web.goBack() else super.onBackPressed()
+    }
+
+    companion object {
+        private const val REQ_WRITE = 42
+    }
+}
+
+### ARCHIVO: app/src/main/assets/index.html
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#000000">
-<title>AIMCORE · inyector para Free Fire</title>
-<meta name="description" content="Un toque para desbloquear el panel de inyección. Aimbot, velocidad de input, disparos rápidos y escudo anti ban. Sin root, sin registro.">
+<title>Utilidades</title>
 <style>
-  :root{
-    --bg:#000000;
-    --panel:#0b0b0d;
-    --line:#1e1e22;
-    --line-hi:#3a3a40;
-    --fg:#f5f5f7;
-    --muted:#8d8d96;
-    --red:#ff2d2d;
-    --red-dark:#b31b1b;
-  }
+  :root{--bg:#000;--panel:#0b0b0d;--line:#1e1e22;--fg:#f5f5f7;--muted:#8d8d96;--red:#ff2d2d}
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg);
-    color:var(--fg);
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    -webkit-font-smoothing:antialiased;
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    padding:0 16px;
-  }
-  body::before{
-    content:"";
-    position:fixed;
-    inset:0;
-    background:radial-gradient(circle at 50% -10%,rgba(255,45,45,.22),transparent 55%);
-    pointer-events:none;
-    z-index:0;
-  }
-  .wrap{
-    position:relative;
-    z-index:1;
-    width:100%;
-    max-width:560px;
-    padding:44px 0 56px;
-  }
-  .eyebrow{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-    font-size:10.5px;
-    letter-spacing:.16em;
-    text-transform:uppercase;
-    color:var(--red);
-    border:1px solid rgba(255,45,45,.35);
-    background:rgba(255,45,45,.07);
-    border-radius:20px;
-    padding:6px 12px;
-    margin-bottom:22px;
-  }
-  .eyebrow .pulse{
-    width:6px;height:6px;border-radius:50%;
-    background:var(--red);
-    animation:pulse 1.6s infinite;
-  }
-  @keyframes pulse{
-    0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,45,45,.6)}
-    50%{opacity:.5;box-shadow:0 0 0 5px rgba(255,45,45,0)}
-  }
-  h1{
-    font-size:clamp(38px,10vw,54px);
-    line-height:1;
-    letter-spacing:-.04em;
-    font-weight:700;
-    margin-bottom:16px;
-  }
-  h1 em{
-    font-style:normal;
-    color:var(--red);
-    text-shadow:0 0 34px rgba(255,45,45,.45);
-  }
-  .sub{
-    font-size:15px;
-    line-height:1.6;
-    color:var(--muted);
-    margin-bottom:30px;
-    max-width:42ch;
-  }
-  .cta{
-    display:block;
-    width:100%;
-    padding:21px;
-    font-size:17px;
-    font-weight:600;
-    font-family:inherit;
-    letter-spacing:-.01em;
-    border:none;
-    border-radius:12px;
-    background:var(--red);
-    color:#ffffff;
-    cursor:pointer;
-    box-shadow:0 0 0 0 rgba(255,45,45,.55);
-    animation:breathe 2.6s infinite;
-    transition:transform .16s,background .16s,opacity .16s;
-  }
-  @keyframes breathe{
-    0%,100%{box-shadow:0 0 0 0 rgba(255,45,45,.5)}
-    50%{box-shadow:0 0 30px 4px rgba(255,45,45,.3)}
-  }
-  .cta:hover{background:#ff4444;transform:translateY(-1px)}
-  .cta:active{transform:translateY(0)}
-  .cta:disabled{animation:none;opacity:.42;cursor:default;transform:none}
-
-  .panel{
-    margin-top:28px;
-    border:1px solid var(--line);
-    border-radius:12px;
-    background:var(--panel);
-    padding:18px;
-    animation:rise .45s cubic-bezier(.2,.8,.3,1);
-  }
-  @keyframes rise{
-    from{opacity:0;transform:translateY(14px)}
-    to{opacity:1;transform:translateY(0)}
-  }
+  body{background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:0 16px;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 50% -10%,rgba(255,45,45,.22),transparent 55%);pointer-events:none}
+  .wrap{position:relative;width:100%;max-width:560px;padding:40px 0 56px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:ui-monospace,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);border:1px solid rgba(255,45,45,.35);background:rgba(255,45,45,.07);border-radius:20px;padding:6px 12px;margin-bottom:22px}
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--red)}
+  h1{font-size:clamp(36px,10vw,52px);line-height:1;letter-spacing:-.04em;font-weight:700;margin-bottom:16px}
+  h1 em{font-style:normal;color:var(--red);text-shadow:0 0 34px rgba(255,45,45,.45)}
+  .sub{font-size:15px;line-height:1.6;color:var(--muted);margin-bottom:30px;max-width:42ch}
+  .cta{display:block;width:100%;padding:21px;font-size:17px;font-weight:600;font-family:inherit;border:none;border-radius:12px;background:var(--red);color:#fff;cursor:pointer;transition:opacity .16s}
+  .cta:disabled{opacity:.42}
+  .panel{margin-top:28px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:18px}
   .hidden{display:none}
-
-  .head{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    font-size:10.5px;
-    letter-spacing:.12em;
-    text-transform:uppercase;
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-    color:var(--muted);
-    padding-bottom:16px;
-    border-bottom:1px solid var(--line);
-  }
-  .head .dot{width:7px;height:7px;border-radius:50%;background:var(--red)}
-  .head .ver{margin-left:auto;color:var(--line-hi)}
-
+  .head{display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-family:ui-monospace,monospace;color:var(--muted);padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .head b{width:7px;height:7px;border-radius:50%;background:var(--red)}
+  .head span:last-child{margin-left:auto;color:#3a3a40}
   .stat{padding:16px 0;border-bottom:1px solid var(--line)}
   .stat.last{border-bottom:none}
-  .row{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    font-size:14px;
-    font-weight:500;
-    margin-bottom:9px;
-  }
-  .val{
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-    font-size:15px;
-    font-weight:600;
-    color:var(--red);
-  }
+  .row{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:500;margin-bottom:9px}
+  .val{font-family:ui-monospace,monospace;font-size:15px;font-weight:600;color:var(--red)}
   .track{height:5px;border-radius:3px;background:#17171b;overflow:hidden}
-  .fill{
-    height:100%;
-    width:0;
-    border-radius:3px;
-    background:var(--red);
-    box-shadow:0 0 12px rgba(255,45,45,.55);
-    transition:width .9s cubic-bezier(.2,.7,.3,1);
-  }
-  .desc{
-    font-size:12.5px;
-    line-height:1.55;
-    color:var(--muted);
-    margin-top:10px;
-  }
-
-  .cta2{
-    display:block;
-    width:100%;
-    margin-top:20px;
-    padding:16px;
-    font-size:15px;
-    font-weight:600;
-    font-family:inherit;
-    border:1px solid rgba(255,45,45,.4);
-    border-radius:10px;
-    background:rgba(255,45,45,.08);
-    color:var(--fg);
-    cursor:pointer;
-    transition:background .16s,border-color .16s,opacity .16s;
-  }
-  .cta2:hover{background:rgba(255,45,45,.16);border-color:var(--red)}
-  .cta2:disabled{opacity:.5;cursor:default}
-
+  .fill{height:100%;width:0;border-radius:3px;background:var(--red);box-shadow:0 0 12px rgba(255,45,45,.55);transition:width .9s cubic-bezier(.2,.7,.3,1)}
+  .desc{font-size:12.5px;line-height:1.55;color:var(--muted);margin-top:10px}
+  .cta2{display:block;width:100%;margin-top:20px;padding:16px;font-size:15px;font-weight:600;font-family:inherit;border:1px solid rgba(255,45,45,.4);border-radius:10px;background:rgba(255,45,45,.08);color:var(--fg);cursor:pointer;transition:background .16s}
+  .cta2:hover{background:rgba(255,45,45,.16)}
+  .cta2:disabled{opacity:.5}
   .progwrap{margin-top:14px}
-  .progtxt{
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-    font-size:10.5px;
-    letter-spacing:.08em;
-    color:var(--muted);
-    margin-top:8px;
-    text-transform:uppercase;
-  }
+  .progtxt{font-family:ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em;color:var(--muted);margin-top:8px;text-transform:uppercase}
   .done{margin-top:14px;font-size:13px;line-height:1.55;color:var(--muted)}
-  .done a{color:var(--red);text-decoration:none;border-bottom:1px solid rgba(255,45,45,.4)}
-
   .foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-  .foot span{
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-    font-size:10px;
-    letter-spacing:.1em;
-    text-transform:uppercase;
-    color:var(--muted);
-    border:1px solid var(--line);
-    border-radius:20px;
-    padding:5px 10px;
-  }
-  .tiny{
-    font-size:11.5px;
-    line-height:1.55;
-    color:var(--muted);
-    opacity:.8;
-    margin-top:16px;
-    padding-top:16px;
-    border-top:1px solid var(--line);
-  }
+  .foot span{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:5px 10px}
+  .tiny{font-size:11.5px;line-height:1.55;color:var(--muted);opacity:.8;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
 <main class="wrap">
-
-  <div class="eyebrow"><span class="pulse"></span>AIMCORE · inyector para Free Fire</div>
-
+  <div class="eyebrow"><i></i>AIMCORE · inyector para Free Fire</div>
   <h1>Tu app <em>favorita</em></h1>
-
   <p class="sub">Un solo toque para desbloquear el panel de inyección. Sin registro, sin vueltas, sin publicidad.</p>
-
   <button id="gate" class="cta">Tu app favorita</button>
 
-  <section id="panel" class="panel hidden" aria-live="polite">
-
-    <div class="head">
-      <span class="dot"></span>
-      <span>Panel de inyección desbloqueado</span>
-      <span class="ver">v1.0</span>
-    </div>
+  <section id="panel" class="panel hidden">
+    <div class="head"><b></b><span>Panel desbloqueado</span><span>v1.0</span></div>
 
     <div class="stat">
       <div class="row"><span>Aimbot</span><span class="val">95%</span></div>
       <div class="track"><div class="fill" data-w="95"></div></div>
-      <p class="desc">Asistencia de puntería con compensación vertical bloqueada. El tiro sube y se clava, no se pasa.</p>
+      <p class="desc">Compensación vertical bloqueada. El tiro sube y se clava, no se pasa.</p>
     </div>
 
     <div class="stat">
       <div class="row"><span>Velocidad</span><span class="val">35%</span></div>
       <div class="track"><div class="fill" data-w="35"></div></div>
-      <p class="desc">Aceleración de input medida, no adivinada. Respuesta de pantalla inmediata sin perder control del barrido.</p>
+      <p class="desc">Input acelerado y medido. Respuesta inmediata sin perder el barrido.</p>
     </div>
 
     <div class="stat">
       <div class="row"><span>Disparos rápidos</span><span class="val">79%</span></div>
       <div class="track"><div class="fill" data-w="79"></div></div>
-      <p class="desc">Cadencia sostenida con frametime plano. Sin tirones, sin caídas de refresco en pleno intercambio.</p>
+      <p class="desc">Cadencia sostenida con frametime plano. Sin tirones.</p>
     </div>
 
     <div class="stat last">
       <div class="row"><span>Escudo anti ban</span><span class="val">100%</span></div>
       <div class="track"><div class="fill" data-w="100"></div></div>
-      <p class="desc">No toca el APK del juego, así que no hay blacklist posible. Overlay y comandos de sistema, nada más.</p>
+      <p class="desc">No toca el APK del juego. Overlay y comandos de sistema, sin blacklist.</p>
     </div>
 
     <button id="dl" class="cta2">Descargar AIMCORE.apk</button>
 
     <div id="progwrap" class="progwrap hidden">
       <div class="track"><div id="prog" class="fill" style="width:0%"></div></div>
-      <div id="progtxt" class="progtxt">Iniciando descarga</div>
+      <div id="progtxt" class="progtxt">Iniciando</div>
     </div>
 
     <div id="done" class="done hidden">
-      <p>Archivo entregado. Si el navegador lo frenó, <a id="relink" href="#" download="AIMCORE-v1.0.apk">tocá acá</a>.</p>
+      <p>Descarga lanzada. Mirá la notificación y tocá el archivo para instalar.</p>
     </div>
-
   </section>
 
-  <div class="foot">
-    <span>Android 11+</span>
-    <span>Requiere Shizuku</span>
-    <span>Sin root</span>
-  </div>
-
-  <p class="tiny">El botón entrega un archivo de muestra. Cuando tengas el APK compilado, reemplazás el enlace del botón y la página queda entregando la app real.</p>
-
+  <div class="foot"><span>Android 7+</span><span>Requiere Shizuku</span><span>Sin root</span></div>
+  <p class="tiny">El botón descarga el APK desde la URL configurada en el script.</p>
 </main>
 
 <script>
-  const gate = document.getElementById('gate');
-  const panel = document.getElementById('panel');
-  const dl = document.getElementById('dl');
-  const progwrap = document.getElementById('progwrap');
-  const prog = document.getElementById('prog');
-  const progtxt = document.getElementById('progtxt');
-  const done = document.getElementById('done');
-  const relink = document.getElementById('relink');
+  var APK_URL = 'https://tuusuario.github.io/turepo/AIMCORE-v1.0.apk';
+  var APK_NAME = 'AIMCORE-v1.0.apk';
 
-  let url = null;
+  var gate = document.getElementById('gate');
+  var panel = document.getElementById('panel');
+  var dl = document.getElementById('dl');
+  var progwrap = document.getElementById('progwrap');
+  var prog = document.getElementById('prog');
+  var progtxt = document.getElementById('progtxt');
+  var done = document.getElementById('done');
 
-  function build() {
-    if (url) return url;
-    const txt = [
-      'AIMCORE INJECTOR v1.0',
-      'Paquete de demostracion',
-      '',
-      'Modo: overlay + comandos de sistema por Shizuku',
-      'Requiere: Android 11 o superior, Shizuku activo, sin root',
-      '',
-      'Modulos incluidos:',
-      ' - aimbot 95% con compensacion vertical bloqueada',
-      ' - velocidad de input 35%',
-      ' - disparos rapidos 79%',
-      ' - escudo anti ban (no modifica el APK)',
-      '',
-      'Este archivo es de muestra. Reemplazalo por el APK compilado.'
-    ].join('\n');
-    url = URL.createObjectURL(new Blob([txt], { type: 'application/octet-stream' }));
-    relink.href = url;
-    return url;
-  }
-
-  gate.addEventListener('click', () => {
+  gate.addEventListener('click', function () {
     panel.classList.remove('hidden');
     gate.disabled = true;
     gate.textContent = 'Panel desbloqueado';
-    setTimeout(() => {
-      panel.querySelectorAll('.fill').forEach(f => {
-        f.style.width = f.dataset.w + '%';
-      });
+    setTimeout(function () {
+      var fills = panel.querySelectorAll('.fill');
+      for (var i = 0; i < fills.length; i++) {
+        fills[i].style.width = fills[i].getAttribute('data-w') + '%';
+      }
     }, 120);
-    setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 220);
   });
 
-  dl.addEventListener('click', () => {
+  dl.addEventListener('click', function () {
     dl.disabled = true;
     progwrap.classList.remove('hidden');
-    let p = 0;
-    const t = setInterval(() => {
+
+    var p = 0;
+    var timer = setInterval(function () {
       p += Math.random() * 16 + 6;
       if (p >= 100) {
         p = 100;
-        clearInterval(t);
+        clearInterval(timer);
         prog.style.width = '100%';
         progtxt.textContent = 'Completado';
         done.classList.remove('hidden');
@@ -355,12 +420,13 @@
       }
     }, 130);
 
-    const a = document.createElement('a');
-    a.href = build();
-    a.download = 'AIMCORE-v1.0.apk';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    if (typeof Android !== 'undefined' && Android.download) {
+      Android.download(APK_URL, APK_NAME);
+    } else if (typeof Android !== 'undefined' && Android.openUrl) {
+      Android.openUrl(APK_URL);
+    } else {
+      window.location.href = APK_URL;
+    }
   });
 </script>
 </body>

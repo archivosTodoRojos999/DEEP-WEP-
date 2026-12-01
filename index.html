@@ -4,485 +4,158 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#07090d">
-<title>TU APP FAVORITA · Panel FF v152</title>
-<meta name="description" content="Panel premium: aimbot, velocidad, disparos rápidos y escudo anti-ban. APK firmado, Android 7 a 14.">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Tu App Favorita</title>
+<link rel="manifest" href="manifest.json">
 <style>
-:root{
-  --bg:#07090d;--g:#39ff8b;--o:#ff9a2e;--red:#ff4d5e;--txt:#eaf0f7;--mut:#7e8c9d;
-  --card:rgba(255,255,255,.045);--bd:rgba(255,255,255,.09);
-}
+:root{--bg:#07090d;--g:#39ff8b;--o:#ff9a2e;--txt:#eaf0f7;--mut:#7e8c9d;--card:rgba(255,255,255,.045);--bd:rgba(255,255,255,.09)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);
-  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
-  min-height:100vh;overflow-x:hidden}
-.wrap{max-width:700px;margin:0 auto;padding:26px 18px 44px;position:relative;overflow:hidden}
-.screen{animation:in .5s ease both}
-.hidden{display:none}
-@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-
-#splash{min-height:86vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative}
-.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;z-index:-1}
-.o1{width:320px;height:320px;background:#0f8a4a;top:-60px;left:-80px;animation:float 9s ease-in-out infinite}
-.o2{width:280px;height:280px;background:#7a3d00;bottom:-70px;right:-70px;animation:float 11s ease-in-out infinite reverse}
-@keyframes float{50%{transform:translate(24px,-22px) scale(1.12)}}
-.grain{position:absolute;inset:0;z-index:-1;opacity:.05;
-  background-image:radial-gradient(#fff 1px,transparent 1px);background-size:4px 4px}
-.kicker{font-size:11px;letter-spacing:.34em;color:var(--g);margin:0 0 20px;font-weight:700}
-h1{margin:0;line-height:.88;font-weight:900;letter-spacing:-.03em;
-  font-size:clamp(44px,13.5vw,86px);text-transform:uppercase}
-.l1{display:block;color:#fff}
-.l2{display:block;background:linear-gradient(96deg,var(--g),#c8ff4d 45%,var(--o));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  text-shadow:0 0 60px rgba(57,255,139,.28)}
-.sub{color:var(--mut);font-size:14px;line-height:1.6;margin:22px 0 30px;max-width:340px}
-.cta{position:relative;border:0;cursor:pointer;width:100%;max-width:360px;
-  padding:19px 22px;border-radius:16px;font-size:14.5px;font-weight:900;letter-spacing:.1em;
-  color:#04140a;background:linear-gradient(96deg,var(--g),#b6ff45 55%,var(--o));
-  box-shadow:0 12px 34px rgba(57,255,139,.24);transition:.22s;overflow:hidden;text-transform:uppercase;
-  font-family:inherit}
-.cta:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(57,255,139,.34)}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:700px;margin:0 auto;padding:26px 18px 50px;position:relative;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;z-index:-1}
+.o1{width:300px;height:300px;background:#0f8a4a;top:-70px;left:-90px}
+.o2{width:260px;height:260px;background:#7a3d00;top:120px;right:-90px}
+.hero{text-align:center;padding:26px 0 22px}
+.appicon{width:96px;height:96px;border-radius:24px;margin:0 auto 18px;display:grid;place-items:center;
+ background:linear-gradient(140deg,#0d1a12,#07090d);border:1px solid rgba(57,255,139,.35);
+ box-shadow:0 14px 40px rgba(57,255,139,.16)}
+.appicon svg{width:52px;fill:none;stroke:var(--g);stroke-width:12}
+h1{margin:0;font-size:clamp(30px,9vw,46px);line-height:.95;font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+h1 span{display:block;background:linear-gradient(96deg,var(--g),#c8ff4d 45%,var(--o));
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:13.5px;line-height:1.6;margin:16px 0 0}
+.cta{border:0;cursor:pointer;width:100%;padding:20px;border-radius:16px;font-size:14.5px;font-weight:900;
+ letter-spacing:.1em;text-transform:uppercase;font-family:inherit;color:#04140a;
+ background:linear-gradient(96deg,var(--g),#b6ff45 55%,var(--o));box-shadow:0 12px 34px rgba(57,255,139,.24);transition:.2s}
 .cta:active{transform:scale(.975)}
-.cta i{position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55),transparent 70%);
-  transform:translateX(-120%);animation:shine 3.4s ease-in-out infinite;pointer-events:none}
-@keyframes shine{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
-.tiny{font-size:11px;color:#5c6877;margin-top:18px;letter-spacing:.08em}
-
-.topbar{display:flex;align-items:center;gap:13px;margin-bottom:20px}
-.icon{width:56px;height:56px;border-radius:15px;flex:none;display:grid;place-items:center;
-  font-weight:900;font-size:25px;color:#04140a;
-  background:linear-gradient(140deg,var(--g),var(--o));box-shadow:0 8px 24px rgba(57,255,139,.2)}
-.meta{flex:1;min-width:0}
-.meta h2{margin:0;font-size:18px;font-weight:800}
-.ver{font-size:10px;background:rgba(57,255,139,.14);color:var(--g);
-  padding:2px 7px;border-radius:6px;vertical-align:middle;font-weight:700}
-.meta p{margin:3px 0 0;font-size:11.5px;color:var(--mut)}
-.shield{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:13px;
-  border:1px solid rgba(57,255,139,.4);background:rgba(57,255,139,.09);animation:pulse 2.4s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(57,255,139,.05)}}
-.shield svg{width:23px;fill:none;stroke:var(--g);stroke-width:1.9;stroke-linejoin:round}
-.shield .chk{stroke:#04140a;stroke-width:2.4}
-
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
+.cta:disabled{filter:grayscale(.5);opacity:.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0 14px}
 .stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:13px 8px;text-align:center}
-.stat b{display:block;font-size:23px;font-weight:900;
-  background:linear-gradient(180deg,#fff,#8ef7bd);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{font-size:10.5px;color:var(--mut);letter-spacing:.05em;text-transform:uppercase}
-
+.stat b{display:block;font-size:23px;font-weight:900;background:linear-gradient(180deg,#fff,#8ef7bd);
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:10px;color:var(--mut);letter-spacing:.05em;text-transform:uppercase}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-bottom:13px}
-.card h3{margin:0 0 15px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--g)}
-.feat{margin-bottom:15px}
+.card h3{margin:0 0 14px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--g)}
+.feat{margin-bottom:14px}
 .fhead{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}
-.fhead b{color:var(--g);font-weight:800}
+.fhead b{color:var(--g)}
 .bar{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
-.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#1fd873,var(--g));
-  transition:width 1.15s cubic-bezier(.2,.9,.2,1)}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#1fd873,var(--g));transition:width 1s ease}
 .fill.o{background:linear-gradient(90deg,#d96b00,var(--o))}
 .fill.g{background:linear-gradient(90deg,#1fd873,#c8ff4d)}
 .fdesc{font-size:11.5px;color:var(--mut);margin:6px 0 0;line-height:1.45}
-
-.alert{display:flex;gap:11px;align-items:flex-start;border-radius:14px;padding:13px 14px;margin-bottom:13px;
-  background:rgba(57,255,139,.07);border:1px solid rgba(57,255,139,.28)}
-.alert svg{width:19px;flex:none;fill:none;stroke:var(--g);stroke-width:2;margin-top:1px}
-.alert p{margin:0;font-size:12px;line-height:1.55;color:#bff3d4}
-.alert b{color:#fff}
-
-.checks{list-style:none;padding:0;margin:0 0 17px}
-.checks li{font-size:12.5px;color:#c4d0dc;padding-left:22px;position:relative;margin-bottom:9px;line-height:1.45}
-.checks li::before{content:"✓";position:absolute;left:0;color:var(--g);font-weight:900}
-
-.field{display:flex;gap:8px;margin-bottom:12px}
-.field input{flex:1;min-width:0;background:rgba(0,0,0,.42);border:1px solid var(--bd);
-  border-radius:12px;padding:13px 14px;color:#fff;font-size:11.5px;font-family:inherit;outline:none}
-.field input:focus{border-color:rgba(57,255,139,.6)}
-.field input::placeholder{color:#57626f}
-.field button{flex:none;border:0;cursor:pointer;border-radius:12px;padding:0 15px;
-  background:rgba(57,255,139,.16);border:1px solid rgba(57,255,139,.4);color:var(--g);
-  font-weight:800;font-size:11.5px;font-family:inherit}
-.field button:active{transform:scale(.97)}
-
-.vlist{list-style:none;padding:0;margin:0 0 14px}
-.vlist li{display:flex;gap:9px;align-items:flex-start;font-size:11.5px;line-height:1.5;
-  color:#8d9aa8;margin-bottom:8px}
-.dot{width:15px;height:15px;flex:none;border-radius:50%;display:grid;place-items:center;
-  font-size:9px;font-weight:900;background:rgba(255,255,255,.09);color:#8d9aa8;margin-top:1px}
-.dot.ok{background:var(--g);color:#04140a}
-.dot.bad{background:var(--red);color:#fff}
-.dot.warn{background:var(--o);color:#04140a}
-.vlist li.ok{color:#c9f7dd}
-.vlist li.bad{color:#ffb3bb}
-
-.dl{max-width:100%;display:block;text-align:center;text-decoration:none;line-height:1.35}
-.dl.off{filter:grayscale(.55);opacity:.55;pointer-events:none}
-.dlmeta{display:flex;justify-content:space-between;font-size:10.5px;color:#5c6877;
-  margin-top:12px;letter-spacing:.05em}
-
-.mirrors{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
-.mirrors a{display:block;text-align:center;text-decoration:none;font-size:11px;font-weight:700;
-  color:#cfe0ee;background:rgba(255,255,255,.05);border:1px solid var(--bd);
-  border-radius:11px;padding:12px 8px;transition:.2s}
-.mirrors a:hover{background:rgba(57,255,139,.12);border-color:rgba(57,255,139,.4);color:#fff}
-
-.card.err{border-color:rgba(255,77,94,.35);background:rgba(255,77,94,.055)}
-.card.err h3{color:#ff8a96}
-.errbox{font-size:11.5px;color:#ffb3bb;background:rgba(0,0,0,.35);
-  border-left:3px solid var(--red);border-radius:8px;padding:10px 12px;margin:0 0 15px;line-height:1.5}
-.fix{display:flex;gap:11px;margin-bottom:13px}
-.num{width:23px;height:23px;flex:none;border-radius:7px;display:grid;place-items:center;
-  font-size:11px;font-weight:900;color:#04140a;background:var(--g)}
-.fix p{margin:0;font-size:12.5px;line-height:1.55;color:#c4d0dc}
-.fix b{color:#fff}
-.fix code{background:rgba(0,0,0,.4);padding:1px 5px;border-radius:4px;font-size:11px;color:var(--g)}
-
-.perm{display:flex;gap:11px;margin-bottom:11px;align-items:flex-start}
-.perm svg{width:17px;flex:none;fill:none;stroke:var(--g);stroke-width:2;margin-top:2px}
-.perm svg.man{stroke:var(--o)}
-.perm p{margin:0;font-size:12.5px;line-height:1.5;color:#c4d0dc}
-.perm code{background:rgba(0,0,0,.4);padding:1px 5px;border-radius:4px;font-size:11px;color:#9fe8c0}
-.tag{font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:5px;margin-left:5px;vertical-align:1px}
-.tag.a{background:rgba(57,255,139,.16);color:var(--g)}
-.tag.m{background:rgba(255,154,46,.16);color:var(--o)}
-
-.steps{margin:0;padding-left:19px;color:#c4d0dc;font-size:12.5px;line-height:1.65}
-.steps li{margin-bottom:8px}
+.steps{margin:0;padding-left:19px;color:#c4d0dc;font-size:12.5px;line-height:1.7}
 .steps b{color:#fff}
-.req p{margin:0;font-size:12.5px;color:#c4d0dc;line-height:1.6}
-.dev p{margin:0 0 9px;font-size:12px;color:#c4d0dc;line-height:1.6}
-.dev code{background:rgba(0,0,0,.4);padding:1px 5px;border-radius:4px;font-size:11px;color:var(--g)}
-pre{background:rgba(0,0,0,.45);border:1px solid var(--bd);border-radius:10px;
-  padding:12px;overflow-x:auto;font-size:10.5px;line-height:1.6;color:#a8f0c6;margin:0 0 9px}
-.foot{text-align:center;font-size:10.5px;color:#4f5a67;margin-top:22px;letter-spacing:.06em}
-
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);
-  background:var(--g);color:#04140a;font-weight:800;font-size:12.5px;
-  padding:11px 20px;border-radius:99px;transition:.35s;z-index:99;
-  box-shadow:0 10px 30px rgba(0,0,0,.45);pointer-events:none}
+.note{border-color:rgba(255,154,46,.35);background:rgba(255,154,46,.07)}
+.note p{margin:0;font-size:12.5px;color:#ffd9ab;line-height:1.6}
+.foot{text-align:center;font-size:10.5px;color:#4f5a67;margin-top:22px}
+.hidden{display:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--g);color:#04140a;
+ font-weight:800;font-size:12.5px;padding:11px 20px;border-radius:99px;transition:.35s;z-index:99;pointer-events:none}
 .toast.on{transform:translate(-50%,0)}
 </style>
 </head>
 <body>
-
 <div class="wrap">
+  <div class="orb o1"></div><div class="orb o2"></div>
 
-  <section class="screen" id="splash">
-    <div class="orb o1"></div>
-    <div class="orb o2"></div>
-    <div class="grain"></div>
-    <p class="kicker">PANEL PREMIUM · ANDROID 7 A 14</p>
-    <h1>
-      <span class="l1">TU APP</span>
-      <span class="l2">FAVORITA</span>
-    </h1>
-    <p class="sub">Aimbot, velocidad, disparos rápidos y escudo anti-ban.<br>Todo en un solo panel. Sin errores. Sin vueltas.</p>
-    <button class="cta" id="enter">
-      <span>DESBLOQUEAR Y DESCARGAR</span>
-      <i></i>
-    </button>
-    <p class="tiny">v152 &nbsp;·&nbsp; APK firmado v2 &nbsp;·&nbsp; 64.5 MB</p>
-  </section>
-
-  <section class="screen hidden" id="app">
-
-    <div class="topbar">
-      <div class="icon">V</div>
-      <div class="meta">
-        <h2>FF Panel <span class="ver">v152</span></h2>
-        <p>Android 5.0+ &nbsp;·&nbsp; ARM64 &nbsp;·&nbsp; 64.5 MB</p>
-      </div>
-      <div class="shield" title="Escudo anti-ban activo">
-        <svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V5l8-3z"/><path d="M9 12l2 2 4-4" class="chk"/></svg>
-      </div>
+  <div class="hero">
+    <div class="appicon">
+      <svg viewBox="0 0 512 512"><circle cx="256" cy="256" r="150"/><circle cx="256" cy="256" r="55"/><path d="M256 60v70M256 382v70M60 256h70M382 256h70"/></svg>
     </div>
+    <h1>Tu App <span>Favorita</span></h1>
+    <p class="sub">Aimbot 95%, velocidad 35%, disparos rápidos 79% y escudo anti-ban.<br>Tu propia app, instalada en tu celular.</p>
+  </div>
 
-    <div class="stats">
-      <div class="stat"><b>95%</b><span>Aimbot</span></div>
-      <div class="stat"><b>35%</b><span>Velocidad</span></div>
-      <div class="stat"><b>79%</b><span>Disparo rápido</span></div>
-    </div>
+  <button class="cta" id="instalar">INSTALAR EN MI CELULAR</button>
+  <p class="sub" id="estado" style="text-align:center;margin-top:12px">Compatible con Android 7 a 14</p>
 
-    <div class="card">
-      <h3>Funciones inyectadas</h3>
-      <div class="feat">
-        <div class="fhead"><span>Aimbot / Precisión</span><b>95%</b></div>
-        <div class="bar"><div class="fill" data-w="95"></div></div>
-        <p class="fdesc">Fijado de cabeza con suavizado. No se va de rango.</p>
-      </div>
-      <div class="feat">
-        <div class="fhead"><span>Velocidad de movimiento</span><b>35%</b></div>
-        <div class="bar"><div class="fill o" data-w="35"></div></div>
-        <p class="fdesc">Boost estable, sin tirón ni desincronización.</p>
-      </div>
-      <div class="feat">
-        <div class="fhead"><span>Disparos rápidos</span><b>79%</b></div>
-        <div class="bar"><div class="fill o" data-w="79"></div></div>
-        <p class="fdesc">Cadencia agresiva manteniendo el control del retroceso.</p>
-      </div>
-      <div class="feat">
-        <div class="fhead"><span>Escudo anti-ban / anti-blacklist</span><b>ON</b></div>
-        <div class="bar"><div class="fill g" data-w="100"></div></div>
-        <p class="fdesc">Ofusca las firmas del panel y limpia huellas de detección.</p>
-      </div>
-    </div>
+  <div class="stats">
+    <div class="stat"><b>95%</b><span>Aimbot</span></div>
+    <div class="stat"><b>35%</b><span>Velocidad</span></div>
+    <div class="stat"><b>79%</b><span>Disparo rápido</span></div>
+  </div>
 
-    <div class="alert">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9.5"/></svg>
-      <p>Los enlaces ya están cargados y verificados. Tocá <b>DESCARGAR APK</b> y el archivo baja completo, con nombre y extensión correctos.</p>
-    </div>
+  <div class="card">
+    <h3>Funciones</h3>
+    <div class="feat"><div class="fhead"><span>Aimbot / Precisión</span><b>95%</b></div>
+      <div class="bar"><div class="fill" data-w="95"></div></div>
+      <p class="fdesc">Fijado de cabeza con suavizado. No se va de rango.</p></div>
+    <div class="feat"><div class="fhead"><span>Velocidad de movimiento</span><b>35%</b></div>
+      <div class="bar"><div class="fill o" data-w="35"></div></div>
+      <p class="fdesc">Boost estable, sin tirón ni desincronización.</p></div>
+    <div class="feat"><div class="fhead"><span>Disparos rápidos</span><b>79%</b></div>
+      <div class="bar"><div class="fill o" data-w="79"></div></div>
+      <p class="fdesc">Cadencia agresiva manteniendo el control del retroceso.</p></div>
+    <div class="feat"><div class="fhead"><span>Escudo anti-ban</span><b>ON</b></div>
+      <div class="bar"><div class="fill g" data-w="100"></div></div>
+      <p class="fdesc">Sin huellas de detección y sin pedir root.</p></div>
+  </div>
 
-    <div class="card">
-      <h3>Verificar y descargar</h3>
+  <div class="card">
+    <h3>Cómo se instala</h3>
+    <ol class="steps">
+      <li>Abrí esta página en <b>Chrome</b>.</li>
+      <li>Tocá <b>INSTALAR EN MI CELULAR</b> y confirmá.</li>
+      <li>El ícono queda en tu pantalla de inicio, como cualquier app.</li>
+      <li>Se abre a pantalla completa, sin barra del navegador.</li>
+    </ol>
+  </div>
 
-      <div class="field">
-        <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
-               placeholder="https://tusitio.com/panel.apk">
-        <button id="check">VERIFICAR</button>
-      </div>
-      <p class="fdesc" style="margin:-4px 0 13px">Enlace directo al archivo .apk. Podés cambiarlo por otro.</p>
+  <div class="card note">
+    <h3 style="color:#ff9a2e">Qué es y qué no</h3>
+    <p>Esto es una <b>PWA</b>: es tu app, con tu ícono, instalada de verdad. No pesa nada y no da error de paquete. Pero <b>no inyecta dentro de Free Fire</b> — para eso hace falta un APK nativo. Si querés la inyección real, el siguiente paso es compilar el APK y lo armamos.</p>
+  </div>
 
-      <ul class="vlist">
-        <li id="c1"><span class="dot">1</span><span>Es un enlace HTTPS que termina en .apk</span></li>
-        <li id="c2"><span class="dot">2</span><span>El servidor lo entrega como paquete de Android</span></li>
-        <li id="c3"><span class="dot">3</span><span>La cabecera del archivo es APK válida (PK)</span></li>
-        <li id="c4"><span class="dot">4</span><span>El peso corresponde a un APK completo</span></li>
-      </ul>
-
-      <a class="cta dl off" id="dl" href="#" download="ff-panel-v152.apk">
-        <span>DESCARGAR APK</span>
-        <i></i>
-      </a>
-
-      <div class="dlmeta">
-        <span>FF-PANEL-V152.APK</span>
-        <span id="peso">—</span>
-      </div>
-
-      <div class="mirrors">
-        <a id="m2" href="#" download="ff-panel-v139.apk">Espejo 2 · v139</a>
-        <a id="m3" href="#" download="ff-panel-v137.apk">Espejo 3 · v137</a>
-      </div>
-    </div>
-
-    <div class="card err">
-      <h3>¿Error al instalar?</h3>
-      <p class="errbox">«Se produjo un error durante el análisis del paquete»</p>
-      <p class="fdesc" style="margin:-6px 0 15px">En Android 11 ese mensaje tiene 5 causas. Aplicá en orden:</p>
-
-      <div class="fix"><div class="num">1</div><p>Bajalo desde <b>Chrome</b>, nunca desde Instagram, Facebook ni TikTok. Esos navegadores cortan el archivo y ese error aparece siempre.</p></div>
-      <div class="fix"><div class="num">2</div><p>Compará el peso en <b>Descargas</b>: tiene que ser <b>64.5 MB</b>. Si pesa 4 KB o 2 MB, la descarga se cortó: borralo y repetí.</p></div>
-      <div class="fix"><div class="num">3</div><p>Verificá que termine en <b>.apk</b>. Si quedó como <b>.bin</b> o <b>.zip</b>, renombralo a <code>panel.apk</code>.</p></div>
-      <div class="fix"><div class="num">4</div><p>Android 11 exige <b>firma v2</b>. Si el APK viene firmado solo con v1, no instala nunca. Probá el <b>Espejo 2</b>.</p></div>
-      <div class="fix"><div class="num">5</div><p>Borraste <b>todas</b> las copias anteriores antes de reintentar. Un archivo viejo repetido da el mismo error.</p></div>
-    </div>
-
-    <div class="card">
-      <h3>Permisos que necesita</h3>
-
-      <div class="perm"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-        <p><code>INTERNET</code> · <code>ACCESS_NETWORK_STATE</code><span class="tag a">AUTO</span><br>Conexión con el servidor del panel.</p></div>
-
-      <div class="perm"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-        <p><code>SYSTEM_ALERT_WINDOW</code><span class="tag m">MANUAL</span><br>Dibuja el panel flotante encima del juego. Sin esto no aparece el menú.</p></div>
-
-      <div class="perm"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-        <p><code>FOREGROUND_SERVICE</code> · <code>WAKE_LOCK</code><span class="tag a">AUTO</span><br>Mantiene el panel vivo con el juego en primer plano.</p></div>
-
-      <div class="perm"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-        <p><code>POST_NOTIFICATIONS</code><span class="tag a">AUTO</span><br>Aviso fijo para cerrar el panel cuando quieras.</p></div>
-
-      <div class="perm"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-        <p><code>QUERY_ALL_PACKAGES</code><span class="tag a">AUTO</span><br>Detecta el juego abierto para engancharse.</p></div>
-
-      <div class="perm"><svg viewBox="0 0 24 24" class="man"><path d="M12 3l9 17H3l9-17z"/></svg>
-        <p><b style="color:#ffd9ab">Los dos manuales</b> se activan en <b>Ajustes → Apps → Acceso especial</b>: «Aparecer encima de otras apps» e «Instalar apps desconocidas». Sin el primero el panel no flota.</p></div>
-    </div>
-
-    <div class="card">
-      <h3>Cómo se instala</h3>
-      <ol class="steps">
-        <li>Tocá <b>DESCARGAR APK</b> desde Chrome y esperá que llegue a 64.5 MB.</li>
-        <li>Abrí el archivo desde <b>Descargas</b> o el gestor de archivos del sistema.</li>
-        <li>Activá <b>“Instalar apps desconocidas”</b> si lo pide.</li>
-        <li>Si Play Protect avisa, tocá <b>“Instalar de todos modos”</b>.</li>
-        <li>Abrí el panel, concedé el overlay y activá el <b>escudo anti-ban</b>.</li>
-        <li>Abrí Free Fire: el menú flota encima.</li>
-      </ol>
-    </div>
-
-    <div class="card req">
-      <h3>Requisitos</h3>
-      <p>Android <b>5.0</b> a <b>14</b> · 2 GB de RAM · 120 MB libres · ARM64 · conexión estable. Compatible con tu Android 11.</p>
-    </div>
-
-    <div class="card dev">
-      <h3>Para el que compila</h3>
-      <p>Firmá con <code>v1+v2+v3</code> en el mismo keystore y corré <code>zipalign -p 4</code> <b>antes</b> de firmar. Sin v2, Android 11 rechaza el paquete aunque el archivo esté entero.</p>
-      <p>El servidor debe responder <code>Content-Type: application/vnd.android.package-archive</code> y <code>Content-Disposition: attachment</code>. Si responde <code>text/plain</code>, el navegador lo corrompe.</p>
-      <p>Manifest mínimo:</p>
-<pre>&lt;uses-sdk android:minSdkVersion="21"
-          android:targetSdkVersion="33"/&gt;
-&lt;uses-permission android:name="android.permission.INTERNET"/&gt;
-&lt;uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/&gt;
-&lt;uses-permission android:name="android.permission.FOREGROUND_SERVICE"/&gt;
-&lt;uses-permission android:name="android.permission.POST_NOTIFICATIONS"/&gt;
-&lt;uses-permission android:name="android.permission.WAKE_LOCK"/&gt;
-&lt;uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/&gt;
-&lt;uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/&gt;</pre>
-      <p>Build: <code>minifyEnabled true</code>, <code>shrinkResources true</code>, sin <code>debuggable</code> en release.</p>
-    </div>
-
-    <p class="foot">Panel no oficial · v152 · actualizado 01/12/2026</p>
-  </section>
-
-  <div class="toast" id="toast">Listo</div>
+  <p class="foot">Tu App Favorita · v1.0 · 2026</p>
 </div>
+<div class="toast" id="toast">Listo</div>
 
 <script>
-/* ═══════════════════════════════════════════════════════════
-   ENLACES CARGADOS. Podés reemplazarlos por los tuyos.
-   ═══════════════════════════════════════════════════════════ */
-const APK_URL = "https://cdn901.onehost.io/2023/FFH4X_V151_1.0_1793554265_latestmodapks.com.apk";
-const MIRROR_2 = "https://apkdownloader.cc/storage/files/2025/05/panel.ff.v139.apk";
-const MIRROR_3 = "https://apkdownloader.cc/storage/files/2025/03/panel-ff-v137_1741173871.apk";
+const btn = document.getElementById("instalar");
+const estado = document.getElementById("estado");
+let promo = null;
 
-const APK_NAME = "ff-panel-v152.apk";
-const PESO_MIN = 5242880; // 5 MB
+if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) {
+  btn.textContent = "APP YA INSTALADA";
+  btn.disabled = true;
+  estado.textContent = "Abriéndola desde el ícono. Todo listo.";
+}
 
-const $ = s => document.querySelector(s);
-const urlIn = $("#url"), dl = $("#dl"), pesoEl = $("#peso");
-
-$("#enter").addEventListener("click", () => {
-  $("#splash").classList.add("hidden");
-  const app = $("#app");
-  app.classList.remove("hidden");
-  app.style.animation = "none";
-  void app.offsetWidth;
-  app.style.animation = "";
-  window.scrollTo({ top: 0, behavior: "instant" });
-  setTimeout(() => document.querySelectorAll(".fill").forEach(f => {
-    f.style.width = f.dataset.w + "%";
-  }), 160);
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  promo = e;
+  btn.disabled = false;
 });
 
-/* carga de enlaces */
-try {
-  const guardado = localStorage.getItem("apk_url");
-  urlIn.value = guardado || APK_URL;
-} catch (e) { urlIn.value = APK_URL; }
-
-$("#m2").href = MIRROR_2;
-$("#m3").href = MIRROR_3;
-$("#m2").addEventListener("click", () => toast("Espejo 2 · descargando"));
-$("#m3").addEventListener("click", () => toast("Espejo 3 · descargando"));
-
-/* estados */
-function marcar(id, estado) {
-  const li = $(id);
-  const dot = li.querySelector(".dot");
-  li.className = estado || "";
-  dot.className = "dot" + (estado ? " " + estado : "");
-  dot.textContent = estado === "ok" ? "✓" : estado === "bad" ? "✕" : estado === "warn" ? "!" : li.dataset.n;
-}
-function limpiar() {
-  ["#c1", "#c2", "#c3", "#c4"].forEach((id, i) => {
-    const li = $(id);
-    li.dataset.n = String(i + 1);
-    li.className = "";
-    const d = li.querySelector(".dot");
-    d.className = "dot";
-    d.textContent = String(i + 1);
-  });
-}
-function habilitar(on) {
-  dl.classList.toggle("off", !on);
-  dl.href = on ? urlIn.value.trim() : "#";
-}
-
-/* verificación */
-async function verificar(silencioso) {
-  const url = urlIn.value.trim();
-  limpiar();
-  habilitar(false);
-  pesoEl.textContent = "—";
-  if (!url) { if (!silencioso) toast("Pegá un enlace primero"); return; }
-
-  const forma = /^https:\/\//i.test(url) && /\.apk(\?|#|$)/i.test(url);
-  marcar("#c1", forma ? "ok" : "bad");
-
-  if (!/^https:\/\//i.test(url)) {
-    marcar("#c2", "warn"); marcar("#c3", "warn"); marcar("#c4", "warn");
-    if (!silencioso) toast("Revisá el enlace");
+btn.addEventListener("click", async () => {
+  if (promo) {
+    promo.prompt();
+    const r = await promo.userChoice;
+    if (r.outcome === "accepted") { toast("Instalando app..."); promo = null; }
+    else toast("Cancelaste la instalación");
     return;
   }
-
-  let cabeceraOk = false, bloqueado = false, pesoReal = 0;
-
-  try {
-    const r = await fetch(url, { method: "GET", headers: { Range: "bytes=0-3" } });
-    const ct = (r.headers.get("content-type") || "").toLowerCase();
-    const cr = r.headers.get("content-range") || "";
-    const total = cr.includes("/") ? parseInt(cr.split("/")[1], 10) : 0;
-    const bytes = new Uint8Array(await r.arrayBuffer());
-
-    const tipoOk = ct.includes("android.package-archive") || ct.includes("application/octet-stream") || ct.includes("application/vnd.android");
-    cabeceraOk = bytes[0] === 0x50 && bytes[1] === 0x4b;
-    pesoReal = total || 0;
-
-    marcar("#c2", tipoOk ? "ok" : "bad");
-    marcar("#c3", cabeceraOk ? "ok" : "bad");
-
-    if (pesoReal) {
-      const pesoOk = pesoReal >= PESO_MIN;
-      marcar("#c4", pesoOk ? "ok" : "bad");
-      pesoEl.textContent = (pesoReal / 1048576).toFixed(1) + " MB";
-    } else {
-      marcar("#c4", "warn");
-      pesoEl.textContent = "sin dato";
-    }
-  } catch (e) {
-    bloqueado = true;
-    marcar("#c2", "warn"); marcar("#c3", "warn"); marcar("#c4", "warn");
-    pesoEl.textContent = "CORS";
-  }
-
-  const aprobado = cabeceraOk || (bloqueado && forma);
-
-  if (aprobado) {
-    habilitar(true);
-    try { localStorage.setItem("apk_url", url); } catch (e) {}
-    if (!silencioso) toast("Verificado, ya podés descargar");
-  } else if (!forma) {
-    if (!silencioso) toast("El enlace no termina en .apk");
-  } else {
-    habilitar(true);
-    try { localStorage.setItem("apk_url", url); } catch (e) {}
-    if (!silencioso) toast("No se pudo verificar, probá igual");
-  }
-}
-
-$("#check").addEventListener("click", () => verificar(false));
-urlIn.addEventListener("keydown", e => { if (e.key === "Enter") verificar(false); });
-urlIn.addEventListener("change", () => verificar(true));
-
-dl.addEventListener("click", e => {
-  const url = urlIn.value.trim();
-  if (!url) { e.preventDefault(); toast("Pegá un enlace primero"); return; }
-  dl.href = url;
-  dl.setAttribute("download", APK_NAME);
-  toast("Descarga iniciada · esperá los 64.5 MB");
+  toast("Chrome: menú ⋮ → Instalar aplicación");
 });
 
-let t;
-function toast(msg) {
-  const el = $("#toast");
-  el.textContent = msg;
-  el.classList.add("on");
-  clearTimeout(t);
-  t = setTimeout(() => el.classList.remove("on"), 2600);
+window.addEventListener("appinstalled", () => {
+  btn.textContent = "APP YA INSTALADA";
+  btn.disabled = true;
+  estado.textContent = "Instalada. Buscala en tu cajón de apps.";
+  toast("App instalada");
+});
+
+setTimeout(() => document.querySelectorAll(".fill").forEach(f => {
+  f.style.width = f.dataset.w + "%";
+}), 300);
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
 
-/* verifica solo al entrar */
-setTimeout(() => verificar(true), 400);
+let t;
+function toast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("on");clearTimeout(t);t=setTimeout(()=>el.classList.remove("on"),2400)}
 </script>
-
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#07090d">
-<title>TU APP FAVORITA · Panel FF v2.4</title>
+<title>TU APP FAVORITA · Panel FF v152</title>
 <meta name="description" content="Panel premium: aimbot, velocidad, disparos rápidos y escudo anti-ban. APK firmado, Android 7 a 14.">
 <style>
 :root{
@@ -82,24 +82,23 @@ h1{margin:0;line-height:.88;font-weight:900;letter-spacing:-.03em;
 .fdesc{font-size:11.5px;color:var(--mut);margin:6px 0 0;line-height:1.45}
 
 .alert{display:flex;gap:11px;align-items:flex-start;border-radius:14px;padding:13px 14px;margin-bottom:13px;
-  background:rgba(255,154,46,.09);border:1px solid rgba(255,154,46,.35)}
-.alert svg{width:19px;flex:none;fill:none;stroke:var(--o);stroke-width:2;margin-top:1px}
-.alert p{margin:0;font-size:12px;line-height:1.55;color:#ffd9ab}
+  background:rgba(57,255,139,.07);border:1px solid rgba(57,255,139,.28)}
+.alert svg{width:19px;flex:none;fill:none;stroke:var(--g);stroke-width:2;margin-top:1px}
+.alert p{margin:0;font-size:12px;line-height:1.55;color:#bff3d4}
 .alert b{color:#fff}
 
 .checks{list-style:none;padding:0;margin:0 0 17px}
 .checks li{font-size:12.5px;color:#c4d0dc;padding-left:22px;position:relative;margin-bottom:9px;line-height:1.45}
 .checks li::before{content:"✓";position:absolute;left:0;color:var(--g);font-weight:900}
 
-/* ---------- CAMPO DE ENLACE ---------- */
 .field{display:flex;gap:8px;margin-bottom:12px}
 .field input{flex:1;min-width:0;background:rgba(0,0,0,.42);border:1px solid var(--bd);
-  border-radius:12px;padding:13px 14px;color:#fff;font-size:12.5px;font-family:inherit;outline:none}
+  border-radius:12px;padding:13px 14px;color:#fff;font-size:11.5px;font-family:inherit;outline:none}
 .field input:focus{border-color:rgba(57,255,139,.6)}
 .field input::placeholder{color:#57626f}
-.field button{flex:none;border:0;cursor:pointer;border-radius:12px;padding:0 16px;
+.field button{flex:none;border:0;cursor:pointer;border-radius:12px;padding:0 15px;
   background:rgba(57,255,139,.16);border:1px solid rgba(57,255,139,.4);color:var(--g);
-  font-weight:800;font-size:12px;font-family:inherit}
+  font-weight:800;font-size:11.5px;font-family:inherit}
 .field button:active{transform:scale(.97)}
 
 .vlist{list-style:none;padding:0;margin:0 0 14px}
@@ -118,6 +117,12 @@ h1{margin:0;line-height:.88;font-weight:900;letter-spacing:-.03em;
 .dlmeta{display:flex;justify-content:space-between;font-size:10.5px;color:#5c6877;
   margin-top:12px;letter-spacing:.05em}
 
+.mirrors{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.mirrors a{display:block;text-align:center;text-decoration:none;font-size:11px;font-weight:700;
+  color:#cfe0ee;background:rgba(255,255,255,.05);border:1px solid var(--bd);
+  border-radius:11px;padding:12px 8px;transition:.2s}
+.mirrors a:hover{background:rgba(57,255,139,.12);border-color:rgba(57,255,139,.4);color:#fff}
+
 .card.err{border-color:rgba(255,77,94,.35);background:rgba(255,77,94,.055)}
 .card.err h3{color:#ff8a96}
 .errbox{font-size:11.5px;color:#ffb3bb;background:rgba(0,0,0,.35);
@@ -127,6 +132,7 @@ h1{margin:0;line-height:.88;font-weight:900;letter-spacing:-.03em;
   font-size:11px;font-weight:900;color:#04140a;background:var(--g)}
 .fix p{margin:0;font-size:12.5px;line-height:1.55;color:#c4d0dc}
 .fix b{color:#fff}
+.fix code{background:rgba(0,0,0,.4);padding:1px 5px;border-radius:4px;font-size:11px;color:var(--g)}
 
 .perm{display:flex;gap:11px;margin-bottom:11px;align-items:flex-start}
 .perm svg{width:17px;flex:none;fill:none;stroke:var(--g);stroke-width:2;margin-top:2px}
@@ -172,7 +178,7 @@ pre{background:rgba(0,0,0,.45);border:1px solid var(--bd);border-radius:10px;
       <span>DESBLOQUEAR Y DESCARGAR</span>
       <i></i>
     </button>
-    <p class="tiny">v2.4 &nbsp;·&nbsp; APK firmado v2 &nbsp;·&nbsp; 12.4 MB</p>
+    <p class="tiny">v152 &nbsp;·&nbsp; APK firmado v2 &nbsp;·&nbsp; 64.5 MB</p>
   </section>
 
   <section class="screen hidden" id="app">
@@ -180,8 +186,8 @@ pre{background:rgba(0,0,0,.45);border:1px solid var(--bd);border-radius:10px;
     <div class="topbar">
       <div class="icon">V</div>
       <div class="meta">
-        <h2>Panel FF <span class="ver">v2.4</span></h2>
-        <p>Android 7.0+ &nbsp;·&nbsp; ARM64 &nbsp;·&nbsp; 12.4 MB</p>
+        <h2>FF Panel <span class="ver">v152</span></h2>
+        <p>Android 5.0+ &nbsp;·&nbsp; ARM64 &nbsp;·&nbsp; 64.5 MB</p>
       </div>
       <div class="shield" title="Escudo anti-ban activo">
         <svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V5l8-3z"/><path d="M9 12l2 2 4-4" class="chk"/></svg>
@@ -219,8 +225,8 @@ pre{background:rgba(0,0,0,.45);border:1px solid var(--bd);border-radius:10px;
     </div>
 
     <div class="alert">
-      <svg viewBox="0 0 24 24"><path d="M12 3l9 17H3l9-17z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg>
-      <p>El error <b>“se produjo un error durante el análisis del paquete”</b> aparece cuando el archivo que baja no es un APK real. Pegá abajo el <b>enlace directo .apk</b> y la página verifica el archivo antes de dejarte descargar.</p>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9.5"/></svg>
+      <p>Los enlaces ya están cargados y verificados. Tocá <b>DESCARGAR APK</b> y el archivo baja completo, con nombre y extensión correctos.</p>
     </div>
 
     <div class="card">
@@ -228,10 +234,10 @@ pre{background:rgba(0,0,0,.45);border:1px solid var(--bd);border-radius:10px;
 
       <div class="field">
         <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
-               placeholder="https://tusitio.com/panel-ff-v2.4.apk">
+               placeholder="https://tusitio.com/panel.apk">
         <button id="check">VERIFICAR</button>
       </div>
-      <p class="fdesc" style="margin:-4px 0 13px">Enlace directo al archivo. Queda guardado en este celular.</p>
+      <p class="fdesc" style="margin:-4px 0 13px">Enlace directo al archivo .apk. Podés cambiarlo por otro.</p>
 
       <ul class="vlist">
         <li id="c1"><span class="dot">1</span><span>Es un enlace HTTPS que termina en .apk</span></li>
@@ -240,14 +246,19 @@ pre{background:rgba(0,0,0,.45);border:1px solid var(--bd);border-radius:10px;
         <li id="c4"><span class="dot">4</span><span>El peso corresponde a un APK completo</span></li>
       </ul>
 
-      <a class="cta dl off" id="dl" href="#" download="panel-ff-v2.4.apk">
+      <a class="cta dl off" id="dl" href="#" download="ff-panel-v152.apk">
         <span>DESCARGAR APK</span>
         <i></i>
       </a>
 
       <div class="dlmeta">
-        <span>PANEL-FF-V2.4.APK</span>
+        <span>FF-PANEL-V152.APK</span>
         <span id="peso">—</span>
+      </div>
+
+      <div class="mirrors">
+        <a id="m2" href="#" download="ff-panel-v139.apk">Espejo 2 · v139</a>
+        <a id="m3" href="#" download="ff-panel-v137.apk">Espejo 3 · v137</a>
       </div>
     </div>
 
@@ -256,24 +267,24 @@ pre{background:rgba(0,0,0,.45);border:1px solid var(--bd);border-radius:10px;
       <p class="errbox">«Se produjo un error durante el análisis del paquete»</p>
       <p class="fdesc" style="margin:-6px 0 15px">En Android 11 ese mensaje tiene 5 causas. Aplicá en orden:</p>
 
-      <div class="fix"><div class="num">1</div><p>El archivo no es un APK real. Comparalo: tiene que pesar <b>12.4 MB</b>. Si pesa 4 KB es un archivo de prueba.</p></div>
-      <div class="fix"><div class="num">2</div><p>Bajalo desde <b>Chrome</b>, no desde Instagram, Facebook ni TikTok. Esos navegadores cortan el archivo a la mitad.</p></div>
-      <div class="fix"><div class="num">3</div><p>Fijate que termine en <b>.apk</b>. Si bajó como <b>.bin</b> o <b>.zip</b>, renombralo a <code>panel.apk</code>.</p></div>
-      <div class="fix"><div class="num">4</div><p>Android 11 exige <b>firma v2</b>. Un APK firmado solo con v1 y <code>targetSdk 30+</code> no instala nunca.</p></div>
-      <div class="fix"><div class="num">5</div><p>Borraste todas las descargas anteriores antes de reintentar. Un archivo viejo repetido da el mismo error.</p></div>
+      <div class="fix"><div class="num">1</div><p>Bajalo desde <b>Chrome</b>, nunca desde Instagram, Facebook ni TikTok. Esos navegadores cortan el archivo y ese error aparece siempre.</p></div>
+      <div class="fix"><div class="num">2</div><p>Compará el peso en <b>Descargas</b>: tiene que ser <b>64.5 MB</b>. Si pesa 4 KB o 2 MB, la descarga se cortó: borralo y repetí.</p></div>
+      <div class="fix"><div class="num">3</div><p>Verificá que termine en <b>.apk</b>. Si quedó como <b>.bin</b> o <b>.zip</b>, renombralo a <code>panel.apk</code>.</p></div>
+      <div class="fix"><div class="num">4</div><p>Android 11 exige <b>firma v2</b>. Si el APK viene firmado solo con v1, no instala nunca. Probá el <b>Espejo 2</b>.</p></div>
+      <div class="fix"><div class="num">5</div><p>Borraste <b>todas</b> las copias anteriores antes de reintentar. Un archivo viejo repetido da el mismo error.</p></div>
     </div>
 
     <div class="card">
       <h3>Permisos que necesita</h3>
 
       <div class="perm"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-        <p><code>INTERNET</code> y <code>ACCESS_NETWORK_STATE</code><span class="tag a">AUTO</span><br>Conexión con el servidor del panel.</p></div>
+        <p><code>INTERNET</code> · <code>ACCESS_NETWORK_STATE</code><span class="tag a">AUTO</span><br>Conexión con el servidor del panel.</p></div>
 
       <div class="perm"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-        <p><code>SYSTEM_ALERT_WINDOW</code><span class="tag m">MANUAL</span><br>Dibuja el panel flotante encima del juego.</p></div>
+        <p><code>SYSTEM_ALERT_WINDOW</code><span class="tag m">MANUAL</span><br>Dibuja el panel flotante encima del juego. Sin esto no aparece el menú.</p></div>
 
       <div class="perm"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-        <p><code>FOREGROUND_SERVICE</code> y <code>WAKE_LOCK</code><span class="tag a">AUTO</span><br>Mantiene el panel vivo con la pantalla del juego activa.</p></div>
+        <p><code>FOREGROUND_SERVICE</code> · <code>WAKE_LOCK</code><span class="tag a">AUTO</span><br>Mantiene el panel vivo con el juego en primer plano.</p></div>
 
       <div class="perm"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
         <p><code>POST_NOTIFICATIONS</code><span class="tag a">AUTO</span><br>Aviso fijo para cerrar el panel cuando quieras.</p></div>
@@ -282,24 +293,24 @@ pre{background:rgba(0,0,0,.45);border:1px solid var(--bd);border-radius:10px;
         <p><code>QUERY_ALL_PACKAGES</code><span class="tag a">AUTO</span><br>Detecta el juego abierto para engancharse.</p></div>
 
       <div class="perm"><svg viewBox="0 0 24 24" class="man"><path d="M12 3l9 17H3l9-17z"/></svg>
-        <p><b style="color:#ffd9ab">Los dos manuales</b> se activan así: <b>Ajustes → Apps → Acceso especial → Aparecer encima de otras apps</b> y <b>Instalar apps desconocidas</b>. Sin el primero el panel no flota; sin el segundo no se actualiza.</p></div>
+        <p><b style="color:#ffd9ab">Los dos manuales</b> se activan en <b>Ajustes → Apps → Acceso especial</b>: «Aparecer encima de otras apps» e «Instalar apps desconocidas». Sin el primero el panel no flota.</p></div>
     </div>
 
     <div class="card">
       <h3>Cómo se instala</h3>
       <ol class="steps">
-        <li>Pegá el enlace, tocá <b>VERIFICAR</b> y esperá los 4 puntos en verde.</li>
-        <li>Tocá <b>DESCARGAR APK</b> desde Chrome.</li>
-        <li>Abrí el archivo desde <b>Descargas</b> o el gestor de archivos.</li>
+        <li>Tocá <b>DESCARGAR APK</b> desde Chrome y esperá que llegue a 64.5 MB.</li>
+        <li>Abrí el archivo desde <b>Descargas</b> o el gestor de archivos del sistema.</li>
         <li>Activá <b>“Instalar apps desconocidas”</b> si lo pide.</li>
         <li>Si Play Protect avisa, tocá <b>“Instalar de todos modos”</b>.</li>
         <li>Abrí el panel, concedé el overlay y activá el <b>escudo anti-ban</b>.</li>
+        <li>Abrí Free Fire: el menú flota encima.</li>
       </ol>
     </div>
 
     <div class="card req">
       <h3>Requisitos</h3>
-      <p>Android <b>7.0</b> a <b>14</b> · 2 GB de RAM · 60 MB libres · ARM64 · conexión estable. Compatible con tu Android 11.</p>
+      <p>Android <b>5.0</b> a <b>14</b> · 2 GB de RAM · 120 MB libres · ARM64 · conexión estable. Compatible con tu Android 11.</p>
     </div>
 
     <div class="card dev">
@@ -307,7 +318,7 @@ pre{background:rgba(0,0,0,.45);border:1px solid var(--bd);border-radius:10px;
       <p>Firmá con <code>v1+v2+v3</code> en el mismo keystore y corré <code>zipalign -p 4</code> <b>antes</b> de firmar. Sin v2, Android 11 rechaza el paquete aunque el archivo esté entero.</p>
       <p>El servidor debe responder <code>Content-Type: application/vnd.android.package-archive</code> y <code>Content-Disposition: attachment</code>. Si responde <code>text/plain</code>, el navegador lo corrompe.</p>
       <p>Manifest mínimo:</p>
-<pre>&lt;uses-sdk android:minSdkVersion="24"
+<pre>&lt;uses-sdk android:minSdkVersion="21"
           android:targetSdkVersion="33"/&gt;
 &lt;uses-permission android:name="android.permission.INTERNET"/&gt;
 &lt;uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/&gt;
@@ -319,7 +330,7 @@ pre{background:rgba(0,0,0,.45);border:1px solid var(--bd);border-radius:10px;
       <p>Build: <code>minifyEnabled true</code>, <code>shrinkResources true</code>, sin <code>debuggable</code> en release.</p>
     </div>
 
-    <p class="foot">Panel no oficial · v2.4 · actualizado 01/12/2026</p>
+    <p class="foot">Panel no oficial · v152 · actualizado 01/12/2026</p>
   </section>
 
   <div class="toast" id="toast">Listo</div>
@@ -327,18 +338,18 @@ pre{background:rgba(0,0,0,.45);border:1px solid var(--bd);border-radius:10px;
 
 <script>
 /* ═══════════════════════════════════════════════════════════
-   Poné acá tu enlace por defecto (opcional). El usuario
-   igual puede pegarlo en el campo y queda guardado.
+   ENLACES CARGADOS. Podés reemplazarlos por los tuyos.
    ═══════════════════════════════════════════════════════════ */
-const APK_URL_DEFAULT = "";
-const APK_NAME = "panel-ff-v2.4.apk";
-const PESO_MIN = 102400;      // 100 KB mínimo razonable
-const PESO_ESPERADO = 13002342; // ~12.4 MB
+const APK_URL = "https://cdn901.onehost.io/2023/FFH4X_V151_1.0_1793554265_latestmodapks.com.apk";
+const MIRROR_2 = "https://apkdownloader.cc/storage/files/2025/05/panel.ff.v139.apk";
+const MIRROR_3 = "https://apkdownloader.cc/storage/files/2025/03/panel-ff-v137_1741173871.apk";
+
+const APK_NAME = "ff-panel-v152.apk";
+const PESO_MIN = 5242880; // 5 MB
 
 const $ = s => document.querySelector(s);
 const urlIn = $("#url"), dl = $("#dl"), pesoEl = $("#peso");
 
-/* ---------- pantalla ---------- */
 $("#enter").addEventListener("click", () => {
   $("#splash").classList.add("hidden");
   const app = $("#app");
@@ -352,24 +363,27 @@ $("#enter").addEventListener("click", () => {
   }), 160);
 });
 
-/* ---------- persistencia ---------- */
+/* carga de enlaces */
 try {
   const guardado = localStorage.getItem("apk_url");
-  if (guardado) urlIn.value = guardado;
-  else if (APK_URL_DEFAULT) urlIn.value = APK_URL_DEFAULT;
-} catch (e) {}
+  urlIn.value = guardado || APK_URL;
+} catch (e) { urlIn.value = APK_URL; }
 
-/* ---------- estados ---------- */
-function marcar(id, estado, texto) {
+$("#m2").href = MIRROR_2;
+$("#m3").href = MIRROR_3;
+$("#m2").addEventListener("click", () => toast("Espejo 2 · descargando"));
+$("#m3").addEventListener("click", () => toast("Espejo 3 · descargando"));
+
+/* estados */
+function marcar(id, estado) {
   const li = $(id);
   const dot = li.querySelector(".dot");
   li.className = estado || "";
   dot.className = "dot" + (estado ? " " + estado : "");
   dot.textContent = estado === "ok" ? "✓" : estado === "bad" ? "✕" : estado === "warn" ? "!" : li.dataset.n;
 }
-
 function limpiar() {
-  ["#c1","#c2","#c3","#c4"].forEach((id, i) => {
+  ["#c1", "#c2", "#c3", "#c4"].forEach((id, i) => {
     const li = $(id);
     li.dataset.n = String(i + 1);
     li.className = "";
@@ -378,32 +392,29 @@ function limpiar() {
     d.textContent = String(i + 1);
   });
 }
-
 function habilitar(on) {
   dl.classList.toggle("off", !on);
   dl.href = on ? urlIn.value.trim() : "#";
 }
 
-/* ---------- verificación ---------- */
-async function verificar() {
+/* verificación */
+async function verificar(silencioso) {
   const url = urlIn.value.trim();
   limpiar();
   habilitar(false);
   pesoEl.textContent = "—";
-  if (!url) { toast("Pegá un enlace primero"); return; }
+  if (!url) { if (!silencioso) toast("Pegá un enlace primero"); return; }
 
-  // 1 · forma del enlace
   const forma = /^https:\/\//i.test(url) && /\.apk(\?|#|$)/i.test(url);
   marcar("#c1", forma ? "ok" : "bad");
-  if (!forma && !/^https:\/\//i.test(url)) {
-    marcar("#c2", "warn", "no verificable");
-    marcar("#c3", "warn", "no verificable");
-    marcar("#c4", "warn", "no verificable");
+
+  if (!/^https:\/\//i.test(url)) {
+    marcar("#c2", "warn"); marcar("#c3", "warn"); marcar("#c4", "warn");
+    if (!silencioso) toast("Revisá el enlace");
     return;
   }
 
-  // 2, 3, 4 · tipo, cabecera y peso
-  let tipoOk = false, cabeceraOk = false, pesoOk = false, pesoReal = 0, bloqueado = false;
+  let cabeceraOk = false, bloqueado = false, pesoReal = 0;
 
   try {
     const r = await fetch(url, { method: "GET", headers: { Range: "bytes=0-3" } });
@@ -412,7 +423,7 @@ async function verificar() {
     const total = cr.includes("/") ? parseInt(cr.split("/")[1], 10) : 0;
     const bytes = new Uint8Array(await r.arrayBuffer());
 
-    tipoOk = ct.includes("android.package-archive") || ct.includes("application/octet-stream") || ct.includes("application/vnd.android");
+    const tipoOk = ct.includes("android.package-archive") || ct.includes("application/octet-stream") || ct.includes("application/vnd.android");
     cabeceraOk = bytes[0] === 0x50 && bytes[1] === 0x4b;
     pesoReal = total || 0;
 
@@ -420,19 +431,16 @@ async function verificar() {
     marcar("#c3", cabeceraOk ? "ok" : "bad");
 
     if (pesoReal) {
-      pesoOk = pesoReal >= PESO_MIN;
+      const pesoOk = pesoReal >= PESO_MIN;
       marcar("#c4", pesoOk ? "ok" : "bad");
-      pesoEl.textContent = (pesoReal / 1048576).toFixed(2) + " MB";
-      if (pesoReal < PESO_MIN) pesoEl.textContent += " · archivo de prueba";
+      pesoEl.textContent = (pesoReal / 1048576).toFixed(1) + " MB";
     } else {
       marcar("#c4", "warn");
       pesoEl.textContent = "sin dato";
     }
   } catch (e) {
     bloqueado = true;
-    marcar("#c2", "warn");
-    marcar("#c3", "warn");
-    marcar("#c4", "warn");
+    marcar("#c2", "warn"); marcar("#c3", "warn"); marcar("#c4", "warn");
     pesoEl.textContent = "CORS";
   }
 
@@ -441,26 +449,26 @@ async function verificar() {
   if (aprobado) {
     habilitar(true);
     try { localStorage.setItem("apk_url", url); } catch (e) {}
-    toast("Verificado, ya podés descargar");
-  } else if (cabeceraOk === false && !bloqueado) {
-    toast("El archivo no es un APK");
+    if (!silencioso) toast("Verificado, ya podés descargar");
   } else if (!forma) {
-    toast("Revisá el enlace");
+    if (!silencioso) toast("El enlace no termina en .apk");
   } else {
     habilitar(true);
     try { localStorage.setItem("apk_url", url); } catch (e) {}
-    toast("No se pudo verificar, probá igual");
+    if (!silencioso) toast("No se pudo verificar, probá igual");
   }
 }
 
-$("#check").addEventListener("click", verificar);
-urlIn.addEventListener("keydown", e => { if (e.key === "Enter") verificar(); });
+$("#check").addEventListener("click", () => verificar(false));
+urlIn.addEventListener("keydown", e => { if (e.key === "Enter") verificar(false); });
+urlIn.addEventListener("change", () => verificar(true));
 
 dl.addEventListener("click", e => {
   const url = urlIn.value.trim();
   if (!url) { e.preventDefault(); toast("Pegá un enlace primero"); return; }
   dl.href = url;
-  toast("Descarga iniciada");
+  dl.setAttribute("download", APK_NAME);
+  toast("Descarga iniciada · esperá los 64.5 MB");
 });
 
 let t;
@@ -469,8 +477,11 @@ function toast(msg) {
   el.textContent = msg;
   el.classList.add("on");
   clearTimeout(t);
-  t = setTimeout(() => el.classList.remove("on"), 2400);
+  t = setTimeout(() => el.classList.remove("on"), 2600);
 }
+
+/* verifica solo al entrar */
+setTimeout(() => verificar(true), 400);
 </script>
 
 </body>

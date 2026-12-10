@@ -1,0 +1,481 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>༒☠ DEEP WEP ☠༒</title>
+<style>
+:root{--red:#ff1a1a;--dred:#7a0000;--bg:#000;--txt:#e8e8e8;--cy:#19e6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#000;color:var(--txt);font-family:"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(255,0,0,.03) 0 1px,transparent 1px 3px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:49;box-shadow:inset 0 0 160px 40px rgba(140,0,0,.55)}
+#matrix{position:fixed;inset:0;z-index:0;opacity:.22}
+.wrap{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:0 16px 120px}
+/* ticker */
+.ticker{position:sticky;top:0;z-index:40;background:#150000;border-bottom:1px solid var(--red);overflow:hidden;white-space:nowrap;padding:7px 0;color:var(--red);font-weight:700;letter-spacing:2px;font-size:13px;text-shadow:0 0 8px var(--red)}
+.ticker span{display:inline-block;padding-left:100%;animation:tk 30s linear infinite}
+@keyframes tk{to{transform:translateX(-100%)}}
+/* header */
+header{text-align:center;padding:70px 0 40px}
+h1{font-size:clamp(34px,8vw,76px);font-weight:900;letter-spacing:4px;color:#fff;text-shadow:0 0 12px var(--red),0 0 40px var(--dred);position:relative;animation:flick 5s infinite}
+h1 b{color:var(--red)}
+h1.glitch::before,h1.glitch::after{content:attr(data-t);position:absolute;left:0;right:0;top:0;overflow:hidden}
+h1.glitch::before{color:var(--red);transform:translate(3px,0);clip-path:inset(0 0 60% 0);animation:gl 2.2s infinite steps(1)}
+h1.glitch::after{color:var(--cy);transform:translate(-3px,0);clip-path:inset(60% 0 0 0);animation:gl 1.7s infinite steps(1) reverse}
+@keyframes gl{0%{clip-path:inset(0 0 80% 0)}20%{clip-path:inset(40% 0 30% 0)}40%{clip-path:inset(70% 0 5% 0)}60%{clip-path:inset(10% 0 60% 0)}80%{clip-path:inset(50% 0 20% 0)}100%{clip-path:inset(0 0 80% 0)}}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.4}94%{opacity:1}96%{opacity:.6}97%{opacity:1}}
+.sub{margin-top:16px;color:#ff6a6a;letter-spacing:6px;font-size:14px;text-transform:uppercase}
+.sub em{color:#fff;font-style:normal}
+.hint{margin:26px auto 0;max-width:640px;font-size:15px;color:#bbb;line-height:1.6}
+/* warning banners */
+.warn{margin:70px 0;border:2px solid var(--red);background:linear-gradient(90deg,#1a0000,#2a0000,#1a0000);padding:16px 18px;text-align:center;color:#ff5a5a;font-weight:800;letter-spacing:2px;text-transform:uppercase;box-shadow:0 0 25px rgba(255,0,0,.45),inset 0 0 20px rgba(255,0,0,.2);animation:pulse 1.6s infinite}
+.warn small{display:block;margin-top:6px;color:#ffb0b0;font-weight:500;letter-spacing:1px;text-transform:none;font-size:13px}
+@keyframes pulse{50%{box-shadow:0 0 45px rgba(255,0,0,.9),inset 0 0 28px rgba(255,0,0,.35)}}
+/* cards */
+.card{margin:150px 0}
+.num{font-family:monospace;color:var(--red);letter-spacing:4px;font-size:13px;margin-bottom:10px;text-shadow:0 0 8px var(--red)}
+.imgbox{position:relative;border:1px solid #3a0000;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px #000,0 0 30px rgba(255,0,0,.35);background:#0a0000;min-height:180px}
+.imgbox:hover{box-shadow:0 0 0 1px #000,0 0 55px rgba(255,0,0,.8)}
+.imgbox img{display:block;width:100%;height:auto}
+.imgbox .ph{display:none;padding:60px 20px;text-align:center;color:#ff5a5a;font-family:monospace}
+.imgbox.miss .ph{display:block}
+.imgbox::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(120,0,0,.55) 100%);mix-blend-mode:multiply}
+.tag{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.75);border:1px solid var(--red);color:var(--red);font-size:11px;font-weight:800;letter-spacing:2px;padding:4px 8px}
+.card h2{margin:26px 0 10px;font-size:clamp(20px,4vw,30px);color:#fff;text-shadow:0 0 10px rgba(255,0,0,.7)}
+.card h2 i{color:var(--red);font-style:normal}
+.card p{line-height:1.75;color:#cfcfcf;font-size:16px}
+.card p b{color:#ff4a4a}
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid #5a0000;background:#140000;color:#ff7a7a;font-size:12px;padding:5px 10px;border-radius:99px;letter-spacing:1px}
+/* final button */
+.final{text-align:center;margin:160px 0 40px}
+.final p{color:#ff6a6a;margin-bottom:26px;letter-spacing:2px;font-size:14px}
+.btn{cursor:pointer;border:2px solid var(--red);background:#1a0000;color:#fff;font-weight:900;letter-spacing:3px;font-size:clamp(15px,3.6vw,22px);padding:22px 34px;text-transform:uppercase;box-shadow:0 0 30px rgba(255,0,0,.7),inset 0 0 20px rgba(255,0,0,.3);animation:pulse 1.2s infinite;transition:.15s}
+.btn:hover{background:var(--red);color:#000;transform:scale(1.04)}
+.btn.alt{font-size:15px;padding:14px 22px;animation:none}
+.btn.ghost{background:transparent;border-color:#555;color:#aaa;box-shadow:none;animation:none}
+/* modals */
+.ov{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.ov.on{display:flex}
+.box{width:100%;max-width:560px;background:#080000;border:2px solid var(--red);padding:30px 24px;text-align:center;box-shadow:0 0 70px rgba(255,0,0,.8);position:relative;max-height:96vh;overflow:auto}
+.box.shake{animation:shake .5s 2}
+@keyframes shake{25%{transform:translate(-8px,3px)}50%{transform:translate(8px,-3px)}75%{transform:translate(-5px,-2px)}}
+.skull{font-size:64px;animation:flick 1.5s infinite}
+.box h3{color:var(--red);font-size:26px;letter-spacing:4px;margin:8px 0 14px;text-shadow:0 0 14px var(--red)}
+.box p{color:#ddd;line-height:1.6;margin-bottom:12px;font-size:15px}
+.box .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.fld{width:100%;margin:8px 0;padding:14px;background:#000;border:1px solid #6a0000;color:#fff;font-size:16px;outline:none}
+.fld:focus{border-color:var(--red);box-shadow:0 0 14px rgba(255,0,0,.6)}
+.gamas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.gamas button{padding:18px 6px;background:#120000;border:1px solid #6a0000;color:#fff;font-weight:800;cursor:pointer;letter-spacing:1px}
+.gamas button:hover{background:var(--red);color:#000}
+.spin{width:120px;height:120px;margin:20px auto;border-radius:50%;border:6px solid #2a0000;border-top-color:var(--red);border-right-color:var(--red);animation:rot 1s linear infinite;box-shadow:0 0 30px rgba(255,0,0,.7)}
+@keyframes rot{to{transform:rotate(360deg)}}
+.bar{height:8px;background:#200;margin:14px 0}
+.bar i{display:block;height:100%;width:0;background:var(--red);box-shadow:0 0 12px var(--red)}
+.log{font-family:monospace;color:#ff7a7a;font-size:13px;min-height:20px}
+.sets{display:grid;gap:18px;margin-top:10px;text-align:left}
+.set{border:1px solid var(--red);padding:14px;background:#100000}
+.set h4{color:var(--red);letter-spacing:2px;font-size:15px;margin-bottom:4px}
+.set small{color:#aaa;display:block;margin-bottom:10px}
+.set .g{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px}
+.set .g span:nth-child(even){color:#fff;font-weight:900;font-family:monospace;font-size:18px;text-shadow:0 0 8px var(--red)}
+.pw{margin:6px 0 16px;border:1px solid var(--red);background:#140000;padding:12px;text-align:left;box-shadow:0 0 25px rgba(255,0,0,.55)}
+.pwt{display:flex;justify-content:space-between;gap:8px;font-size:12px;letter-spacing:1px;color:#ff7a7a;font-weight:800}
+.pwt b{color:#fff;font-size:22px;text-shadow:0 0 10px var(--red)}
+.pwb{height:12px;background:#240000;margin:8px 0}
+.pwb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7a0000,#ff1a1a,#ff6a6a);box-shadow:0 0 14px var(--red);transition:width 1.6s ease-out}
+#pwn{color:#ff9a9a;letter-spacing:2px;font-size:11px}
+.fine{margin-top:14px;font-size:11px;color:#777}
+.pop{position:fixed;right:14px;bottom:14px;z-index:60;max-width:290px;background:#120000;border:2px solid var(--red);padding:12px 14px;font-size:12px;color:#ff8a8a;box-shadow:0 0 25px rgba(255,0,0,.7);display:none;animation:pulse 1.4s infinite;cursor:pointer}
+.pop b{color:#fff;display:block;margin-bottom:3px;letter-spacing:1px}
+.wa{position:absolute;right:16px;bottom:16px;z-index:5;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff5a5a,#c40000 60%,#6a0000);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #000,0 0 26px rgba(255,0,0,.9);animation:waP 1.6s infinite;text-decoration:none}
+.wa svg{width:38px;height:38px;fill:#fff}
+@keyframes waP{0%{box-shadow:0 0 0 3px #000,0 0 0 0 rgba(255,0,0,.8)}70%{box-shadow:0 0 0 3px #000,0 0 0 24px rgba(255,0,0,0)}100%{box-shadow:0 0 0 3px #000,0 0 0 0 rgba(255,0,0,0)}}
+.wa:hover{transform:scale(1.1)}
+.custom{margin:90px 0 0;border:2px solid var(--red);background:linear-gradient(180deg,#1a0000,#0a0000);padding:28px 18px;text-align:center;box-shadow:0 0 35px rgba(255,0,0,.55)}
+.custom h3{color:var(--red);letter-spacing:3px;font-size:clamp(18px,4vw,26px);text-shadow:0 0 12px var(--red);margin-bottom:12px}
+.custom p{color:#ddd;line-height:1.7;margin-bottom:18px}
+.custom a.btn{display:inline-block;text-decoration:none}
+.custom .num2{display:block;margin-top:14px;color:#fff;font-family:monospace;font-size:20px;letter-spacing:3px;text-shadow:0 0 10px var(--red)}
+.snd{position:fixed;left:14px;bottom:14px;z-index:70;background:#140000;border:2px solid var(--red);color:#ff8a8a;font-weight:800;letter-spacing:1px;font-size:12px;padding:11px 14px;cursor:pointer;box-shadow:0 0 22px rgba(255,0,0,.7);max-width:240px;text-align:left}
+.snd:hover{background:var(--red);color:#000}
+.gate{position:fixed;inset:0;z-index:300;background:#000;display:flex;align-items:center;justify-content:center;padding:22px;transition:opacity .9s}
+.gate::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 200px 60px rgba(150,0,0,.6);pointer-events:none}
+.gbox{max-width:560px;width:100%;text-align:center;position:relative;z-index:2}
+.eye{font-size:76px;animation:flick 2.2s infinite;filter:drop-shadow(0 0 18px #f00)}
+#gtxt{font-family:monospace;color:#ff3a3a;font-size:15px;line-height:1.9;text-shadow:0 0 8px #f00;white-space:pre-wrap;text-align:left;min-height:190px;margin:16px 0}
+#enter{display:none}
+</style>
+</head>
+<body>
+<canvas id="matrix"></canvas>
+<div class="gate" id="gate"><div class="gbox"><div class="eye">👁</div><pre id="gtxt"></pre><button class="btn" id="enter">☠ ENTRAR A LA DEEP WEP ☠</button></div></div>
+<div class="ticker"><span>☠ ADVERTENCIA: SENSIBILIDAD ULTRA HACKER DETECTADA ☠ &nbsp;&nbsp; EL GENERADOR DEL SALITA PEGA DEMASIADO A LA CABEZA ☠ &nbsp;&nbsp; USALA BAJO TU PROPIO RIESGO ☠ &nbsp;&nbsp; NO LA COMPARTAS CON CUALQUIERA ☠ &nbsp;&nbsp; SALITA SENCI HACKS ☠</span></div>
+
+<div class="wrap">
+<header data-track="arp">
+  <h1 class="glitch" data-t="༒☠ DEEP WEP ☠༒">༒☠ <b>DEEP</b> WEP ☠༒</h1>
+  <div class="sub">Prueba la <em>sensi hacker</em> del Salita</div>
+  <p class="hint">Bajá despacio. Cada imagen esconde algo de la sensibilidad más peligrosa de Free Fire. Al final te espera el generador. Si te animás.</p>
+</header>
+
+<main id="gal"></main>
+
+<div class="final" data-track="drive">
+  <p>☠ LLEGASTE AL FONDO DE LA DEEP WEP ☠</p>
+  <button class="btn" id="open">☠ SALITA GENERADOR SENCI HACKS ☠</button>
+</div>
+</div>
+
+<div class="pop" id="pop"><b>⚠ ALERTA</b><span id="popt"></span></div>
+
+<!-- advertencia -->
+<div class="ov" id="ovWarn"><div class="box shake">
+  <div class="skull">☠</div>
+  <h3>⚠ ADVERTENCIA ⚠</h3>
+  <p><b style="color:#ff4a4a">SENSIBILIDAD ULTRA HACKER.</b> Esta senci pega demasiado a la cabeza. Con ella el primer disparo puede ir directo al rojo.</p>
+  <p>Una vez que la probás, no hay vuelta atrás. Tus enemigos no van a entender qué pasó.</p>
+  <p style="color:#ff8a8a">¿Seguro que querés abrir el generador del Salita?</p>
+  <div class="row"><button class="btn alt" id="accept">☠ ACEPTO EL RIESGO</button><button class="btn alt ghost" id="flee">Salir corriendo</button></div>
+</div></div>
+
+<!-- generador -->
+<div class="ov" id="ovGen"><div class="box" id="genBox">
+  <div id="s1">
+    <div class="skull">☠</div>
+    <h3>SALITA HACKS</h3>
+    <p>Paso 1 de 2: contame qué celular tenés.</p>
+    <input class="fld" id="marca" placeholder="Marca (ej: Samsung, Xiaomi, Motorola)">
+    <input class="fld" id="modelo" placeholder="Modelo (ej: Galaxy A14, Redmi Note 12)">
+    <div class="row"><button class="btn alt" id="n1">Siguiente ▶</button><button class="btn alt ghost" data-close>Cerrar</button></div>
+  </div>
+  <div id="s2" style="display:none">
+    <h3>¿QUÉ GAMA ES?</h3>
+    <p>Paso 2 de 2: elegí la gama de tu celular.</p>
+    <div class="gamas"><button data-g="alta">GAMA ALTA</button><button data-g="media">GAMA MEDIA</button><button data-g="baja">GAMA BAJA</button></div>
+  </div>
+  <div id="s3" style="display:none">
+    <h3>GENERANDO SENCI...</h3>
+    <div class="spin"></div>
+    <div class="bar"><i id="barI"></i></div>
+    <div class="log" id="log"></div>
+  </div>
+  <div id="s4" style="display:none">
+    <div class="skull">💀</div>
+    <h3>SENCI HACKER LISTA</h3>
+    <p id="resFor" style="color:#ff8a8a;font-size:13px"></p>
+    <div class="pw"><div class="pwt"><span>💀 POTENCIA 1ER DISPARO A LA CABEZA</span><b id="pwv">0%</b></div><div class="pwb"><i id="pwi"></i></div><div class="pwt" style="margin-top:10px"><span>🎯 CONTROL · NO SE PASA DE LA CABEZA</span><b id="ctv">0%</b></div><div class="pwb"><i id="cti"></i></div><small id="pwn">Nivel: ULTRA HACKER · MIRA TRABADA EN LA CABEZA</small></div>
+    <div class="sets">
+      <div class="set"><h4>🎯 SENCI PVP · SOLO ROJOS A LA CABEZA</h4><small>Para PvP. Fuerte pero controlada: clava la cabeza sin pasarse.</small><div class="g" id="pvp"></div></div>
+      <div class="set"><h4>🔥 SENCI NORMAL · TODOS LOS MODOS SIN PVP</h4><small>Pega a la cabeza y al pecho, pero rinde más con la cabeza.</small><div class="g" id="nor"></div></div>
+    </div>
+    <div class="row"><button class="btn alt" id="again">Generar otra</button><button class="btn alt ghost" data-close>Cerrar</button></div>
+    <p class="fine">Los números se generan según tu equipo y gama; la potencia y el control son ambientación. Si todavía se te pasa, bajá 3 a 5 puntos en la mira que falle, de a poco. Probalos en el campo de entrenamiento y ajustá de a poco: la puntería final depende de tu mano.</p>
+  </div>
+</div></div>
+
+<script>
+/* ---------- Galería ---------- */
+const items=[
+ ["Deep Wep Salita: sensibilidades para Free Fire","La puerta de entrada. Un encapuchado frente a tres pantallas, y en cada una la <b>sensi hacker del Salita</b> trabajando. Dicen que es hacker. Es legal, pero pega tan fuerte a la cabeza que nadie lo cree.",["SALITA","SENSI HACKER","FREE FIRE"]],
+ ["Sin cara, sin nombre, sin piedad","Así se siente enfrentar a alguien con la <b>sensibilidad del generador del Salita</b>: no le ves la cara, solo ves cómo cada disparo termina en la cabeza. El código fluye y vos ya perdiste.",["ANÓNIMO","HEADSHOT","TERROR"]],
+ ["Tips de puntería","Con la <b>sensi hacker</b> tenés la mitad del trabajo hecho. Los tips del Salita hacen el resto: mira un poco arriba, mano suave y el primer disparo directo al rojo.",["TIPS","PUNTERÍA","PRIMER DISPARO"]],
+ ["Ajustá tu mira","Un slider más, una mira mejor. La <b>sensibilidad del generador Salita</b> deja tu mira clavada justo donde la cabeza del enemigo no puede escapar.",["MIRA","AJUSTE","PRECISIÓN"]],
+ ["Todas las sensibilidades de Free Fire","General, punto rojo, mira 2x, mira 4x, AWM y cámara libre: <b>6 sensibilidades</b> por modo, todas con el sello hacker del Salita y todas hasta 200.",["6 SENSIS","HASTA 200","SALITA HACKS"]],
+ ["Perfiles de ajuste","Cada perfil guarda una <b>sensi del generador Salita</b> distinta: una para PvP, solo para pegar rojos a la cabeza, y otra para cualquier modo sin PvP.",["PERFILES","PVP","SIN PVP"]],
+ ["Rankings de los que ya la usan","Mirá cómo suben en el ranking los que probaron la <b>sensi hacker del Salita</b>. Más cabezas rojas, más victorias y cero dudas en el primer disparo.",["RANKING","TOP","ROJOS"]],
+ ["Comunidad gamer","Una comunidad entera conectada y compartiendo la <b>sensi del Salita</b>. Pantallas por todos lados y todos preguntando lo mismo: ¿cómo pega tan fuerte a la cabeza?",["COMUNIDAD","GAMERS","SENSI"]],
+ ["Preguntas frecuentes","¿Es legal? Sí. ¿Por qué le dicen hacker? Porque la <b>sensibilidad del Salita</b> pega demasiado a la cabeza. ¿Pega al primer disparo? Esa es la idea. Acá se responde todo.",["FAQ","LEGAL","SENSI HACKER"]],
+ ["Contacto con el Salita","¿Querés tu propia <b>sensi hacker</b>? Escribile al Salita. El generador se adapta a tu celular y está esperando por vos al final de la página.",["CONTACTO","SALITA","GENERADOR"]]
+];
+const warns=[
+ [2,"⚠ Advertencia","La sensibilidad del Salita pega demasiado a la cabeza."],
+ [4,"☠ Alerta de sensi ultra hacker","Los rivales pueden sospechar. Es legal, pero parece magia negra."],
+ [6,"⚠ Cuidado","Esta sensi no es para cualquiera. Seguí bajando bajo tu propio riesgo."],
+ [8,"☠ Último aviso","Si llegás al botón final, ya no hay vuelta atrás."]
+];
+const gal=document.getElementById('gal');
+items.forEach((it,i)=>{
+  const n=String(i+1).padStart(2,'0');
+  const w=warns.find(x=>x[0]===i);
+  if(w){const d=document.createElement('div');d.className='warn';d.innerHTML=w[1]+'<small>'+w[2]+'</small>';gal.appendChild(d)}
+  const c=document.createElement('section');c.className='card';c.dataset.track=['drive','drone','ind','horror','arp','drive','ind','drone','horror','ind'][i%10];
+  c.innerHTML=`<div class="num">// IMAGEN ${n} / ${String(items.length).padStart(2,'0')}</div>
+  <div class="imgbox" id="b${n}"><span class="tag">☠ SALITA HACKS</span><img alt="${it[0]}" loading="lazy"><div class="ph">Falta la imagen. Guardala como <b>imagenes/${n}.jpg</b> (o .png / .webp) junto a este archivo.</div></div>
+  <h2><i>☠</i> ${it[0]}</h2><p>${it[1]}</p>
+  <div class="chips">${it[2].map(t=>'<span>'+t+'</span>').join('')}</div>`;
+  if(i===items.length-1){
+    c.querySelector('.imgbox').insertAdjacentHTML('beforeend','<a class="wa" href="#" data-wa="1" rel="noopener" aria-label="WhatsApp Salita"><svg viewBox="0 0 32 32"><path d="M16.04 3C9.4 3 4 8.38 4 15c0 2.12.56 4.19 1.62 6.01L4 29l8.2-1.58A12.03 12.03 0 0 0 16.04 27C22.68 27 28 21.62 28 15S22.68 3 16.04 3zm0 21.9c-1.8 0-3.56-.48-5.1-1.4l-.37-.22-4.86.94.98-4.7-.24-.38A9.8 9.8 0 0 1 6.2 15c0-5.42 4.42-9.82 9.84-9.82 5.43 0 9.85 4.4 9.85 9.82 0 5.42-4.42 9.9-9.85 9.9zm5.4-7.35c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.48.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.4.24-.7.24-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg></a>');
+    c.insertAdjacentHTML('beforeend','<p style="margin-top:16px;color:#ff7a7a;font-weight:700">☠ Tocá la bola roja y escribime por WhatsApp</p><p style="margin-top:6px">¿Querés una sensi personalizada por Salita? Mandame mensaje y te armo una hecha a tu medida.</p>');
+  }
+  gal.appendChild(c);
+  const img=c.querySelector('img'),exts=['jpg','png','webp','jpeg'];let k=0;
+  const tryNext=()=>{if(k>=exts.length){c.querySelector('.imgbox').classList.add('miss');img.style.display='none';return}img.src='imagenes/'+n+'.'+exts[k++]};
+  img.onerror=tryNext;tryNext();
+});
+
+/* ---------- Matriz roja ---------- */
+const cv=document.getElementById('matrix'),cx=cv.getContext('2d');let cols=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight;cols=Array(Math.ceil(cv.width/16)).fill(0)}rs();addEventListener('resize',rs);
+setInterval(()=>{cx.fillStyle='rgba(0,0,0,.08)';cx.fillRect(0,0,cv.width,cv.height);cx.fillStyle='#ff1a1a';cx.font='14px monospace';
+cols.forEach((y,i)=>{cx.fillText(Math.random()>.5?'1':'0',i*16,y*16);cols[i]=y*16>cv.height&&Math.random()>.975?0:y+1})},60);
+
+/* ---------- Popups sueltos ---------- */
+const pop=document.getElementById('pop'),popt=document.getElementById('popt');
+const msgs=["Detectamos que seguís acá. Nadie llega tan lejos.","Hay una sensi escondida más abajo...","Alguien más está mirando esta página ahora mismo.","Seguí bajando. Al final hay algo para vos.","No le cuentes a tus rivales que estuviste acá.","¿Escuchaste eso? Fue la sensi hacker.","Peligro: primer disparo directo al rojo."];
+let mi=0;setInterval(()=>{if(document.querySelector('.ov.on'))return;popt.textContent=msgs[mi++%msgs.length];pop.style.display='block';setTimeout(()=>pop.style.display='none',4500)},14000);
+pop.onclick=()=>pop.style.display='none';
+
+/* ---------- Generador ---------- */
+const $=id=>document.getElementById(id);
+const show=s=>['s1','s2','s3','s4'].forEach(x=>$(x).style.display=x===s?'block':'none');
+const openOv=id=>$(id).classList.add('on'),closeOv=id=>$(id).classList.remove('on');
+$('open').onclick=()=>{Music.over('drone');openOv('ovWarn');const b=$('ovWarn').querySelector('.box');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')};
+$('flee').onclick=()=>{closeOv('ovWarn');Music.over(null)};
+$('accept').onclick=()=>{Music.over('ind');closeOv('ovWarn');show('s1');openOv('ovGen')};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{closeOv('ovGen');Music.over(null)});
+let marca='',modelo='';
+$('n1').onclick=()=>{marca=$('marca').value.trim();modelo=$('modelo').value.trim();
+  if(!marca||!modelo){alert('Poné la marca y el modelo del celular.');return}show('s2')};
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>run(b.dataset.g));
+$('again').onclick=()=>{$('marca').value='';$('modelo').value='';show('s1')};
+
+function seed(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(s){return()=>{s=Math.imul(s^s>>>15,s|1);s^=s+Math.imul(s^s>>>7,s|61);return((s^s>>>14)>>>0)/4294967296}}
+const names=["General","Punto rojo","Mira 2x","Mira 4x","Mira AWM","Cámara libre"];
+/* rangos [min,max] por gama y tipo */
+const R={
+ alta:{pvp:[[188,198],[192,199],[176,190],[160,178],[124,146],[106,132]],nor:[[182,194],[186,196],[170,186],[154,172],[118,140],[100,126]]},
+ media:{pvp:[[190,199],[194,200],[178,192],[162,180],[126,148],[108,134]],nor:[[184,196],[188,198],[172,188],[156,174],[120,142],[102,128]]},
+ baja:{pvp:[[192,200],[196,200],[180,194],[164,182],[128,150],[110,136]],nor:[[186,198],[190,200],[174,190],[158,176],[122,144],[104,130]]}
+};
+const MARCA={samsung:0,xiaomi:1,redmi:1,poco:2,motorola:-1,moto:-1,iphone:0,realme:1,infinix:-1,tecno:-1,oppo:1,vivo:1,huawei:0,honor:1,lg:-2,zte:-2};
+function make(g,t,r,adj){
+  const v=R[g][t].map(([a,b])=>Math.round(a+r()*(b-a)));
+  /* lógica de precisión: cada mira queda por debajo de la anterior para que no se pase de la cabeza */
+  v[1]=Math.max(v[1],v[0]);
+  v[2]=Math.min(v[2],v[0]-6);
+  v[3]=Math.min(v[3],v[2]-10);
+  v[4]=Math.min(v[4],v[3]-22);
+  v[5]=Math.min(v[5],v[4]-14);
+  return v.map((x,i)=>i<2?Math.min(200,x+adj):Math.min(200,Math.max(60,x+adj)));
+}
+function fill(el,arr){el.innerHTML=arr.map((v,i)=>`<span>${names[i]}</span><span>${v}</span>`).join('')}
+const steps=["Leyendo el celular...","Analizando la gama...","Calibrando el punto rojo...","Inyectando precisión hacker...","Bloqueando la cabeza...","Sensi lista."];
+let lastGama='';
+function run(g){
+  lastGama=g;Music.over('drive');show('s3');const bar=$('barI'),log=$('log');let t=0;bar.style.width='0';
+  const iv=setInterval(()=>{t+=100;bar.style.width=(t/100)+'%';log.textContent='> '+steps[Math.min(5,Math.floor(t/1700))]},100);
+  setTimeout(()=>{clearInterval(iv);
+    const r=rng(seed((marca+modelo+g).toLowerCase().replace(/\s+/g,'')));
+    const mk=(marca.toLowerCase().split(/\s+/).map(w=>MARCA[w]).find(x=>x!==undefined))||0;const adj=Math.max(-2,Math.min(2,mk));
+    fill($('pvp'),make(g,'pvp',r,adj));fill($('nor'),make(g,'nor',r,adj));
+    const pw=Math.round(({alta:97,media:98,baja:99}[g])+r()*2);$('pwv').textContent=pw+'%';$('pwi').style.width='0';const ct=Math.round(96+r()*3);$('ctv').textContent=ct+'%';$('cti').style.width='0';setTimeout(()=>{$('pwi').style.width=pw+'%';$('cti').style.width=ct+'%'},150);
+    $('resFor').textContent=`${marca} ${modelo} · Gama ${g}`;show('s4');Music.over('arp')},10000);
+}
+
+/* ---------- Música (sintetizada, una sola pista a la vez) ---------- */
+const Music=(()=>{
+ const NAMES={arp:'Synthwave oscuro',drive:'Dark synth acelerado',ind:'Industrial frío',drone:'Ambiente hacker',horror:'Terror ochentoso'};
+ let ctx,master,out,noiseBuf,cur=null,wanted='arp',ovr=null,tok=0,timer=null,stepIdx=0,nextT=0,enabled=false,muted=false,fileAudio=null,fadeIv=null;
+ const files={};
+ const mtof=m=>440*Math.pow(2,(m-69)/12);
+ function init(){
+  if(ctx)return;
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const comp=ctx.createDynamicsCompressor();master=ctx.createGain();master.gain.value=0;
+  out=ctx.createGain();out.gain.value=1;
+  const dly=ctx.createDelay(1);dly.delayTime.value=.34;const fb=ctx.createGain();fb.gain.value=.34;const dg=ctx.createGain();dg.gain.value=.28;
+  out.connect(master);out.connect(dly);dly.connect(fb);fb.connect(dly);dly.connect(dg);dg.connect(master);
+  master.connect(comp);comp.connect(ctx.destination);
+  noiseBuf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ }
+ function osc(type,f,t,dur,vol,cut,atk=.005,rel=.12){
+  const o=ctx.createOscillator(),fl=ctx.createBiquadFilter(),g=ctx.createGain();
+  o.type=type;o.frequency.value=f;fl.type='lowpass';fl.frequency.value=cut;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+atk);g.gain.setTargetAtTime(0,t+dur,rel/3);
+  o.connect(fl);fl.connect(g);g.connect(out);o.start(t);o.stop(t+dur+rel+.2);
+ }
+ function kick(t,v=.9){
+  const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';
+  o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.38);
+  o.connect(g);g.connect(out);o.start(t);o.stop(t+.4);
+ }
+ function noise(t,dur,v,hp){
+  const s=ctx.createBufferSource(),fl=ctx.createBiquadFilter(),g=ctx.createGain();
+  s.buffer=noiseBuf;fl.type='highpass';fl.frequency.value=hp;
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  s.connect(fl);fl.connect(g);g.connect(out);s.start(t,Math.random()*.5);s.stop(t+dur+.05);
+ }
+ function pad(f,t,dur,v){
+  [-8,8].forEach(dt=>{
+   const o=ctx.createOscillator(),fl=ctx.createBiquadFilter(),g=ctx.createGain();
+   o.type='sawtooth';o.frequency.value=f;o.detune.value=dt;fl.type='lowpass';fl.frequency.value=650;
+   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+dur*.45);g.gain.linearRampToValueAtTime(.0001,t+dur);
+   o.connect(fl);fl.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.1);
+  });
+ }
+ function swell(t,dur,v){
+  const s=ctx.createBufferSource(),fl=ctx.createBiquadFilter(),g=ctx.createGain();
+  s.buffer=noiseBuf;s.loop=true;fl.type='bandpass';fl.Q.value=4;
+  fl.frequency.setValueAtTime(180,t);fl.frequency.exponentialRampToValueAtTime(3200,t+dur);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+dur*.9);g.gain.linearRampToValueAtTime(.0001,t+dur);
+  s.connect(fl);fl.connect(g);g.connect(out);s.start(t);s.stop(t+dur+.1);
+ }
+ function bell(f,t,v){
+  [1,2.76,5.4,8.93].forEach((m,i)=>{
+   const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f*m;
+   g.gain.setValueAtTime(v/(i+1),t);g.gain.exponentialRampToValueAtTime(.0005,t+3);
+   o.connect(g);g.connect(out);o.start(t);o.stop(t+3.1);
+  });
+ }
+ function boom(){
+  const t=ctx.currentTime+.03,o=ctx.createOscillator(),g=ctx.createGain();
+  o.type='sine';o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(28,t+1.2);
+  g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.001,t+1.6);
+  o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+1.7);
+  const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g2=ctx.createGain();
+  s.buffer=noiseBuf;f.type='lowpass';f.frequency.value=900;g2.gain.setValueAtTime(.5,t);g2.gain.exponentialRampToValueAtTime(.001,t+1);
+  s.connect(f);f.connect(g2);g2.connect(ctx.destination);s.start(t);s.stop(t+1.1);
+ }
+ const T={
+  arp:{bpm:104,tick(s,b,t,sd){
+   const r=[45,46,41,40][b%4],q=[3,4,3,4][b%4],ct=[0,q,7,12];
+   if(s%4===0)kick(t,.85);if(s%4===2)noise(t,.05,.1,7000);
+   if(s%2===0)osc('sawtooth',mtof(r),t,sd*1.6,.26,500);
+   osc('sawtooth',mtof(r+12+ct[[0,1,2,3,2,1,2,3][s%8]]),t,sd*.8,.065,2200);
+   if(s===0)pad(mtof(r+12),t,sd*16,.05);
+   if(s===0&&b%4===3)swell(t,sd*16,.13);
+   if(s===8&&b%4===1)bell(mtof(r+30),t,.08);}},
+  drive:{bpm:126,tick(s,b,t,sd){
+   const r=[40,41,40,38][b%4];
+   if(s%4===0||s===10)kick(t,.95);
+   if(s===4||s===12)noise(t,.2,.28,1400);
+   osc('sawtooth',mtof(r),t,sd*.85,.27,400);
+   if([0,3,6,10,14].includes(s))osc('square',mtof(r+24+[0,1,6,7,12][(s+b)%5]),t,sd*1.2,.07,1800);
+   if(s%2===1)noise(t,.03,.08,8000);
+   if(s===0&&b%4===3)swell(t,sd*16,.15);}},
+  ind:{bpm:90,tick(s,b,t,sd){
+   const r=[38,38,41,36][b%4];
+   if(s===0)kick(t,1);if(s===8)kick(t,.75);if(s===2||s===11)kick(t,.3);
+   if(s%4===2)noise(t,.05,.12,6500);
+   if(s===0)osc('sine',mtof(r-12),t,sd*14,.4,200,.02,.3);
+   if(s===6||s===14)osc('sawtooth',mtof(r+24+(b%2?1:0)),t,.35,.09,900,.01,.5);
+   if(s===4||s===12)noise(t,.16,.17,2500);
+   if(s===0&&b%4===2)bell(mtof(r+31),t,.08);
+   if(s===0&&b%4===3)swell(t,sd*16,.13);}},
+  drone:{bpm:66,tick(s,b,t,sd){
+   if(s===0&&b%2===0){pad(mtof(36),t,sd*32,.14);pad(mtof(42),t,sd*32,.08);pad(mtof(43),t,sd*32,.06);swell(t,sd*30,.1);}
+   if(s===0||s===3)kick(t,.5);
+   if(s===0&&b%2===1)bell(mtof(60+[0,1,6,7][b%4]),t,.1);
+   if(Math.random()<.12)osc('sine',mtof(72+[0,1,3,6,10][Math.floor(Math.random()*5)]),t,.6,.055,4200,.01,1.2);
+   if(Math.random()<.14)noise(t,.5,.045,2600);
+   if(Math.random()<.16)noise(t,.02,.1,3500);}},
+  horror:{bpm:116,tick(s,b,t,sd){
+   const r=[45,48,43,40][b%4];
+   if(s===0||s===8)kick(t,.85);
+   if(s===4||s===12)noise(t,.22,.26,1800);
+   if(s%2===0)osc('square',mtof(r+12+[0,7,12,6][(s/2)%4]),t,sd*1.4,.065,3000);
+   if([0,1,3,4,6,8,9,11,12,14].includes(s))osc('sawtooth',mtof(r),t,sd*.7,.2,450);
+   if(s===0)pad(mtof(r+24),t,sd*16,.04);
+   if(s===0&&b%4===3)swell(t,sd*16,.14);
+   if(s===8&&b%4===2)bell(mtof(r+36),t,.08);}}
+ };
+ function sched(){
+  const tr=T[cur];if(!tr||!ctx)return;const sd=60/tr.bpm/4;
+  while(nextT<ctx.currentTime+.15){tr.tick(stepIdx%16,Math.floor(stepIdx/16),nextT,sd);nextT+=sd;stepIdx++;}
+ }
+ function fadeFile(a,to,ms,done){
+  clearInterval(fadeIv);const from=a.volume,n=20;let i=0;
+  fadeIv=setInterval(()=>{i++;a.volume=Math.max(0,Math.min(1,from+(to-from)*i/n));if(i>=n){clearInterval(fadeIv);done&&done()}},ms/n);
+ }
+ function stopAll(){
+  clearInterval(timer);timer=null;
+  if(fileAudio){try{fileAudio.pause()}catch(e){}fileAudio=null}
+ }
+ function setLabel(){}
+ function start(name){
+  if(files[name]){
+   fileAudio=new Audio('musica/'+name+'.mp3');fileAudio.loop=true;fileAudio.volume=0;
+   fileAudio.play().then(()=>fadeFile(fileAudio,.7,900)).catch(()=>{});
+  }else{
+   stepIdx=0;nextT=ctx.currentTime+.08;timer=setInterval(sched,40);
+   master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.55,ctx.currentTime,.45);
+  }
+ }
+ function play(name){
+  wanted=name;
+  if(!enabled||muted||!ctx)return;
+  if(cur===name&&(timer||fileAudio))return;
+  const my=++tok,prev=cur;cur=name;setLabel();
+  let wait=0;
+  if(prev&&(timer||fileAudio)){
+   wait=1300;
+   master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,.3);
+   if(fileAudio)fadeFile(fileAudio,0,1100);
+  }
+  setTimeout(()=>{if(my!==tok)return;stopAll();start(name);},wait);
+ }
+ function silence(){
+  tok++;
+  if(ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,.2);}
+  if(fileAudio)fadeFile(fileAudio,0,500);
+  setTimeout(stopAll,700);cur=null;
+ }
+ function pick(){
+  const els=[...document.querySelectorAll('[data-track]')],mid=innerHeight/2;let best=null,bd=1e9;
+  els.forEach(e=>{const r=e.getBoundingClientRect(),c=(r.top+r.bottom)/2,d=Math.abs(c-mid);
+   if(r.bottom>0&&r.top<innerHeight&&d<bd){bd=d;best=e}});
+  if(best)play(ovr||best.dataset.track);
+ }
+ function over(n){ovr=n;if(n)play(n);else pick();}
+ function enable(){
+  if(enabled)return;
+  try{init();ctx.resume();}catch(e){return}
+  enabled=true;muted=false;pick();play(ovr||wanted);setLabel();
+ }
+ document.addEventListener('pointerdown',e=>{if(!enabled&&!e.target.closest('#snd'))enable()},{once:false});
+
+ let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;if(!ovr)pick()})},{passive:true});
+ /* si el Salita agrega archivos reales en musica/arp.mp3, drive.mp3, ind.mp3, drone.mp3, horror.mp3, se usan en lugar de la pista sintetizada */
+ Object.keys(NAMES).forEach(n=>fetch('musica/'+n+'.mp3',{method:'HEAD'}).then(r=>{if(r.ok&&/audio|mpeg|octet/.test(r.headers.get('content-type')||''))files[n]=true}).catch(()=>{}));
+ function auto(){return new Promise(res=>{try{init();ctx.resume&&ctx.resume()}catch(e){return res(false)}setTimeout(()=>{if(ctx&&ctx.state==='running'){enabled=true;muted=false;pick();play(ovr||wanted);setLabel();res(true)}else res(false)},400)})}
+ function enter(){enable();try{boom()}catch(e){}}
+ return{over,play,pick,auto,enter,state:()=>({enabled,cur,muted})};
+})();
+
+/* WhatsApp: el número no aparece escrito en la página */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-wa]');if(!a)return;e.preventDefault();window.open(atob('aHR0cHM6Ly93YS5tZS81NDkyNjM0NTI0NjU5P3RleHQ9SG9sYSUyMFNhbGl0YSUyQyUyMHF1aWVybyUyMHVuYSUyMHNlbnNpYmlsaWRhZCUyMHBlcnNvbmFsaXphZGE='),'_blank','noopener')});
+
+/* ---------- Puerta de entrada (el sonido arranca solo; si el navegador lo bloquea, se activa al entrar) ---------- */
+(function(){
+ const g=document.getElementById('gate'),t=document.getElementById('gtxt'),b=document.getElementById('enter');
+ const lines=["> iniciando DEEP WEP...","> conexión detectada","> dispositivo: ██████████","> sensi hacker: ACTIVA","> advertencia: no apto para cobardes","> alguien te estaba esperando..."];
+ document.body.style.overflow='hidden';
+ let done=false;
+ function close(){g.style.opacity='0';setTimeout(()=>{g.remove();document.body.style.overflow=''},900)}
+ function finish(){if(done)return;done=true;t.textContent=lines.join('\n');b.style.display='inline-block'}
+ function run(){
+  let li=0,ci=0;t.textContent='';
+  (function step(){
+   if(done)return;
+   if(li>=lines.length){finish();return}
+   if(ci<lines[li].length){t.textContent+=lines[li][ci++];setTimeout(step,26)}
+   else{t.textContent+='\n';li++;ci=0;setTimeout(step,380)}
+  })();
+ }
+ g.addEventListener('pointerdown',e=>{if(!e.target.closest('#enter'))finish()});
+ b.onclick=()=>{Music.enter();close()};
+ Music.auto().then(ok=>{if(ok){done=true;close()}else run()});
+ document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'☠ volvé... te estamos esperando':'༒☠ DEEP WEP ☠༒'});
+})();
+</script>
+</body>
+</html>
+
+</body></html>

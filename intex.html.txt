@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Luciano IA</title>
+<meta name="theme-color" content="#08090c">
+<meta name="description" content="Animá tus fotos y estudiá con IA. Sin censura.">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#08090c;--card:#12141a;--line:#242833;--txt:#eef1f6;--dim:#8b93a5;--acc:#00ffa3;--acc2:#8b5cff;--pink:#ff5cae}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(900px 500px at 50% -10%,#141b2a 0%,#08090c 60%);color:var(--txt);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:44px}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:#0b0d12;position:sticky;top:0;z-index:9}
+.logo{font-weight:800;letter-spacing:.5px;font-size:17px}
+.logo b{color:var(--acc)}
+.badge{font-size:11px;padding:4px 9px;border-radius:99px;background:#1a1f2b;color:var(--dim);border:1px solid var(--line)}
+.spacer{flex:1}
+nav{display:flex;gap:6px;padding:10px 16px;background:#0b0d12;border-bottom:1px solid var(--line);position:sticky;top:53px;z-index:8}
+nav button{flex:1;padding:10px;border-radius:11px;border:1px solid var(--line);background:#141821;color:var(--dim);font-size:13px;font-weight:700;cursor:pointer}
+nav button.on{background:linear-gradient(160deg,#00ffa322,#8b5cff22);border-color:var(--acc);color:var(--acc)}
+main{max-width:640px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--dim);margin:0 0 10px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chip{padding:11px 4px;border-radius:12px;border:1px solid var(--line);background:#171b24;color:var(--dim);font-size:12px;font-weight:600;text-align:center;cursor:pointer}
+.chip.on{background:linear-gradient(160deg,#00ffa322,#8b5cff22);border-color:var(--acc);color:var(--acc)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.slot{aspect-ratio:3/4;border:2px dashed var(--line);border-radius:14px;display:grid;place-items:center;color:var(--dim);font-size:12px;text-align:center;overflow:hidden;cursor:pointer;background:#0e1117}
+.slot img{width:100%;height:100%;object-fit:cover}
+.slot.hide{display:none}
+textarea,input[type=text]{width:100%;background:#0e1117;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;font:inherit;resize:vertical}
+textarea{min-height:78px}
+.row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:700;border-radius:12px;padding:13px 16px;cursor:pointer;background:#1a1f2b;color:var(--txt);border:1px solid var(--line)}
+button:disabled{opacity:.45}
+.go{width:100%;padding:17px;font-size:16px;background:linear-gradient(120deg,var(--acc),#4fd1ff);color:#04140d;border:none}
+.go2{background:linear-gradient(120deg,var(--acc2),var(--pink));color:#fff}
+.bar{height:9px;background:#1a1f2b;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+#log{font:11px/1.6 ui-monospace,Menlo,monospace;color:var(--dim);max-height:150px;overflow:auto;margin-top:10px;white-space:pre-wrap}
+#log b{color:var(--acc)} #log i{color:var(--pink);font-style:normal}
+video{width:100%;border-radius:14px;background:#000;display:block}
+.meta{font-size:12px;color:var(--dim);margin:8px 0}
+.hist{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.hist div{flex:0 0 92px;font-size:10px;color:var(--dim)}
+.hist img{width:92px;height:120px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.tiny{font-size:11px;color:var(--dim)}
+dialog{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:16px;padding:16px;width:92%;max-width:460px}
+dialog::backdrop{background:#000c}
+label.lbl{display:block;font-size:11px;color:var(--dim);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.8px}
+select{background:#0e1117;color:#fff;border:1px solid #242833;border-radius:8px;padding:5px}
+
+/* CHAT */
+#msgs{min-height:44vh;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.msg{max-width:88%;padding:11px 13px;border-radius:15px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-wrap:break-word}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,#0d3b2c,#124a5c);border:1px solid #1c6b53;border-bottom-right-radius:5px}
+.msg.ai{align-self:flex-start;background:#171b24;border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.ai b{color:var(--acc)}
+.msg.ai code{background:#0a0d12;padding:1px 5px;border-radius:5px;font-size:13px;color:var(--acc2)}
+.msg img{border-radius:10px;margin-top:8px;display:block;max-width:100%}
+.who{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--dim);margin-bottom:4px}
+.typing{display:inline-flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--acc);animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.composer{position:sticky;bottom:0;background:#0b0d12;border-top:1px solid var(--line);padding:10px 0;display:flex;gap:8px;align-items:flex-end}
+.composer textarea{min-height:46px;max-height:130px;border-radius:14px}
+.icon{width:46px;height:46px;padding:0;border-radius:14px;display:grid;place-items:center;font-size:18px;flex:0 0 auto}
+.quick{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px}
+.quick button{padding:7px 12px;font-size:12px;font-weight:600;border-radius:99px;background:#141821;color:var(--dim);flex:0 0 auto}
+
+/* BIBLIOTECA */
+.libitem{background:#141821;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:9px}
+.libitem h4{margin:0 0 4px;font-size:13px}
+.libitem p{margin:0;font-size:11.5px;color:var(--dim);max-height:56px;overflow:hidden}
+.tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:99px;background:#0d3b2c;color:var(--acc);margin-bottom:6px}
+.tag.proc{background:#3a2b0d;color:#ffb020}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">LUCIANO <b>IA</b></div>
+  <div class="badge" id="quota">—</div>
+  <div class="spacer"></div>
+  <button style="padding:7px 11px;font-size:12px" id="install" hidden>⤓</button>
+  <button style="padding:7px 11px;font-size:12px" onclick="document.getElementById('cfg').showModal()">⚙</button>
+</header>
+
+<nav>
+  <button class="on" data-v="create">Crear</button>
+  <button data-v="chat">Chat</button>
+  <button data-v="lib">Estudio</button>
+</nav>
+
+<main>
+<!-- ============ CREAR ============ -->
+<section id="view-create">
+  <div class="card">
+    <h2>1 · Qué querés crear</h2>
+    <div class="chips" id="modes">
+      <div class="chip on" data-m="dance">💃 Baile</div>
+      <div class="chip" data-m="anime">✨ Anime</div>
+      <div class="chip" data-m="kiss">💋 Beso</div>
+      <div class="chip" data-m="photo">🖼 Foto</div>
+    </div>
+    <div class="slots">
+      <label class="slot" id="slotA"><span>＋ Tu foto</span><input type="file" accept="image/*" hidden></label>
+      <label class="slot hide" id="slotB"><span>＋ Segunda foto</span><input type="file" accept="image/*" hidden></label>
+    </div>
+  </div>
+  <div class="card">
+    <h2>2 · La orden</h2>
+    <textarea id="prompt" placeholder="Ej: que baile cumbia mirando a cámara, luz de boliche, humo..."></textarea>
+    <div class="row"><span class="tiny" style="flex:1">🎵 Canción (opcional): <input type="file" id="song" accept="audio/*" style="width:100%;margin-top:6px"></span></div>
+    <div class="row">
+      <label class="tiny"><input type="checkbox" id="uncensored" checked> sin censura</label>
+      <label class="tiny">Calidad
+        <select id="quality"><option value="720">720p (liviano)</option><option value="1080">1080p</option></select>
+      </label>
+    </div>
+  </div>
+  <button class="go" id="go">GENERAR VIDEO (10 s)</button>
+  <div class="card" id="pcard" style="display:none;margin-top:14px">
+    <div class="bar"><i id="pbar"></i></div>
+    <div id="log"></div>
+  </div>
+  <div class="card" id="rcard" style="display:none">
+    <h2>Resultado</h2>
+    <video id="out" controls playsinline></video>
+    <div class="meta" id="rmeta"></div>
+    <div class="row">
+      <button class="go go2" id="dl" style="padding:13px">⬇ Descargar</button>
+      <button id="again">↺ Otra</button>
+    </div>
+  </div>
+  <div class="card" id="hcard" style="display:none">
+    <h2>Historial</h2>
+    <div class="hist" id="hist"></div>
+  </div>
+</section>
+
+<!-- ============ CHAT ============ -->
+<section id="view-chat" hidden>
+  <div class="card" style="padding:11px">
+    <div class="tiny" id="chatStatus">Conectado al motor de respaldo.</div>
+  </div>
+  <div id="msgs"></div>
+  <div class="quick">
+    <button data-p="Explicame paso a paso lo que te voy a preguntar, con ejemplo.">Explicar</button>
+    <button data-p="Haceme 5 ejercicios de práctica de esto y después corregilos.">Ejercicios</button>
+    <button data-p="Resumime esto en 6 puntos clave para estudiar.">Resumen</button>
+    <button data-p="Generá una imagen que me ayude a entender esto.">Imagen</button>
+  </div>
+  <div class="composer">
+    <button class="icon" id="attach" title="Adjuntar foto">📎</button>
+    <textarea id="msgInput" placeholder="Preguntá lo que sea, de cualquier materia..."></textarea>
+    <button class="icon go2" id="send" style="border:none">➤</button>
+  </div>
+  <input type="file" id="chatFile" accept="image/*" hidden>
+  <div class="row"><button id="clearChat" style="padding:9px;font-size:12px;width:100%">🧹 Borrar conversación</button></div>
+</section>
+
+<!-- ============ ESTUDIO ============ -->
+<section id="view-lib" hidden>
+  <div class="card">
+    <h2>Subí fotos de tus trabajos</h2>
+    <p class="tiny">La IA lee el texto de la foto y lo guarda como material. Después responde usando esto y no inventa cosas que no diste.</p>
+    <input type="text" id="libTitle" placeholder="Título (ej: TP de células, pág 44)" style="margin-top:10px">
+    <input type="text" id="libSubject" placeholder="Materia (ej: Biología)" style="margin-top:8px">
+    <div class="row">
+      <input type="file" id="libFile" accept="image/*" multiple style="flex:1;font-size:12px;color:#8b93a5">
+    </div>
+    <button class="go" id="libUp" style="margin-top:10px;padding:13px">SUBIR Y PROCESAR</button>
+  </div>
+  <div class="card">
+    <h2>Material guardado (<span id="libCount">0</span>)</h2>
+    <div id="libList"></div>
+  </div>
+</section>
+</main>
+
+<dialog id="cfg">
+  <h2>Claves de IA (opcional)</h2>
+  <p class="tiny">Todo funciona sin claves. Con claves, la app rota entre 7 motores y salta sola cuando uno falla o se agota. El respaldo local siempre queda.</p>
+  <label class="lbl">Groq</label><input type="text" id="k_groq" placeholder="gsk_...">
+  <label class="lbl">Google Gemini</label><input type="text" id="k_gem" placeholder="AIza...">
+  <label class="lbl">OpenRouter</label><input type="text" id="k_or" placeholder="sk-or-...">
+  <label class="lbl">Cerebras</label><input type="text" id="k_cer" placeholder="csk-...">
+  <label class="lbl">Mistral</label><input type="text" id="k_mis" placeholder="...">
+  <label class="lbl">DeepSeek</label><input type="text" id="k_ds" placeholder="sk-...">
+  <label class="lbl">Hugging Face (imágenes)</label><input type="text" id="k_hf" placeholder="hf_...">
+  <label class="lbl">Replicate (imágenes)</label><input type="text" id="k_rep" placeholder="r8_...">
+  <div class="row"><button class="go" id="save" style="padding:12px">Guardar</button></div>
+</dialog>
+
+<script src="app.js"></script>
+<script src="chat.js"></script>
+<script>
+document.querySelectorAll('nav button').forEach(b=>{
+  b.onclick = () => {
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    ['create','chat','lib'].forEach(v => document.getElementById('view-'+v).hidden = (v !== b.dataset.v));
+    window.scrollTo(0,0);
+  };
+});
+</script>
+</body>
+</html>
